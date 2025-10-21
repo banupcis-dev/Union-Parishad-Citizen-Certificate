@@ -2,14 +2,15 @@
 
 import { z } from "zod";
 import { detectDuplicateApplications } from "@/ai/flows/detect-duplicate-applications";
-import { addApplication, getAllApplications, getApplicationById } from "@/lib/data";
+import { addApplication, getAllApplications, getApplicationById, updateStatus, getSubmittedApplications } from "@/lib/data";
 import { ApplicationSchema } from "@/lib/schema";
+import { ApplicationData, Status } from "@/lib/types";
+
 
 export async function submitApplication(values: z.infer<typeof ApplicationSchema>) {
   try {
     const validatedData = ApplicationSchema.parse(values);
     
-    // Use getAllApplications which includes previous and newly submitted ones
     const allApps = getAllApplications();
 
     const result = await detectDuplicateApplications({
@@ -69,5 +70,20 @@ export async function findApplicationById(id: string) {
              notFound: true,
              error: "An error occurred while fetching the application."
         }
+    }
+}
+
+
+export async function getAllSubmittedApplications(): Promise<ApplicationData[]> {
+    return getSubmittedApplications();
+}
+
+export async function updateApplicationStatus(id: string, status: Status): Promise<{success: boolean}> {
+    try {
+        updateStatus(id, status);
+        return { success: true };
+    } catch (error) {
+        console.error("Error updating status:", error);
+        return { success: false };
     }
 }

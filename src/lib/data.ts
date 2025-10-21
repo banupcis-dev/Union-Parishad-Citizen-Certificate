@@ -1,17 +1,17 @@
 import { z } from 'zod';
 import { ApplicationSchema } from './schema';
-
-type Application = z.infer<typeof ApplicationSchema>;
+import { ApplicationData, Status } from './types';
 
 // In-memory storage for submitted applications
 // In a real application, this would be a database.
-const submittedApplications: (Application & { id: string, submissionDate: string })[] = [];
+const submittedApplications: ApplicationData[] = [];
 
 
-export const previousApplications = [
+export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate' | 'status'>[] = [
   {
     name_bn: "মোঃ আরিফুল ইসলাম",
     name_en: "Md. Ariful Islam",
+    photo: "https://picsum.photos/seed/1/200/200",
     nid: "19901234567890123",
     dob: "1990-05-15",
     gender: "পুরুষ",
@@ -31,6 +31,7 @@ export const previousApplications = [
       holding_no: "123",
       holding_no_en: "123",
     },
+    is_permanent_same_as_birth: true,
     permanent_address: {
         country: "Bangladesh",
         division: "চট্টগ্রাম",
@@ -47,6 +48,7 @@ export const previousApplications = [
         holding_no: "123",
         holding_no_en: "123",
     },
+    is_current_same_as_permanent: true,
     current_address: {
         country: "Bangladesh",
         division: "চট্টগ্রাম",
@@ -69,10 +71,14 @@ export const previousApplications = [
     mother_name_bn: "আরিফা বেগম",
     mother_name_en: "Arifa Begum",
     mother_nationality: "বাংলাদেশী",
+    applicant_relation: "নিজ",
+    applicant_signature_name: "মোঃ আরিফুল ইসলাম",
+    declaration: true,
   },
   {
     name_bn: "তাসনিয়া আহমেদ",
     name_en: "Tasnia Ahmed",
+    photo: "https://picsum.photos/seed/2/200/200",
     nid: "19950102030405060",
     dob: "1995-02-20",
     gender: "নারী",
@@ -92,6 +98,7 @@ export const previousApplications = [
       holding_no: "45-B",
       holding_no_en: "45-B",
     },
+    is_permanent_same_as_birth: true,
      permanent_address: {
       country: "Bangladesh",
       division: "চট্টগ্রাম",
@@ -108,6 +115,7 @@ export const previousApplications = [
       holding_no: "45-B",
       holding_no_en: "45-B",
     },
+    is_current_same_as_permanent: true,
      current_address: {
       country: "Bangladesh",
       division: "চট্টগ্রাম",
@@ -130,33 +138,61 @@ export const previousApplications = [
     mother_name_bn: "ফাতেমা আহমেদ",
     mother_name_en: "Fatema Ahmed",
     mother_nationality: "বাংলাদেশী",
+    applicant_relation: "নিজ",
+    applicant_signature_name: "তাসনিয়া আহমেদ",
+    declaration: true,
   },
 ];
 
+// Seed the in-memory array with previous applications
+if (submittedApplications.length === 0) {
+    previousApplications.forEach((app, index) => {
+        const submissionDate = new Date();
+        submissionDate.setDate(submissionDate.getDate() - (previousApplications.length - index));
+        submittedApplications.push({
+            ...app,
+            id: `PREV${100 + index}`,
+            submissionDate: submissionDate.toISOString(),
+            status: "Approved"
+        });
+    });
+}
+
+
 // Function to add a new application
-export function addApplication(application: Application): string {
+export function addApplication(application: z.infer<typeof ApplicationSchema>): string {
   const newId = Math.random().toString(36).substring(2, 8).toUpperCase();
   const submissionDate = new Date().toISOString();
-  const newApplication = { ...application, id: newId, submissionDate };
+  const newApplication: ApplicationData = { 
+    ...application, 
+    id: newId, 
+    submissionDate,
+    status: "Pending"
+  };
   submittedApplications.push(newApplication);
-  console.log("New application added:", newApplication);
-  console.log("All applications:", submittedApplications);
   return newId;
 }
 
 // Function to find an application by ID
-export function getApplicationById(id: string): (Application & { id: string, submissionDate: string }) | undefined {
-  console.log("Searching for ID:", id);
-  console.log("Searching in:", submittedApplications);
+export function getApplicationById(id: string): ApplicationData | undefined {
   const found = submittedApplications.find(app => app.id.toUpperCase() === id.toUpperCase());
-  console.log("Found:", found);
   return found;
 }
 
 // Function to get all applications for duplicate check
-export function getAllApplications(): (Application & { id: string, submissionDate: string })[] {
-    // In a real scenario, you'd fetch from a database.
-    // Here, we combine predefined previous applications with newly submitted ones.
-    const all = [...previousApplications.map(p => ({...p, id: 'prev_' + Math.random(), submissionDate: new Date().toISOString()})), ...submittedApplications];
-    return all;
+export function getAllApplications(): ApplicationData[] {
+    return submittedApplications;
+}
+
+export function getSubmittedApplications(): ApplicationData[] {
+    return submittedApplications.sort((a,b) => new Date(b.submissionDate).getTime() - new Date(a.submissionDate).getTime());
+}
+
+export function updateStatus(id: string, status: Status): void {
+    const appIndex = submittedApplications.findIndex(app => app.id.toUpperCase() === id.toUpperCase());
+    if (appIndex !== -1) {
+        submittedApplications[appIndex].status = status;
+    } else {
+        throw new Error("Application not found");
+    }
 }
