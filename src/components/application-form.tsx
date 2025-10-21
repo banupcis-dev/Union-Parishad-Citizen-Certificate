@@ -52,9 +52,9 @@ const AddressFields = ({
   const selectedDistrict = form.watch(`${fieldName}.district`);
   const selectedUpazila = form.watch(`${fieldName}.upazila`);
 
-  const districts = divisions.find(d => d.name === selectedDivision)?.districts || [];
-  const upazilas = districts.find(d => d.name === selectedDistrict)?.upazilas || [];
-  const unions = upazilas.find(u => u.name === selectedUpazila)?.unions || [];
+  const districts = divisions.find(d => d.name_bn === selectedDivision)?.districts || [];
+  const upazilas = districts.find(d => d.name_bn === selectedDistrict)?.upazilas || [];
+  const unions = upazilas.find(u => u.name_bn === selectedUpazila)?.unions || [];
 
   useEffect(() => {
     form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
@@ -80,13 +80,13 @@ const AddressFields = ({
         name={`${fieldName}.country`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>দেশ</FormLabel>
+            <FormLabel>দেশ / Country</FormLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="দেশ নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                    <SelectItem value="বাংলাদেশ">বাংলাদেশ</SelectItem>
+                    <SelectItem value="বাংলাদেশ">বাংলাদেশ / Bangladesh</SelectItem>
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -98,14 +98,14 @@ const AddressFields = ({
         name={`${fieldName}.division`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>বিভাগ</FormLabel>
+            <FormLabel>বিভাগ / Division</FormLabel>
             <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="বিভাগ নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
                     {divisions.map(division => (
-                      <SelectItem key={division.name} value={division.name}>{division.name}</SelectItem>
+                      <SelectItem key={division.name_bn} value={division.name_bn}>{division.name_bn} / {division.name_en}</SelectItem>
                     ))}
                 </SelectContent>
             </Select>
@@ -120,14 +120,14 @@ const AddressFields = ({
         name={`${fieldName}.district`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>জেলা</FormLabel>
+            <FormLabel>জেলা / District</FormLabel>
             <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDivision}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="জেলা নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
                     {districts.map(district => (
-                      <SelectItem key={district.name} value={district.name}>{district.name}</SelectItem>
+                      <SelectItem key={district.name_bn} value={district.name_bn}>{district.name_bn} / {district.name_en}</SelectItem>
                     ))}
                 </SelectContent>
             </Select>
@@ -140,14 +140,14 @@ const AddressFields = ({
         name={`${fieldName}.upazila`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>উপজেলা</FormLabel>
+            <FormLabel>উপজেলা / Upazila</FormLabel>
             <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDistrict}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="উপজেলা নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
                      {upazilas.map(upazila => (
-                      <SelectItem key={upazila.name} value={upazila.name}>{upazila.name}</SelectItem>
+                      <SelectItem key={upazila.name_bn} value={upazila.name_bn}>{upazila.name_bn} / {upazila.name_en}</SelectItem>
                     ))}
                 </SelectContent>
             </Select>
@@ -162,14 +162,14 @@ const AddressFields = ({
         name={`${fieldName}.union`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>ইউনিয়ন</FormLabel>
+            <FormLabel>ইউনিয়ন / Union</FormLabel>
              <Select onValueChange={field.onChange} value={field.value} disabled={!selectedUpazila}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="ইউনিয়ন নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
                      {unions.map(union => (
-                      <SelectItem key={union} value={union}>{union}</SelectItem>
+                      <SelectItem key={union.name_bn} value={union.name_bn}>{union.name_bn} / {union.name_en}</SelectItem>
                     ))}
                 </SelectContent>
             </Select>
@@ -182,7 +182,7 @@ const AddressFields = ({
         name={`${fieldName}.ward`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>ওয়ার্ড নম্বর</FormLabel>
+            <FormLabel>ওয়ার্ড নম্বর / Ward No.</FormLabel>
              <Select onValueChange={field.onChange} defaultValue={field.value}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" /></SelectTrigger>
@@ -207,7 +207,7 @@ const AddressFields = ({
         name={`${fieldName}.post_office`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>পোষ্ট অফিস</FormLabel>
+            <FormLabel>পোষ্ট অফিস / Post Office</FormLabel>
             <FormControl>
               <Input placeholder="পোষ্ট অফিসের নাম" {...field} />
             </FormControl>
@@ -220,7 +220,7 @@ const AddressFields = ({
         name={`${fieldName}.village`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>গ্রাম</FormLabel>
+            <FormLabel>গ্রাম / Village</FormLabel>
             <FormControl>
               <Input placeholder="গ্রামের নাম" {...field} />
             </FormControl>
@@ -235,7 +235,7 @@ const AddressFields = ({
         name={`${fieldName}.house_name`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>বাড়ীর নাম</FormLabel>
+            <FormLabel>বাড়ীর নাম / House Name</FormLabel>
             <FormControl>
               <Input placeholder="বাড়ীর নাম" {...field} />
             </FormControl>
@@ -248,7 +248,7 @@ const AddressFields = ({
         name={`${fieldName}.holding_no`}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>হোল্ডিং নম্বর</FormLabel>
+            <FormLabel>হোল্ডিং নম্বর / Holding No.</FormLabel>
             <FormControl>
               <Input placeholder="হোল্ডিং নম্বর" {...field} />
             </FormControl>
