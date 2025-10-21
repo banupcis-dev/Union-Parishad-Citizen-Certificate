@@ -13,24 +13,32 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal } from "lucide-react";
+import { MoreHorizontal, FileText } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { ApplicationData, Status } from "@/lib/types";
 
 interface ApplicationDashboardProps {
   applications: ApplicationData[];
   onStatusChange: (id: string, status: Status) => void;
+  onViewCertificate: (id: string) => void;
 }
 
-const statusVariant: Record<Status, "default" | "secondary" | "destructive"> = {
+const statusVariant: Record<Status, "default" | "secondary" | "destructive" | "outline"> = {
   Approved: "default",
   Pending: "secondary",
   Rejected: "destructive",
 };
 
-export function ApplicationDashboard({ applications, onStatusChange }: ApplicationDashboardProps) {
+const statusTranslation: Record<Status, string> = {
+    Approved: "অনুমোদিত",
+    Pending: "বিবেচনাধীন",
+    Rejected: "প্রত্যাখ্যাত",
+};
+
+export function ApplicationDashboard({ applications, onStatusChange, onViewCertificate }: ApplicationDashboardProps) {
   return (
     <div className="rounded-lg border">
       <Table>
@@ -40,7 +48,7 @@ export function ApplicationDashboard({ applications, onStatusChange }: Applicati
             <TableHead>আবেদনকারীর নাম</TableHead>
             <TableHead>জমার তারিখ</TableHead>
             <TableHead>স্ট্যাটাস</TableHead>
-            <TableHead className="text-right">פעולות</TableHead>
+            <TableHead className="text-right">কার্যকলাপ</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -50,7 +58,7 @@ export function ApplicationDashboard({ applications, onStatusChange }: Applicati
               <TableCell>{app.name_bn}</TableCell>
               <TableCell>{new Date(app.submissionDate).toLocaleDateString("bn-BD")}</TableCell>
               <TableCell>
-                <Badge variant={statusVariant[app.status]}>{app.status}</Badge>
+                <Badge variant={statusVariant[app.status]}>{statusTranslation[app.status]}</Badge>
               </TableCell>
               <TableCell className="text-right">
                 <DropdownMenu>
@@ -61,14 +69,19 @@ export function ApplicationDashboard({ applications, onStatusChange }: Applicati
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
+                    <DropdownMenuItem onClick={() => onViewCertificate(app.id)}>
+                      <FileText className="mr-2 h-4 w-4" />
+                      সনদ দেখুন
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => onStatusChange(app.id, "Approved")}>
-                      অনুমোদিত
+                      অনুমোদিত করুন
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => onStatusChange(app.id, "Pending")}>
-                      বিবেচনাধীন
+                      বিবেচনাধীন রাখুন
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => onStatusChange(app.id, "Rejected")}>
-                      প্রত্যাখ্যাত
+                      প্রত্যাখ্যান করুন
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>

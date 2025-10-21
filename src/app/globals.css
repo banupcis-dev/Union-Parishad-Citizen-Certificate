@@ -87,16 +87,20 @@
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    background-color: white;
+    color: black;
   }
   .no-print {
     display: none !important;
   }
-  .print-container {
-    padding: 2rem;
+  #certificate-wrapper {
+    padding: 0;
+    margin: 0;
     box-shadow: none;
     border: none;
+    page-break-after: always;
   }
-   main, .main-container {
+  main, .main-container, .py-12 {
     padding: 0;
     margin: 0;
     min-height: 0;
@@ -111,5 +115,12 @@
     font-size: 20px;
     text-align: center;
     margin-bottom: 1rem;
+  }
+   .print-footer {
+    position: fixed;
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    text-align: center;
   }
 }

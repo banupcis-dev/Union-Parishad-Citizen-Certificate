@@ -23,10 +23,18 @@ export default function AdminDashboardPage() {
     );
   };
 
+  const handleViewCertificate = (id: string) => {
+    window.open(`/certificate/${id}`, '_blank');
+  };
+
   return (
     <div className="container mx-auto py-10">
       <h1 className="text-3xl font-bold mb-6 font-headline">অ্যাডমিন ড্যাশবোর্ড</h1>
-      <ApplicationDashboard applications={applications} onStatusChange={handleStatusChange} />
+      <ApplicationDashboard 
+        applications={applications} 
+        onStatusChange={handleStatusChange}
+        onViewCertificate={handleViewCertificate}
+      />
     </div>
   );
 }
