@@ -7,10 +7,14 @@ export const AddressSchema = z.object({
   upazila: z.string().min(1, 'উপজেলা আবশ্যক'),
   union: z.string().min(1, 'ইউনিয়ন আবশ্যক'),
   ward: z.string().min(1, 'ওয়ার্ড নম্বর আবশ্যক'),
-  post_office: z.string().min(1, 'পোষ্ট অফিস আবশ্যক'),
-  village: z.string().min(1, 'গ্রাম আবশ্যক'),
-  house_name: z.string().min(1, 'বাড়ীর নাম আবশ্যক'),
-  holding_no: z.string().min(1, 'হোল্ডিং নম্বর আবশ্যক'),
+  post_office: z.string().min(1, 'পোষ্ট অফিস (বাংলায়) আবশ্যক'),
+  post_office_en: z.string().min(1, 'Post Office (in English) is required').regex(/^[a-zA-Z0-9\s.,-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
+  village: z.string().min(1, 'গ্রাম (বাংলায়) আবশ্যক'),
+  village_en: z.string().min(1, 'Village (in English) is required').regex(/^[a-zA-Z0-9\s.,-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
+  house_name: z.string().min(1, 'বাড়ীর নাম (বাংলায়) আবশ্যক'),
+  house_name_en: z.string().min(1, 'House Name (in English) is required').regex(/^[a-zA-Z0-9\s.,-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
+  holding_no: z.string().min(1, 'হোল্ডিং নম্বর (বাংলায়) আবশ্যক'),
+  holding_no_en: z.string().min(1, 'Holding No. (in English) is required').regex(/^[a-zA-Z0-9\s.,-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
 });
 
 export const ApplicationSchema = z.object({
