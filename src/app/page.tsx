@@ -2,26 +2,34 @@
 
 import { useState } from "react";
 import type { z } from "zod";
-import { CircleCheck, FileWarning, LoaderCircle } from "lucide-react";
+import { CircleCheck, FileWarning, LoaderCircle, Search, FilePlus2 } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import TaxVerificationStep from "@/components/tax-verification-step";
 import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
+import ApplicationSearch from "@/components/application-search";
 import type { ApplicationSchema } from "@/lib/schema";
-import { submitApplication } from "./actions";
+import { submitApplication, findApplicationById } from "./actions";
 
 type FormState = {
   isDuplicate?: boolean;
   duplicateDetails?: string;
   message?: string;
   success: boolean;
+  applicationId?: string;
 } | null;
 
+export type ApplicationData = z.infer<typeof ApplicationSchema> & { id: string, submissionDate: string };
+
+
 export default function Home() {
-  const [step, setStep] = useState<"verification" | "form" | "submitting" | "result">("verification");
+  const [step, setStep] = useState<"verification" | "form" | "submitting" | "result" | "search">("verification");
   const [formState, setFormState] = useState<FormState>(null);
   const [applicationData, setApplicationData] = useState<z.infer<typeof ApplicationSchema> | null>(null);
+  const [selectedUnion, setSelectedUnion] = useState<string | null>(null);
+  const [foundApplication, setFoundApplication] = useState<ApplicationData | null>(null);
+  const [searchError, setSearchError] = useState<string | null>(null);
 
   const handleTaxVerificationSuccess = () => {
     setStep("form");
@@ -32,6 +40,12 @@ export default function Home() {
     setApplicationData(data);
     const result = await submitApplication(data);
     setFormState(result);
+    if(result.success && result.applicationId) {
+      const appWithDate = await findApplicationById(result.applicationId);
+      if(!appWithDate.notFound) {
+         setFoundApplication(appWithDate.application as ApplicationData);
+      }
+    }
     setStep("result");
   };
   
@@ -39,7 +53,26 @@ export default function Home() {
     setStep("verification");
     setFormState(null);
     setApplicationData(null);
+    setSelectedUnion(null);
+    setFoundApplication(null);
+    setSearchError(null);
   };
+
+  const handleSearch = async (id: string) => {
+    setSearchError(null);
+    setFoundApplication(null);
+    const result = await findApplicationById(id);
+    if (result.notFound) {
+      setSearchError("আপনার প্রদত্ত আইডি দিয়ে কোনো আবেদন পাওয়া যায়নি।");
+    } else {
+      setFoundApplication(result.application as ApplicationData);
+    }
+  };
+  
+  const getUnionNameInBengali = (unionEn: string) => {
+    if (!unionEn) return "";
+    return ` - ${unionEn}`;
+  }
 
   return (
     <main className="flex min-h-screen w-full flex-col items-center justify-center p-4 sm:p-6 md:p-8">
@@ -48,17 +81,27 @@ export default function Home() {
           <CardHeader>
             <CardTitle className="text-center font-headline text-2xl md:text-3xl">
               নাগরিক সনদ পত্রের জন্য আবেদন
+              {selectedUnion && getUnionNameInBengali(selectedUnion)}
             </CardTitle>
             <p className="text-center text-muted-foreground">
               Application for Citizen Certificate
+              {selectedUnion && ` - ${selectedUnion}`}
             </p>
           </CardHeader>
           <CardContent>
             {step === "verification" && (
-              <TaxVerificationStep onSuccess={handleTaxVerificationSuccess} />
+                <div className="flex flex-col items-center">
+                    <TaxVerificationStep onSuccess={handleTaxVerificationSuccess} />
+                    <div className="mt-8 flex items-center gap-4">
+                        <Button variant="outline" onClick={() => setStep("search")}>
+                            <Search className="mr-2 h-4 w-4" />
+                            আবেদন খুঁজুন
+                        </Button>
+                    </div>
+              </div>
             )}
             {step === "form" && (
-              <ApplicationForm onSubmit={handleFormSubmit} />
+              <ApplicationForm onSubmit={handleFormSubmit} onUnionChange={setSelectedUnion} />
             )}
             {step === "submitting" && (
               <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
@@ -68,7 +111,15 @@ export default function Home() {
               </div>
             )}
             {step === "result" && formState && (
-               <SubmissionResult result={formState} onReset={handleReset} />
+               <SubmissionResult result={formState} onReset={handleReset} applicationData={foundApplication}/>
+            )}
+            {step === "search" && (
+              <ApplicationSearch 
+                onSearch={handleSearch} 
+                foundApplication={foundApplication} 
+                searchError={searchError} 
+                onReset={handleReset}
+              />
             )}
           </CardContent>
         </Card>

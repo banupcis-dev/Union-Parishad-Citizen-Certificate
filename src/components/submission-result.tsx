@@ -1,23 +1,48 @@
 "use client";
 
-import { CircleCheck, FileWarning, RefreshCcw } from "lucide-react";
+import { CircleCheck, FileWarning, RefreshCcw, Copy } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { useToast } from "@/hooks/use-toast";
+import type { ApplicationData } from "@/app/page";
 
 type FormState = {
   isDuplicate?: boolean;
   duplicateDetails?: string;
   message?: string;
   success: boolean;
+  applicationId?: string;
 } | null;
 
 interface SubmissionResultProps {
   result: FormState;
   onReset: () => void;
+  applicationData: ApplicationData | null;
 }
 
-export default function SubmissionResult({ result, onReset }: SubmissionResultProps) {
+export default function SubmissionResult({ result, onReset, applicationData }: SubmissionResultProps) {
   if (!result) return null;
+  const { toast } = useToast();
+
+  const copyToClipboard = () => {
+    if (result?.applicationId) {
+      navigator.clipboard.writeText(result.applicationId);
+      toast({
+        title: "কপি করা হয়েছে",
+        description: "আবেদন আইডি ক্লিপবোর্ডে কপি করা হয়েছে।",
+      });
+    }
+  };
+  
+  const getDeliveryDate = () => {
+    const date = new Date();
+    date.setDate(date.getDate() + 15);
+    return date.toLocaleDateString('bn-BD', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
+  }
 
   return (
     <div className="flex flex-col items-center justify-center gap-6 p-8 text-center">
@@ -28,6 +53,26 @@ export default function SubmissionResult({ result, onReset }: SubmissionResultPr
           <p className="max-w-md text-muted-foreground">
             আপনার নাগরিক সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে। পরবর্তী তথ্যের জন্য আপনার সাথে যোগাযোগ করা হবে।
           </p>
+          {result.applicationId && (
+            <Card className="mt-4 w-full max-w-md text-left">
+              <CardHeader>
+                <CardTitle className="font-headline text-lg">আপনার আবেদন আইডি</CardTitle>
+                <CardDescription>ভবিষ্যতে আবেদনের অবস্থা জানতে এই আইডি ব্যবহার করুন।</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center justify-between rounded-md bg-muted p-3">
+                  <span className="font-mono text-lg font-semibold text-primary">{result.applicationId}</span>
+                  <Button variant="ghost" size="icon" onClick={copyToClipboard}>
+                    <Copy className="h-5 w-5" />
+                  </Button>
+                </div>
+                 <div className="mt-4 space-y-2 text-sm">
+                  <p><strong>আবেদন জমা দেওয়ার তারিখ:</strong> {new Date().toLocaleDateString('bn-BD')}</p>
+                  <p><strong>সনদপত্র পাওয়ার সম্ভাব্য তারিখ:</strong> {getDeliveryDate()}</p>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </>
       ) : result.isDuplicate ? (
         <>

@@ -35,6 +35,7 @@ type ApplicationFormValues = z.infer<typeof ApplicationSchema>;
 
 interface ApplicationFormProps {
   onSubmit: (data: ApplicationFormValues) => Promise<void>;
+  onUnionChange: (union: string | null) => void;
 }
 
 const SectionTitle = ({ title }: { title: string }) => (
@@ -44,17 +45,27 @@ const SectionTitle = ({ title }: { title: string }) => (
 const AddressFields = ({
   form,
   fieldName,
+  onUnionChange,
 }: {
   form: any;
   fieldName: "birth_address" | "permanent_address" | "current_address";
+  onUnionChange?: (union: string | null) => void;
 }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
   const selectedUpazila = form.watch(`${fieldName}.upazila`);
+  const selectedUnion = form.watch(`${fieldName}.union`);
 
   const districts = divisions.find(d => d.name_en === selectedDivision)?.districts || [];
   const upazilas = districts.find(d => d.name_en === selectedDistrict)?.upazilas || [];
   const unions = upazilas.find(u => u.name_en === selectedUpazila)?.unions || [];
+
+  useEffect(() => {
+    if (fieldName === 'permanent_address' && onUnionChange) {
+      const unionData = unions.find(u => u.name_en === selectedUnion);
+      onUnionChange(unionData ? `${unionData.name_bn} / ${unionData.name_en}` : null);
+    }
+  }, [selectedUnion, fieldName, onUnionChange, unions]);
 
   useEffect(() => {
     form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
@@ -316,7 +327,7 @@ const AddressFields = ({
   </>
 )};
 
-export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
+export default function ApplicationForm({ onSubmit, onUnionChange }: ApplicationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -539,7 +550,7 @@ export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
                     )}
                 />
             </div>
-            {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" />}
+            {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" onUnionChange={onUnionChange} />}
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">

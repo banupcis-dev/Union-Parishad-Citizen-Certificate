@@ -2,16 +2,19 @@
 
 import { z } from "zod";
 import { detectDuplicateApplications } from "@/ai/flows/detect-duplicate-applications";
-import { previousApplications } from "@/lib/data";
+import { addApplication, getAllApplications, getApplicationById } from "@/lib/data";
 import { ApplicationSchema } from "@/lib/schema";
 
 export async function submitApplication(values: z.infer<typeof ApplicationSchema>) {
   try {
     const validatedData = ApplicationSchema.parse(values);
+    
+    // Use getAllApplications which includes previous and newly submitted ones
+    const allApps = getAllApplications();
 
     const result = await detectDuplicateApplications({
       applicationData: JSON.stringify(validatedData),
-      previousApplications: previousApplications.map(app => JSON.stringify(app)),
+      previousApplications: allApps.map(app => JSON.stringify(app)),
     });
 
     if (result.isDuplicate) {
@@ -23,12 +26,12 @@ export async function submitApplication(values: z.infer<typeof ApplicationSchema
       };
     }
 
-    // Here you would typically save the application to a database.
-    // For this example, we'll just return a success message.
+    const newApplicationId = addApplication(validatedData);
 
     return {
       success: true,
       message: "Application submitted successfully!",
+      applicationId: newApplicationId,
     };
 
   } catch (error) {
@@ -45,4 +48,26 @@ export async function submitApplication(values: z.infer<typeof ApplicationSchema
       message: "An unexpected error occurred. Please try again.",
     };
   }
+}
+
+
+export async function findApplicationById(id: string) {
+    try {
+        const application = getApplicationById(id);
+        if (application) {
+            return {
+                application,
+                notFound: false,
+            };
+        }
+        return {
+            notFound: true,
+        }
+    } catch(error) {
+        console.error("Error finding application:", error);
+        return {
+             notFound: true,
+             error: "An error occurred while fetching the application."
+        }
+    }
 }
