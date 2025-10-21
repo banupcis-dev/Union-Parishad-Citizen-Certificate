@@ -1,0 +1,75 @@
+import { z } from 'zod';
+
+export const AddressSchema = z.object({
+  country: z.string().min(1, 'দেশ আবশ্যক'),
+  division: z.string().min(1, 'বিভাগ আবশ্যক'),
+  district: z.string().min(1, 'জেলা আবশ্যক'),
+  upazila: z.string().min(1, 'উপজেলা আবশ্যক'),
+  union: z.string().min(1, 'ইউনিয়ন আবশ্যক'),
+  post_office: z.string().min(1, 'পোষ্ট অফিস আবশ্যক'),
+  village: z.string().min(1, 'গ্রাম আবশ্যক'),
+  house_name: z.string().min(1, 'বাড়ীর নাম আবশ্যক'),
+  holding_no: z.string().min(1, 'হোল্ডিং নম্বর আবশ্যক'),
+});
+
+export const ApplicationSchema = z.object({
+  name_bn: z.string().min(1, 'বাংলায় নাম আবশ্যক'),
+  name_en: z.string().min(1, 'ইংরেজিতে নাম আবশ্যক').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
+  nid: z.string().length(17, 'জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
+  gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  
+  birth_address: AddressSchema,
+  
+  father_name_bn: z.string().min(1, 'পিতার নাম (বাংলায়) আবশ্যক'),
+  father_name_en: z.string().min(1, 'পিতার নাম (ইংরেজিতে) আবশ্যক'),
+  father_nationality: z.string().min(1, 'পিতার জাতীয়তা আবশ্যক'),
+  
+  mother_name_bn: z.string().min(1, 'মাতার নাম (বাংলায়) আবশ্যক'),
+  mother_name_en: z.string().min(1, 'মাতার নাম (ইংরেজিতে) আবশ্যক'),
+  mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
+  
+  spouse_name_bn: z.string().optional(),
+  spouse_name_en: z.string().optional(),
+  spouse_nationality: z.string().optional(),
+
+  is_permanent_same_as_birth: z.boolean().default(false),
+  permanent_address: AddressSchema,
+
+  is_current_same_as_permanent: z.boolean().default(false),
+  current_address: AddressSchema,
+
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: 'প্রত্যয়নে অবশ্যই সম্মতি দিতে হবে' }),
+  }),
+
+  applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
+  applicant_nid: z.string().optional(),
+  applicant_dob: z.string().optional(),
+  applicant_name: z.string().optional(),
+  
+  verifier_name: z.string().optional(),
+  applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
+}).superRefine((data, ctx) => {
+    if (data.applicant_relation === 'অন্যান্য' && !data.applicant_nid) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'আবেদনকারীর ১৭ ডিজিটের নাগরিক সনদ নম্বর আবশ্যক',
+        path: ['applicant_nid'],
+      });
+    }
+    if (data.applicant_relation === 'অন্যান্য' && !data.applicant_dob) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'আবেদনকারীর জন্ম তারিখ আবশ্যক',
+        path: ['applicant_dob'],
+      });
+    }
+    if (data.applicant_relation === 'অন্যান্য' && !data.applicant_name) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'আবেদনকারীর নাম আবশ্যক',
+        path: ['applicant_name'],
+      });
+    }
+});
