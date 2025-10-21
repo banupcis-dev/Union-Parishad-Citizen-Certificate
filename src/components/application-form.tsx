@@ -29,6 +29,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { ApplicationSchema, AddressSchema } from "@/lib/schema";
+import { divisions } from "@/lib/address-data";
 
 type ApplicationFormValues = z.infer<typeof ApplicationSchema>;
 
@@ -46,7 +47,32 @@ const AddressFields = ({
 }: {
   form: any;
   fieldName: "birth_address" | "permanent_address" | "current_address";
-}) => (
+}) => {
+  const selectedDivision = form.watch(`${fieldName}.division`);
+  const selectedDistrict = form.watch(`${fieldName}.district`);
+  const selectedUpazila = form.watch(`${fieldName}.upazila`);
+
+  const districts = divisions.find(d => d.name === selectedDivision)?.districts || [];
+  const upazilas = districts.find(d => d.name === selectedDistrict)?.upazilas || [];
+  const unions = upazilas.find(u => u.name === selectedUpazila)?.unions || [];
+
+  useEffect(() => {
+    form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
+    form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
+    form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+  }, [selectedDivision, fieldName, form]);
+
+  useEffect(() => {
+    form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
+    form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+  }, [selectedDistrict, fieldName, form]);
+
+  useEffect(() => {
+    form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+  }, [selectedUpazila, fieldName, form]);
+
+
+  return (
   <>
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
        <FormField
@@ -78,14 +104,9 @@ const AddressFields = ({
                     <SelectTrigger><SelectValue placeholder="বিভাগ নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                    <SelectItem value="চট্টগ্রাম">চট্টগ্রাম</SelectItem>
-                    <SelectItem value="ঢাকা">ঢাকা</SelectItem>
-                    <SelectItem value="খুলনা">খুলনা</SelectItem>
-                    <SelectItem value="বরিশাল">বরিশাল</SelectItem>
-                    <SelectItem value="রাজশাহী">রাজশাহী</SelectItem>
-                    <SelectItem value="রংপুর">রংপুর</SelectItem>
-                    <SelectItem value="সিলেট">সিলেট</SelectItem>
-                    <SelectItem value="ময়মনসিংহ">ময়মনসিংহ</SelectItem>
+                    {divisions.map(division => (
+                      <SelectItem key={division.name} value={division.name}>{division.name}</SelectItem>
+                    ))}
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -100,14 +121,14 @@ const AddressFields = ({
         render={({ field }) => (
           <FormItem>
             <FormLabel>জেলা</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDivision}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="জেলা নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                    <SelectItem value="কুমিল্লা">কুমিল্লা</SelectItem>
-                    <SelectItem value="ঢাকা">ঢাকা</SelectItem>
-                    <SelectItem value="খুলনা">খুলনা</SelectItem>
+                    {districts.map(district => (
+                      <SelectItem key={district.name} value={district.name}>{district.name}</SelectItem>
+                    ))}
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -120,13 +141,14 @@ const AddressFields = ({
         render={({ field }) => (
           <FormItem>
             <FormLabel>উপজেলা</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDistrict}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="উপজেলা নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                    <SelectItem value="মুরাদনগর">মুরাদনগর</SelectItem>
-                    <SelectItem value="দাউদকান্দি">দাউদকান্দি</SelectItem>
+                     {upazilas.map(upazila => (
+                      <SelectItem key={upazila.name} value={upazila.name}>{upazila.name}</SelectItem>
+                    ))}
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -141,13 +163,14 @@ const AddressFields = ({
         render={({ field }) => (
           <FormItem>
             <FormLabel>ইউনিয়ন</FormLabel>
-             <Select onValueChange={field.onChange} defaultValue={field.value}>
+             <Select onValueChange={field.onChange} value={field.value} disabled={!selectedUpazila}>
                 <FormControl>
                     <SelectTrigger><SelectValue placeholder="ইউনিয়ন নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                    <SelectItem value="ঘারমোড়া">ঘারমোড়া</SelectItem>
-                    <SelectItem value="রামচন্দ্রপুর">রামচন্দ্রপুর</SelectItem>
+                     {unions.map(union => (
+                      <SelectItem key={union} value={union}>{union}</SelectItem>
+                    ))}
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -232,7 +255,7 @@ const AddressFields = ({
       />
     </div>
   </>
-);
+)};
 
 export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -243,9 +266,9 @@ export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
     resolver: zodResolver(ApplicationSchema),
     defaultValues: {
       photo: "",
-      birth_address: { country: "বাংলাদেশ" },
-      permanent_address: { country: "বাংলাদেশ" },
-      current_address: { country: "বাংলাদেশ" },
+      birth_address: { country: "বাংলাদেশ", division: "", district: "", upazila: "", union: "" },
+      permanent_address: { country: "বাংলাদেশ", division: "", district: "", upazila: "", union: "" },
+      current_address: { country: "বাংলাদেশ", division: "", district: "", upazila: "", union: "" },
       father_nationality: "বাংলাদেশী",
       mother_nationality: "বাংলাদেশী",
       declaration: false,
@@ -448,7 +471,7 @@ export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
                     render={({ field }) => (
                         <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                         <FormControl>
-                            <Checkbox checked={field.value} onCheckedChange={field.onChange} disabled={!watchBirthAddress} />
+                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <div className="space-y-1 leading-none">
                             <FormLabel>জন্ম স্থানের ঠিকানা ও স্থায়ী ঠিকানা একই</FormLabel>
@@ -469,7 +492,7 @@ export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
                     render={({ field }) => (
                         <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                         <FormControl>
-                            <Checkbox checked={field.value} onCheckedChange={field.onChange} disabled={!watchPermanentAddress} />
+                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <div className="space-y-1 leading-none">
                             <FormLabel>স্থায়ী ঠিকানা ও বর্তমান ঠিকানা একই</FormLabel>
@@ -555,3 +578,5 @@ export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
     </Form>
   );
 }
+
+    
