@@ -11,6 +11,7 @@ import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import type { ApplicationSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
+import { Button } from "@/components/ui/button";
 
 type FormState = {
   isDuplicate?: boolean;
