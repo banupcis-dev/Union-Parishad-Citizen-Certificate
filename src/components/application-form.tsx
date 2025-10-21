@@ -188,9 +188,12 @@ const AddressFields = ({
                     <SelectTrigger><SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" /></SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                    {[...Array(9)].map((_, i) => (
-                        <SelectItem key={i + 1} value={`${i + 1}`}>{`${i + 1}`}</SelectItem>
-                    ))}
+                    {[...Array(9)].map((_, i) => {
+                      const wardNumber = (i + 1).toString().padStart(2, '0');
+                      return (
+                        <SelectItem key={wardNumber} value={wardNumber}>{wardNumber}</SelectItem>
+                      );
+                    })}
                 </SelectContent>
             </Select>
             <FormMessage />
