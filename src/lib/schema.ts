@@ -6,6 +6,7 @@ export const AddressSchema = z.object({
   district: z.string().min(1, 'জেলা আবশ্যক'),
   upazila: z.string().min(1, 'উপজেলা আবশ্যক'),
   union: z.string().min(1, 'ইউনিয়ন আবশ্যক'),
+  ward: z.string().min(1, 'ওয়ার্ড নম্বর আবশ্যক'),
   post_office: z.string().min(1, 'পোষ্ট অফিস আবশ্যক'),
   village: z.string().min(1, 'গ্রাম আবশ্যক'),
   house_name: z.string().min(1, 'বাড়ীর নাম আবশ্যক'),
@@ -13,6 +14,7 @@ export const AddressSchema = z.object({
 });
 
 export const ApplicationSchema = z.object({
+  photo: z.string().min(1, 'ছবি আবশ্যক'),
   name_bn: z.string().min(1, 'বাংলায় নাম আবশ্যক'),
   name_en: z.string().min(1, 'ইংরেজিতে নাম আবশ্যক').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
   nid: z.string().length(17, 'জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),

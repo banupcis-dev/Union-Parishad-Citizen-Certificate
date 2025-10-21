@@ -3,8 +3,10 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
-import { useEffect, useState } from "react";
-import { Send, Loader2 } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { Send, Loader2, User, Upload } from "lucide-react";
+import Image from "next/image";
+
 
 import {
   Form,
@@ -47,15 +49,20 @@ const AddressFields = ({
 }) => (
   <>
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <FormField
+       <FormField
         control={form.control}
         name={`${fieldName}.country`}
         render={({ field }) => (
           <FormItem>
             <FormLabel>দেশ</FormLabel>
-            <FormControl>
-              <Input placeholder="বাংলাদেশ" {...field} />
-            </FormControl>
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="দেশ নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    <SelectItem value="বাংলাদেশ">বাংলাদেশ</SelectItem>
+                </SelectContent>
+            </Select>
             <FormMessage />
           </FormItem>
         )}
@@ -66,9 +73,21 @@ const AddressFields = ({
         render={({ field }) => (
           <FormItem>
             <FormLabel>বিভাগ</FormLabel>
-            <FormControl>
-              <Input placeholder="বিভাগের নাম" {...field} />
-            </FormControl>
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="বিভাগ নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    <SelectItem value="চট্টগ্রাম">চট্টগ্রাম</SelectItem>
+                    <SelectItem value="ঢাকা">ঢাকা</SelectItem>
+                    <SelectItem value="খুলনা">খুলনা</SelectItem>
+                    <SelectItem value="বরিশাল">বরিশাল</SelectItem>
+                    <SelectItem value="রাজশাহী">রাজশাহী</SelectItem>
+                    <SelectItem value="রংপুর">রংপুর</SelectItem>
+                    <SelectItem value="সিলেট">সিলেট</SelectItem>
+                    <SelectItem value="ময়মনসিংহ">ময়মনসিংহ</SelectItem>
+                </SelectContent>
+            </Select>
             <FormMessage />
           </FormItem>
         )}
@@ -81,9 +100,16 @@ const AddressFields = ({
         render={({ field }) => (
           <FormItem>
             <FormLabel>জেলা</FormLabel>
-            <FormControl>
-              <Input placeholder="জেলার নাম" {...field} />
-            </FormControl>
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="জেলা নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    <SelectItem value="কুমিল্লা">কুমিল্লা</SelectItem>
+                    <SelectItem value="ঢাকা">ঢাকা</SelectItem>
+                    <SelectItem value="খুলনা">খুলনা</SelectItem>
+                </SelectContent>
+            </Select>
             <FormMessage />
           </FormItem>
         )}
@@ -94,9 +120,15 @@ const AddressFields = ({
         render={({ field }) => (
           <FormItem>
             <FormLabel>উপজেলা</FormLabel>
-            <FormControl>
-              <Input placeholder="উপজেলার নাম" {...field} />
-            </FormControl>
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="উপজেলা নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    <SelectItem value="মুরাদনগর">মুরাদনগর</SelectItem>
+                    <SelectItem value="দাউদকান্দি">দাউদকান্দি</SelectItem>
+                </SelectContent>
+            </Select>
             <FormMessage />
           </FormItem>
         )}
@@ -109,14 +141,42 @@ const AddressFields = ({
         render={({ field }) => (
           <FormItem>
             <FormLabel>ইউনিয়ন</FormLabel>
-            <FormControl>
-              <Input placeholder="ইউনিয়নের নাম" {...field} />
-            </FormControl>
+             <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="ইউনিয়ন নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    <SelectItem value="ঘারমোড়া">ঘারমোড়া</SelectItem>
+                    <SelectItem value="রামচন্দ্রপুর">রামচন্দ্রপুর</SelectItem>
+                </SelectContent>
+            </Select>
             <FormMessage />
           </FormItem>
         )}
       />
-      <FormField
+       <FormField
+        control={form.control}
+        name={`${fieldName}.ward`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>ওয়ার্ড নম্বর</FormLabel>
+             <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {[...Array(9)].map((_, i) => (
+                        <SelectItem key={i + 1} value={`${i + 1}`}>{`${i + 1}`}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+       <FormField
         control={form.control}
         name={`${fieldName}.post_office`}
         render={({ field }) => (
@@ -129,9 +189,7 @@ const AddressFields = ({
           </FormItem>
         )}
       />
-    </div>
-     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-       <FormField
+        <FormField
         control={form.control}
         name={`${fieldName}.village`}
         render={({ field }) => (
@@ -144,6 +202,8 @@ const AddressFields = ({
           </FormItem>
         )}
       />
+    </div>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <FormField
         control={form.control}
         name={`${fieldName}.house_name`}
@@ -157,8 +217,7 @@ const AddressFields = ({
           </FormItem>
         )}
       />
-    </div>
-    <FormField
+       <FormField
         control={form.control}
         name={`${fieldName}.holding_no`}
         render={({ field }) => (
@@ -171,14 +230,19 @@ const AddressFields = ({
           </FormItem>
         )}
       />
+    </div>
   </>
 );
 
 export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const photoInputRef = useRef<HTMLInputElement>(null);
+
   const form = useForm<ApplicationFormValues>({
     resolver: zodResolver(ApplicationSchema),
     defaultValues: {
+      photo: "",
       birth_address: { country: "বাংলাদেশ" },
       permanent_address: { country: "বাংলাদেশ" },
       current_address: { country: "বাংলাদেশ" },
@@ -212,12 +276,60 @@ export default function ApplicationForm({ onSubmit }: ApplicationFormProps) {
     await onSubmit(values);
     setIsSubmitting(false);
   };
+  
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUri = reader.result as string;
+        setPhotoPreview(dataUri);
+        form.setValue("photo", dataUri, { shouldValidate: true });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         <div className="space-y-4 rounded-lg border p-6">
           <SectionTitle title="নাগরিকের পরিচিতি" />
+           <FormField
+              control={form.control}
+              name="photo"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>নাগরিকের ছবি</FormLabel>
+                  <FormControl>
+                    <div className="flex items-center gap-4">
+                      <div className="relative h-24 w-24 rounded-md border bg-muted">
+                        {photoPreview ? (
+                          <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center">
+                            <User className="h-8 w-8 text-muted-foreground" />
+                          </div>
+                        )}
+                      </div>
+                      <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
+                        <Upload className="mr-2 h-4 w-4" />
+                        ছবি আপলোড করুন
+                      </Button>
+                      <Input 
+                        type="file" 
+                        className="hidden" 
+                        ref={photoInputRef}
+                        onChange={handlePhotoChange}
+                        accept="image/png, image/jpeg, image/jpg" 
+                      />
+                    </div>
+                  </FormControl>
+                  <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
               control={form.control}
