@@ -13,6 +13,8 @@ export async function submitApplication(values: z.infer<typeof ApplicationSchema
     
     const allApps = getAllApplications();
 
+    /*
+    // Temporarily disabling duplicate detection as requested by the user.
     const result = await detectDuplicateApplications({
       applicationData: JSON.stringify(validatedData),
       previousApplications: allApps.map(app => JSON.stringify(app)),
@@ -26,6 +28,7 @@ export async function submitApplication(values: z.infer<typeof ApplicationSchema
         message: "Duplicate Application Detected",
       };
     }
+    */
 
     const newApplicationId = addApplication(validatedData);
 
