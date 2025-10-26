@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -47,6 +48,15 @@ export default function Home() {
     setFormState(null);
     setApplicationData(null);
     setSelectedUnion(null);
+    setFoundApplication(null);
+    setSearchError(null);
+  };
+  
+  const handleNewApplication = () => {
+    setStep("form");
+    setFormState(null);
+    setApplicationData(null);
+    // Keep selectedUnion
     setFoundApplication(null);
     setSearchError(null);
   };
@@ -109,7 +119,7 @@ export default function Home() {
               </div>
             )}
             {step === "result" && formState && (
-               <SubmissionResult result={formState} onReset={handleReset} applicationData={foundApplication}/>
+               <SubmissionResult result={formState} onReset={handleNewApplication} applicationData={foundApplication}/>
             )}
             {step === "search" && (
               <ApplicationSearch 
