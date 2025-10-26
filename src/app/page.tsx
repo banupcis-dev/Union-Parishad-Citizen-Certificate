@@ -93,6 +93,9 @@ export default function Home() {
                          <Button variant="outline" asChild>
                            <Link href="/admin/dashboard">অ্যাডমিন প্যানেল</Link>
                         </Button>
+                         <Button variant="outline" asChild>
+                           <Link href="/applications">সকল আবেদন</Link>
+                        </Button>
                     </div>
               </div>
             )}
