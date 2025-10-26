@@ -19,8 +19,8 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
   const { toast } = useToast();
 
   const copyToClipboard = () => {
-    if (result?.applicationId) {
-      navigator.clipboard.writeText(result.applicationId);
+    if (applicationData?.id) {
+      navigator.clipboard.writeText(applicationData.id);
       toast({
         title: "কপি করা হয়েছে",
         description: "আবেদন আইডি ক্লিপবোর্ডে কপি করা হয়েছে।",
@@ -34,16 +34,23 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
 
   return (
     <div className="flex flex-col items-center justify-center gap-6 p-8 text-center">
-      {result.success ? (
+      {result.success && applicationData ? (
         <>
           <div className="no-print">
             <CircleCheck className="h-16 w-16 text-green-500 mx-auto" />
             <h2 className="font-headline text-2xl font-bold mt-4">আবেদন সফলভাবে জমা হয়েছে!</h2>
             <p className="max-w-md text-muted-foreground">
-              আপনার নাগরিক সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে। পরবর্তী তথ্যের জন্য আপনার সাথে যোগাযোগ করা হবে।
+              আপনার নাগরিক সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে। আপনার আবেদন আইডি নিচে দেওয়া হলো।
             </p>
+             <div className="mt-4 flex items-center gap-2 rounded-md border bg-muted p-3">
+              <span className="font-mono text-lg font-bold text-primary">{applicationData.id}</span>
+              <Button variant="ghost" size="icon" onClick={copyToClipboard}>
+                <Copy className="h-5 w-5" />
+                <span className="sr-only">Copy ID</span>
+              </Button>
+            </div>
           </div>
-          {applicationData && <ApplicationDetails applicationData={applicationData} />}
+          <ApplicationDetails applicationData={applicationData} />
 
         </>
       ) : result.isDuplicate ? (
