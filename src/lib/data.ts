@@ -71,12 +71,15 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
     mother_name_bn: "আরিফা বেগম",
     mother_name_en: "Arifa Begum",
     mother_nationality: "বাংলাদেশী",
-    applicant_relation: "নিজ",
-    applicant_signature_name: "মোঃ আরিফুল ইসলাম",
+    applicant_relation: "পুত্র",
+    applicant_name: "মোঃ আসাদুল ইসলাম",
+    applicant_nid: "19951234567890123",
+    applicant_dob: "1995-01-01",
+    applicant_signature_name: "মোঃ আসাদুল ইসলাম",
     declaration: true,
     heirs: [
-        { name: "আরিফা বেগম", age: "৫০", relation: "স্ত্রী", comment: "" },
-        { name: "মোঃ আসাদুল ইসলাম", age: "২৫", relation: "পুত্র", comment: "" }
+        { serial_no: "১", name: "আরিফা বেগম", nid: "19701234567890123", age: "৫০", relation: "স্ত্রী", comment: "" },
+        { serial_no: "২", name: "মোঃ আসাদুল ইসলাম", nid: "19951234567890123", age: "২৫", relation: "পুত্র", comment: "" }
     ]
   },
   {
@@ -142,11 +145,14 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
     mother_name_bn: "ফাতেমা আহমেদ",
     mother_name_en: "Fatema Ahmed",
     mother_nationality: "বাংলাদেশী",
-    applicant_relation: "নিজ",
-    applicant_signature_name: "তাসনিয়া আহমেদ",
+    applicant_relation: "স্বামী",
+    applicant_name: "জহির আহমেদ",
+    applicant_nid: "19651234567890123",
+    applicant_dob: "1965-01-01",
+    applicant_signature_name: "জহির আহমেদ",
     declaration: true,
     heirs: [
-        { name: "জহির আহমেদ", age: "৬০", relation: "স্বামী", comment: "" },
+        { serial_no: "১", name: "জহির আহমেদ", nid: "19651234567890123", age: "৬০", relation: "স্বামী", comment: "" },
     ]
   },
 ];

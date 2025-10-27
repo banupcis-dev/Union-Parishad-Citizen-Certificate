@@ -345,7 +345,7 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
       father_nationality: "Bangladeshi",
       mother_nationality: "Bangladeshi",
       declaration: false,
-      heirs: [{ name: "", nid: "", age: "", relation: "", comment: "" }],
+      heirs: [{ serial_no: "১", name: "", nid: "", age: "", relation: "", comment: "" }],
     },
   });
   
@@ -358,7 +358,6 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
   const watchPermanentAddress = form.watch("permanent_address");
   const watchIsPermanentSame = form.watch("is_permanent_same_as_birth");
   const watchIsCurrentSame = form.watch("is_current_same_as_permanent");
-  const watchApplicantRelation = form.watch("applicant_relation");
 
   useEffect(() => {
     if (watchIsPermanentSame) {
@@ -589,19 +588,32 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
             <Table>
                 <TableHeader>
                 <TableRow>
-                    <TableHead className="w-[5%]">ক্রমিক নং</TableHead>
+                    <TableHead className="w-[10%]">ক্রমিক নং</TableHead>
                     <TableHead className="w-[25%]">ওয়ারিশগনের নাম</TableHead>
                     <TableHead className="w-[20%]">১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</TableHead>
                     <TableHead className="w-[10%]">বয়স</TableHead>
                     <TableHead className="w-[15%]">সম্পর্ক</TableHead>
-                    <TableHead className="w-[20%]">মন্তব্য</TableHead>
+                    <TableHead className="w-[15%]">মন্তব্য</TableHead>
                     <TableHead className="w-[5%]"></TableHead>
                 </TableRow>
                 </TableHeader>
                 <TableBody>
                 {fields.map((item, index) => (
                     <TableRow key={item.id}>
-                    <TableCell className="font-medium">{index + 1}</TableCell>
+                     <TableCell>
+                        <FormField
+                        control={form.control}
+                        name={`heirs.${index}.serial_no`}
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormControl>
+                                <Input placeholder="নং" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </TableCell>
                     <TableCell>
                         <FormField
                         control={form.control}
@@ -707,7 +719,11 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                 variant="outline"
                 size="sm"
                 className="mt-2"
-                onClick={() => append({ name: "", nid: "", age: "", relation: "", comment: "" })}
+                onClick={() => {
+                  const nextSerial = fields.length + 1;
+                  const bengaliSerial = new Intl.NumberFormat('bn-BD').format(nextSerial);
+                  append({ serial_no: bengaliSerial, name: "", nid: "", age: "", relation: "", comment: "" });
+                }}
             >
                 <PlusCircle className="mr-2 h-4 w-4" />
                 আরও ওয়ারিশ যোগ করুন
