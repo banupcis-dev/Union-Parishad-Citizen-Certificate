@@ -345,7 +345,7 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
       father_nationality: "Bangladeshi",
       mother_nationality: "Bangladeshi",
       declaration: false,
-      heirs: [{ name: "", age: "", relation: "", comment: "" }],
+      heirs: [{ name: "", nid: "", age: "", relation: "", comment: "" }],
     },
   });
   
@@ -590,9 +590,10 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                 <TableHeader>
                 <TableRow>
                     <TableHead className="w-[5%]">ক্রমিক নং</TableHead>
-                    <TableHead className="w-[35%]">ওয়ারিশগনের নাম</TableHead>
-                    <TableHead className="w-[15%]">বয়স</TableHead>
-                    <TableHead className="w-[20%]">সম্পর্ক</TableHead>
+                    <TableHead className="w-[25%]">ওয়ারিশগনের নাম</TableHead>
+                    <TableHead className="w-[20%]">১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</TableHead>
+                    <TableHead className="w-[10%]">বয়স</TableHead>
+                    <TableHead className="w-[15%]">সম্পর্ক</TableHead>
                     <TableHead className="w-[20%]">মন্তব্য</TableHead>
                     <TableHead className="w-[5%]"></TableHead>
                 </TableRow>
@@ -609,6 +610,20 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                             <FormItem>
                             <FormControl>
                                 <Input placeholder="ওয়ারিশের নাম" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </TableCell>
+                    <TableCell>
+                        <FormField
+                        control={form.control}
+                        name={`heirs.${index}.nid`}
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormControl>
+                                <Input placeholder="জন্ম নিবন্ধন নম্বর" {...field} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -692,7 +707,7 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                 variant="outline"
                 size="sm"
                 className="mt-2"
-                onClick={() => append({ name: "", age: "", relation: "", comment: "" })}
+                onClick={() => append({ name: "", nid: "", age: "", relation: "", comment: "" })}
             >
                 <PlusCircle className="mr-2 h-4 w-4" />
                 আরও ওয়ারিশ যোগ করুন
@@ -727,13 +742,11 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
               )}
             />
             
-            {watchApplicantRelation && (
-                <div className="space-y-4 rounded-md border bg-muted/50 p-4 animate-in fade-in-50">
-                    <FormField control={form.control} name="applicant_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম / Applicant's Name</FormLabel><FormControl><Input placeholder="আবেদনকারীর পুরো নাম" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="applicant_nid" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর ১৭ ডিজিটের জাতীয় পরিচয়পত্র নম্বর</FormLabel><FormControl><Input placeholder="17-digit NID" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="applicant_dob" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর জন্ম তারিখ / Applicant's Date of Birth</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                </div>
-            )}
+            <div className="space-y-4 rounded-md border bg-muted/50 p-4 animate-in fade-in-50">
+                <FormField control={form.control} name="applicant_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম / Applicant's Name</FormLabel><FormControl><Input placeholder="আবেদনকারীর পুরো নাম" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="applicant_nid" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর ১৭ ডিজিটের জাতীয় পরিচয়পত্র নম্বর</FormLabel><FormControl><Input placeholder="17-digit NID" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="applicant_dob" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর জন্ম তারিখ / Applicant's Date of Birth</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+            </div>
             
             <FormField
               control={form.control}

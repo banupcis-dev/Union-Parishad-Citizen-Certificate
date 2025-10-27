@@ -19,6 +19,7 @@ export const AddressSchema = z.object({
 
 export const HeirSchema = z.object({
   name: z.string().min(1, "ওয়ারিশের নাম আবশ্যক"),
+  nid: z.string().length(17, 'জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   age: z.string().min(1, "বয়স আবশ্যক"),
   relation: z.string().min(1, "সম্পর্ক আবশ্যক"),
   comment: z.string().optional(),
@@ -59,7 +60,7 @@ export const ApplicationSchema = z.object({
   }),
 
   applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
-  applicant_nid: z.string().min(1, "আবেদনকারীর জাতীয় পরিচয়পত্র নম্বর আবশ্যক"),
+  applicant_nid: z.string().length(17, "আবেদনকারীর জাতীয় পরিচয়পত্র নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
   applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
   
