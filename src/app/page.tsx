@@ -89,6 +89,11 @@ export default function Home() {
               Application for Successor Certificate
               {selectedUnion && ` - ${selectedUnion}`}
             </p>
+             <div className="text-center pt-2">
+                 <Button variant="outline" size="sm" asChild>
+                   <Link href="/unmarried-certificate">অবিবাহিত সনদের আবেদন</Link>
+                </Button>
+            </div>
           </CardHeader>
           <CardContent>
             {step === "verification" && (
@@ -104,9 +109,6 @@ export default function Home() {
                         </Button>
                          <Button variant="outline" asChild>
                            <Link href="/applications">সকল আবেদন</Link>
-                        </Button>
-                         <Button variant="outline" asChild>
-                           <Link href="/unmarried-certificate">অবিবাহিত সনদের আবেদন</Link>
                         </Button>
                     </div>
               </div>
