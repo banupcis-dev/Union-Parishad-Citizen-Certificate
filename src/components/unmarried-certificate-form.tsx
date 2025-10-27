@@ -610,7 +610,10 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
                 <Checkbox checked={field.value} onCheckedChange={field.onChange} />
               </FormControl>
               <div className="space-y-1 leading-none">
-                <FormLabel>আমি ঘোষণা করছি যে আমি অবিবাহিত।</FormLabel>
+                <FormLabel>আবেদনকারীর প্রত্যয়ন / Applicant's Declaration</FormLabel>
+                 <FormDescription>
+                  আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক এবং আমার জ্ঞান ও বিশ্বাসমতে আমি অবিবাহিত। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব।
+                </FormDescription>
                 <FormMessage />
               </div>
             </FormItem>
