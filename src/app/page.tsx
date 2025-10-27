@@ -11,10 +11,11 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
+import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
 
 
 export default function Home() {
@@ -24,8 +25,11 @@ export default function Home() {
   const [selectedUnion, setSelectedUnion] = useState<string | null>(null);
   const [foundApplication, setFoundApplication] = useState<ApplicationData | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
+  const [applicationType, setApplicationType] = useState<"warish" | "unmarried" | null>(null);
+
   
-  const handleStartWarishApplication = () => {
+  const handleStartApplication = (type: "warish" | "unmarried") => {
+    setApplicationType(type);
     setStep("verification");
   };
 
@@ -33,7 +37,7 @@ export default function Home() {
     setStep("form");
   };
 
-  const handleFormSubmit = async (data: z.infer<typeof ApplicationSchema>) => {
+  const handleWarishFormSubmit = async (data: z.infer<typeof ApplicationSchema>) => {
     setStep("submitting");
     setApplicationData(data);
     const result = await submitApplication(data);
@@ -46,6 +50,38 @@ export default function Home() {
     }
     setStep("result");
   };
+
+  const handleUnmarriedFormSubmit = async (data: z.infer<typeof UnmarriedCertificateSchema>) => {
+    setStep("submitting");
+    // Placeholder for unmarried submission logic
+    console.log("Unmarried Form Submitted", data);
+    setFormState({
+        success: true,
+        message: "আপনার অবিবাহিত সনদের আবেদন সফলভাবে জমা হয়েছে!",
+        // Mocking an ID for now
+        applicationId: `UNMARRIED_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+    });
+    // In a real scenario, you'd have a different application data structure for unmarried certs.
+    // For now, we'll reuse the foundApplication state with a cast, which is not ideal.
+    setFoundApplication({
+        ...data,
+        id: `UNMARRIED_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+        submissionDate: new Date().toISOString(),
+        status: "Pending",
+        name_bn: data.name_bn,
+        name_en: data.name_en,
+        dod: data.dob, // Using dob for dod as a placeholder
+        gender: "N/A",
+        death_registration_no: data.nid,
+        heirs: [],
+        applicant_relation: "Self",
+        applicant_name: data.name_bn,
+        applicant_nid: data.nid,
+        applicant_dob: data.dob,
+        applicant_signature_name: data.signature,
+    } as unknown as ApplicationData);
+    setStep("result");
+  };
   
   const handleReset = () => {
     setStep("options");
@@ -54,13 +90,14 @@ export default function Home() {
     setSelectedUnion(null);
     setFoundApplication(null);
     setSearchError(null);
+    setApplicationType(null);
   };
   
   const handleNewApplication = () => {
     setStep("form");
     setFormState(null);
     setApplicationData(null);
-    // Keep selectedUnion
+    // Keep selectedUnion and applicationType
     setFoundApplication(null);
     setSearchError(null);
   };
@@ -81,14 +118,40 @@ export default function Home() {
     return ` - ${unionEn}`;
   }
   
+  const getTitle = () => {
+      if (applicationType === 'warish') {
+          return "ওয়ারিশ সনদের জন্য আবেদন";
+      }
+      if (applicationType === 'unmarried') {
+          return "অবিবাহিত সনদের জন্য আবেদন";
+      }
+      return "";
+  }
+  
+  const getSubTitle = () => {
+      if (applicationType === 'warish') {
+          return "Application for Successor Certificate";
+      }
+      if (applicationType === 'unmarried') {
+          return "Application for Unmarried Certificate";
+      }
+      return "";
+  }
+  
   const renderStep = () => {
     switch(step) {
       case "options":
-        return <HomePageOptions onStartWarishApplication={handleStartWarishApplication} />;
+        return <HomePageOptions onStartApplication={handleStartApplication} />;
       case "verification":
         return <TaxVerificationStep onSuccess={handleTaxVerificationSuccess} />;
       case "form":
-        return <ApplicationForm onSubmit={handleFormSubmit} onUnionChange={setSelectedUnion} />;
+        if (applicationType === 'warish') {
+            return <ApplicationForm onSubmit={handleWarishFormSubmit} onUnionChange={setSelectedUnion} />;
+        }
+        if (applicationType === 'unmarried') {
+            return <UnmarriedCertificateForm onSubmit={handleUnmarriedFormSubmit} />;
+        }
+        return null;
       case "submitting":
         return (
           <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
@@ -108,7 +171,7 @@ export default function Home() {
           />
         );
       default:
-        return <HomePageOptions onStartWarishApplication={handleStartWarishApplication} />;
+        return <HomePageOptions onStartApplication={handleStartApplication} />;
     }
   }
 
@@ -120,11 +183,11 @@ export default function Home() {
              {step !== "options" && (
               <>
                 <CardTitle className="text-center font-headline text-2xl md:text-3xl">
-                  ওয়ারিশ সনদের জন্য আবেদন করুন
+                  {getTitle()}
                   {selectedUnion && getUnionNameInBengali(selectedUnion)}
                 </CardTitle>
                 <p className="text-center text-muted-foreground">
-                  Application for Successor Certificate
+                  {getSubTitle()}
                   {selectedUnion && ` - ${selectedUnion}`}
                 </p>
               </>

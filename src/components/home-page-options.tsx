@@ -7,10 +7,10 @@ import { Button } from "@/components/ui/button";
 import { FileText, Users } from "lucide-react";
 
 interface HomePageOptionsProps {
-  onStartWarishApplication: () => void;
+  onStartApplication: (type: "warish" | "unmarried") => void;
 }
 
-export default function HomePageOptions({ onStartWarishApplication }: HomePageOptionsProps) {
+export default function HomePageOptions({ onStartApplication }: HomePageOptionsProps) {
   return (
     <div className="p-4">
       <div className="text-center mb-10">
@@ -29,7 +29,7 @@ export default function HomePageOptions({ onStartWarishApplication }: HomePageOp
             </CardDescription>
           </CardHeader>
           <CardContent className="text-center">
-            <Button onClick={onStartWarishApplication}>আবেদন করুন</Button>
+            <Button onClick={() => onStartApplication("warish")}>আবেদন করুন</Button>
           </CardContent>
         </Card>
 
@@ -44,9 +44,7 @@ export default function HomePageOptions({ onStartWarishApplication }: HomePageOp
             </CardDescription>
           </CardHeader>
           <CardContent className="text-center">
-            <Button asChild>
-              <Link href="/unmarried-certificate">আবেদন করুন</Link>
-            </Button>
+            <Button onClick={() => onStartApplication("unmarried")}>আবেদন করুন</Button>
           </CardContent>
         </Card>
       </div>
