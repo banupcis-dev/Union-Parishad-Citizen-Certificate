@@ -94,7 +94,7 @@ export default function Home() {
             {step === "verification" && (
                 <div className="flex flex-col items-center">
                     <TaxVerificationStep onSuccess={handleTaxVerificationSuccess} />
-                    <div className="mt-8 flex items-center gap-4">
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                         <Button variant="outline" onClick={() => setStep("search")}>
                             <Search className="mr-2 h-4 w-4" />
                             আবেদন খুঁজুন
@@ -104,6 +104,9 @@ export default function Home() {
                         </Button>
                          <Button variant="outline" asChild>
                            <Link href="/applications">সকল আবেদন</Link>
+                        </Button>
+                         <Button variant="outline" asChild>
+                           <Link href="/unmarried-certificate">অবিবাহিত সনদের আবেদন</Link>
                         </Button>
                     </div>
               </div>
