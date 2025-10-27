@@ -3,8 +3,8 @@ import { Toaster } from "@/components/ui/toaster"
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Union Parishad Citizen Certificate',
-  description: 'Apply for a citizen certificate from the Union Parishad.',
+  title: 'Union Parishad Character Certificate',
+  description: 'Apply for a character certificate from the Union Parishad.',
 };
 
 export default function RootLayout({

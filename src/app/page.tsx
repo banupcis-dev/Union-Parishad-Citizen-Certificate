@@ -83,11 +83,11 @@ export default function Home() {
         <Card className="w-full shadow-2xl print-container">
           <CardHeader>
             <CardTitle className="text-center font-headline text-2xl md:text-3xl">
-              নাগরিক সনদ পত্রের জন্য আবেদন
+              চারিত্রিক সনদের জন্য আবেদন
               {selectedUnion && getUnionNameInBengali(selectedUnion)}
             </CardTitle>
             <p className="text-center text-muted-foreground">
-              Application for Citizen Certificate
+              Application for Character Certificate
               {selectedUnion && ` - ${selectedUnion}`}
             </p>
           </CardHeader>
