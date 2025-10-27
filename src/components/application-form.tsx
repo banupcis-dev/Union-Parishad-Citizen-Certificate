@@ -342,8 +342,8 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
       birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "" },
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "" },
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "" },
-      father_nationality: "Bangladeshi",
-      mother_nationality: "Bangladeshi",
+      father_nationality: "বাংলাদেশী",
+      mother_nationality: "বাংলাদেশী",
       declaration: false,
       heirs: [{ serial_no: "১", name: "", nid: "", age: "", relation: "", comment: "" }],
     },
@@ -522,13 +522,13 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                 <FormField control={form.control} name="father_name_bn" render={({ field }) => (<FormItem><FormLabel>পিতার নাম (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="father_name_en" render={({ field }) => (<FormItem><FormLabel>Father's Name (in English)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
             </div>
-            <FormField control={form.control} name="father_nationality" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা / Father's Nationality</FormLabel><FormControl><Input {...field} defaultValue="Bangladeshi" /></FormControl><FormMessage /></FormItem>)} />
+            <FormField control={form.control} name="father_nationality" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা / Father's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
             <Separator className="my-6" />
              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <FormField control={form.control} name="mother_name_bn" render={({ field }) => (<FormItem><FormLabel>মাতার নাম (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="mother_name_en" render={({ field }) => (<FormItem><FormLabel>Mother's Name (in English)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
             </div>
-            <FormField control={form.control} name="mother_nationality" render={({ field }) => (<FormItem><FormLabel>মাতার জাতীয়তা / Mother's Nationality</FormLabel><FormControl><Input {...field} defaultValue="Bangladeshi" /></FormControl><FormMessage /></FormItem>)} />
+            <FormField control={form.control} name="mother_nationality" render={({ field }) => (<FormItem><FormLabel>মাতার জাতীয়তা / Mother's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         </div>
         
         <div className="space-y-4 rounded-lg border p-6">
@@ -810,3 +810,5 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
     </Form>
   );
 }
+
+    
