@@ -82,11 +82,11 @@ export default function Home() {
         <Card className="w-full shadow-2xl print-container">
           <CardHeader>
             <CardTitle className="text-center font-headline text-2xl md:text-3xl">
-              এক মাত্র বিবাহীত স্বামী/স্ত্রী
+              অবিবাহীত সনদের জন্য আবেদন পত্র
               {selectedUnion && getUnionNameInBengali(selectedUnion)}
             </CardTitle>
             <p className="text-center text-muted-foreground">
-              Application for Marriage Certificate
+              Application for Unmarried Certificate
               {selectedUnion && ` - ${selectedUnion}`}
             </p>
           </CardHeader>
