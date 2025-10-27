@@ -28,6 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Separator } from "./ui/separator";
 
 type FormValues = z.infer<typeof UnmarriedCertificateSchema>;
 
@@ -45,7 +46,7 @@ const AddressFields = ({
   fieldName,
 }: {
   form: any;
-  fieldName: "birth_address" | "permanent_address";
+  fieldName: "birth_address" | "permanent_address" | "current_address";
 }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
@@ -326,22 +327,34 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
     defaultValues: {
       photo: '',
       nationality: 'বাংলাদেশী',
+      father_nationality: 'বাংলাদেশী',
+      mother_nationality: 'বাংলাদেশী',
       declaration: false,
       date: new Date().toISOString().split('T')[0],
-      birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "" },
-      permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "" },
+      birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "" },
+      permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "" },
+      current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "" },
       is_permanent_same_as_birth: false,
+      is_current_same_as_permanent: false,
     },
   });
   
   const watchBirthAddress = form.watch("birth_address");
+  const watchPermanentAddress = form.watch("permanent_address");
   const watchIsPermanentSame = form.watch("is_permanent_same_as_birth");
+  const watchIsCurrentSame = form.watch("is_current_same_as_permanent");
 
   useEffect(() => {
     if (watchIsPermanentSame) {
       form.setValue("permanent_address", watchBirthAddress, { shouldValidate: true });
     }
   }, [watchIsPermanentSame, watchBirthAddress, form]);
+
+  useEffect(() => {
+    if (watchIsCurrentSame) {
+      form.setValue("current_address", watchPermanentAddress, { shouldValidate: true });
+    }
+  }, [watchIsCurrentSame, watchPermanentAddress, form]);
 
 
   const handleFormSubmit = async (values: FormValues) => {
@@ -368,7 +381,9 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
-         <FormField
+        <div className="space-y-4 rounded-lg border p-6">
+          <SectionTitle title="আবেদনকারীর পরিচিতি" />
+          <FormField
             control={form.control}
             name="photo"
             render={({ field }) => (
@@ -404,140 +419,148 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
             )}
           />
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <FormField
-            control={form.control}
-            name="name_bn"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>আপনার নাম (বাংলায়)</FormLabel>
-                <FormControl>
-                  <Input placeholder="আপনার সম্পূর্ণ নাম বাংলায় লিখুন" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="name_en"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Your Name (in English)</FormLabel>
-                <FormControl>
-                  <Input placeholder="Your full name in English" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <FormField
-            control={form.control}
-            name="father_name_bn"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>পিতার নাম (বাংলায়)</FormLabel>
-                <FormControl>
-                  <Input placeholder="আপনার পিতার নাম" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="father_name_en"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Father's Name (in English)</FormLabel>
-                <FormControl>
-                  <Input placeholder="Your father's name" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <FormField
-            control={form.control}
-            name="mother_name_bn"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>মাতার নাম (বাংলায়)</FormLabel>
-                <FormControl>
-                  <Input placeholder="আপনার মাতার নাম" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="mother_name_en"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Mother's Name (in English)</FormLabel>
-                <FormControl>
-                  <Input placeholder="Your mother's name" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <FormField
               control={form.control}
-              name="nid"
+              name="name_bn"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
+                  <FormLabel>আপনার নাম (বাংলায়)</FormLabel>
                   <FormControl>
-                    <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} />
+                    <Input placeholder="আপনার সম্পূর্ণ নাম বাংলায় লিখুন" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-             <FormField
+            <FormField
               control={form.control}
-              name="dob"
+              name="name_en"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>জন্ম তারিখ</FormLabel>
+                  <FormLabel>Your Name (in English)</FormLabel>
                   <FormControl>
-                    <Input type="date" {...field} />
+                    <Input placeholder="Your full name in English" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
               )}
             />
-         </div>
-         <FormField
-            control={form.control}
-            name="nationality"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>জাতীয়তা</FormLabel>
-                <FormControl>
-                  <Input {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="nid"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
+                    <FormControl>
+                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="dob"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>জন্ম তারিখ</FormLabel>
+                    <FormControl>
+                      <Input type="date" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </div>
+          <FormField
+              control={form.control}
+              name="nationality"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>জাতীয়তা</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
 
         <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="জন্ম স্থানের ঠিকানা / Place of Birth" />
+            <SectionTitle title="পিতা ও মাতার তথ্য" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="father_name_bn"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>পিতার নাম (বাংলায়)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="আপনার পিতার নাম" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="father_name_en"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Father's Name (in English)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your father's name" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <FormField control={form.control} name="father_nationality" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা / Father's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+            <Separator className="my-6" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="mother_name_bn"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>মাতার নাম (বাংলায়)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="আপনার মাতার নাম" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="mother_name_en"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Mother's Name (in English)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your mother's name" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+             <FormField control={form.control} name="mother_nationality" render={({ field }) => (<FormItem><FormLabel>মাতার জাতীয়তা / Mother's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="জন্ম স্থানের ঠিকানা" />
             <AddressFields form={form} fieldName="birth_address" />
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">
             <div className="flex items-center justify-between">
-                <SectionTitle title="স্থায়ী ঠিকানা / Permanent Address" />
+                <SectionTitle title="স্থায়ী ঠিকানা" />
                 <FormField
                     control={form.control}
                     name="is_permanent_same_as_birth"
@@ -554,6 +577,27 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
                 />
             </div>
             {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" />}
+        </div>
+        
+        <div className="space-y-4 rounded-lg border p-6">
+             <div className="flex items-center justify-between">
+                <SectionTitle title="বর্তমান ঠিকানা" />
+                <FormField
+                    control={form.control}
+                    name="is_current_same_as_permanent"
+                    render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                            <FormLabel>স্থায়ী ঠিকানা ও বর্তমান ঠিকানা একই</FormLabel>
+                        </div>
+                        </FormItem>
+                    )}
+                />
+            </div>
+            {!form.watch('is_current_same_as_permanent') && <AddressFields form={form} fieldName="current_address" />}
         </div>
 
 
