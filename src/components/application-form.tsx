@@ -630,16 +630,30 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                     </TableCell>
                     <TableCell>
                          <FormField
-                        control={form.control}
-                        name={`heirs.${index}.relation`}
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormControl>
-                                <Input placeholder="সম্পর্ক" {...field} />
-                            </FormControl>
-                             <FormMessage />
-                            </FormItem>
-                        )}
+                            control={form.control}
+                            name={`heirs.${index}.relation`}
+                            render={({ field }) => (
+                                <FormItem>
+                                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                    <FormControl>
+                                    <SelectTrigger>
+                                        <SelectValue placeholder="সম্পর্ক নির্বাচন করুন" />
+                                    </SelectTrigger>
+                                    </FormControl>
+                                    <SelectContent>
+                                        <SelectItem value="স্বামী">স্বামী</SelectItem>
+                                        <SelectItem value="স্ত্রী">স্ত্রী</SelectItem>
+                                        <SelectItem value="পুত্র">পুত্র</SelectItem>
+                                        <SelectItem value="কন্যা">কন্যা</SelectItem>
+                                        <SelectItem value="পিতা">পিতা</SelectItem>
+                                        <SelectItem value="মাতা">মাতা</SelectItem>
+                                        <SelectItem value="ভাই">ভাই</SelectItem>
+                                        <SelectItem value="বোন">বোন</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                <FormMessage />
+                                </FormItem>
+                            )}
                         />
                     </TableCell>
                     <TableCell>
