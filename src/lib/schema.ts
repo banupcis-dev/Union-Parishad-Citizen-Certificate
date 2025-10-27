@@ -61,7 +61,7 @@ export const ApplicationSchema = z.object({
   }),
 
   applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
-  applicant_nid: z.string().length(17, "আবেদনকারীর জাতীয় পরিচয়পত্র নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
   applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
   
