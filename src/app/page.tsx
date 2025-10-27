@@ -86,7 +86,7 @@ export default function Home() {
               {selectedUnion && getUnionNameInBengali(selectedUnion)}
             </CardTitle>
             <p className="text-center text-muted-foreground">
-              Application for Warish Certificate
+              Application for Successor Certificate
               {selectedUnion && ` - ${selectedUnion}`}
             </p>
           </CardHeader>
