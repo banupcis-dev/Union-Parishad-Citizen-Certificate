@@ -82,7 +82,7 @@ export default function Home() {
         <Card className="w-full shadow-2xl print-container">
           <CardHeader>
             <CardTitle className="text-center font-headline text-2xl md:text-3xl">
-              অবিবাহীত সনদের জন্য আবেদন পত্র
+              ওয়ারিশ সনদের জন্য আবেদন করুন
               {selectedUnion && getUnionNameInBengali(selectedUnion)}
             </CardTitle>
             <p className="text-center text-muted-foreground">
