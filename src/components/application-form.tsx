@@ -1,10 +1,10 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
 import { useEffect, useState, useRef } from "react";
-import { Send, Loader2, User, Upload } from "lucide-react";
+import { Send, Loader2, User, Upload, PlusCircle, Trash2 } from "lucide-react";
 import Image from "next/image";
 
 
@@ -30,6 +30,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { ApplicationSchema } from "@/lib/schema";
 import { divisions } from "@/lib/address-data";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+
 
 type ApplicationFormValues = z.infer<typeof ApplicationSchema>;
 
@@ -342,7 +344,13 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
       father_nationality: "Bangladeshi",
       mother_nationality: "Bangladeshi",
       declaration: false,
+      heirs: [{ name: "", age: "", relation: "", comment: "" }],
     },
+  });
+  
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "heirs",
   });
 
   const watchBirthAddress = form.watch("birth_address");
@@ -573,6 +581,109 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
             </div>
             {!form.watch('is_current_same_as_permanent') && <AddressFields form={form} fieldName="current_address" />}
         </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+          <SectionTitle title="ওয়ারিশগণের তালিকা" />
+            <div className="rounded-md border">
+            <Table>
+                <TableHeader>
+                <TableRow>
+                    <TableHead className="w-[5%]">ক্রমিক নং</TableHead>
+                    <TableHead className="w-[35%]">ওয়ারিশগনের নাম</TableHead>
+                    <TableHead className="w-[15%]">বয়স</TableHead>
+                    <TableHead className="w-[20%]">সম্পর্ক</TableHead>
+                    <TableHead className="w-[20%]">মন্তব্য</TableHead>
+                    <TableHead className="w-[5%]"></TableHead>
+                </TableRow>
+                </TableHeader>
+                <TableBody>
+                {fields.map((item, index) => (
+                    <TableRow key={item.id}>
+                    <TableCell className="font-medium">{index + 1}</TableCell>
+                    <TableCell>
+                        <FormField
+                        control={form.control}
+                        name={`heirs.${index}.name`}
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormControl>
+                                <Input placeholder="ওয়ারিশের নাম" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </TableCell>
+                    <TableCell>
+                        <FormField
+                        control={form.control}
+                        name={`heirs.${index}.age`}
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormControl>
+                                <Input placeholder="বয়স" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </TableCell>
+                    <TableCell>
+                         <FormField
+                        control={form.control}
+                        name={`heirs.${index}.relation`}
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormControl>
+                                <Input placeholder="সম্পর্ক" {...field} />
+                            </FormControl>
+                             <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </TableCell>
+                    <TableCell>
+                        <FormField
+                        control={form.control}
+                        name={`heirs.${index}.comment`}
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormControl>
+                                <Input placeholder="মৃত হলে 'মৃত' লিখুন" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                    </TableCell>
+                    <TableCell>
+                        <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => remove(index)}
+                        disabled={fields.length <= 1}
+                        >
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                    </TableCell>
+                    </TableRow>
+                ))}
+                </TableBody>
+            </Table>
+            </div>
+            <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="mt-2"
+                onClick={() => append({ name: "", age: "", relation: "", comment: "" })}
+            >
+                <PlusCircle className="mr-2 h-4 w-4" />
+                আরও ওয়ারিশ যোগ করুন
+            </Button>
+        </div>
+
 
         <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="আবেদনকারীর তথ্য ও প্রত্যয়ন / Applicant's Information & Declaration" />

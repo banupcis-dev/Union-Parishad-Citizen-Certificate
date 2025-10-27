@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { ApplicationSchema } from "./schema";
+import type { ApplicationSchema, HeirSchema } from "./schema";
 
 export type FormState = {
   isDuplicate?: boolean;
@@ -10,6 +10,8 @@ export type FormState = {
 } | null;
 
 export type Status = "Pending" | "Approved" | "Rejected";
+
+export type Heir = z.infer<typeof HeirSchema>;
 
 export type ApplicationData = z.infer<typeof ApplicationSchema> & {
   id: string;

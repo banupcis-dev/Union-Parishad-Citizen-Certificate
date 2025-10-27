@@ -17,6 +17,13 @@ export const AddressSchema = z.object({
   holding_no_en: z.string().min(1, 'Holding No. (in English) is required').regex(/^[a-zA-Z0-9\s/.,'-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
 });
 
+export const HeirSchema = z.object({
+  name: z.string().min(1, "ওয়ারিশের নাম আবশ্যক"),
+  age: z.string().min(1, "বয়স আবশ্যক"),
+  relation: z.string().min(1, "সম্পর্ক আবশ্যক"),
+  comment: z.string().optional(),
+});
+
 export const ApplicationSchema = z.object({
   photo: z.string().min(1, 'ছবি আবশ্যক'),
   name_bn: z.string().min(1, 'বাংলায় নাম আবশ্যক'),
@@ -44,6 +51,8 @@ export const ApplicationSchema = z.object({
 
   is_current_same_as_permanent: z.boolean().default(false),
   current_address: AddressSchema,
+  
+  heirs: z.array(HeirSchema).optional(),
 
   declaration: z.literal(true, {
     errorMap: () => ({ message: 'প্রত্যয়নে অবশ্যই সম্মতি দিতে হবে' }),
