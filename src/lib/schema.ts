@@ -26,10 +26,10 @@ export const HeirSchema = z.object({
 
 export const ApplicationSchema = z.object({
   photo: z.string().min(1, 'ছবি আবশ্যক'),
-  name_bn: z.string().min(1, 'বাংলায় নাম আবশ্যক'),
-  name_en: z.string().min(1, 'ইংরেজিতে নাম আবশ্যক').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
-  nid: z.string().length(17, 'জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
+  name_bn: z.string().min(1, 'মৃত ব্যক্তির নাম (বাংলায়) আবশ্যক'),
+  name_en: z.string().min(1, 'মৃত ব্যক্তির নাম (ইংরেজিতে) আবশ্যক').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
+  death_registration_no: z.string().length(17, 'মৃত্যু নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  dod: z.string().min(1, 'মৃত্যুর তারিখ আবশ্যক'),
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
   
   birth_address: AddressSchema,
@@ -52,7 +52,7 @@ export const ApplicationSchema = z.object({
   is_current_same_as_permanent: z.boolean().default(false),
   current_address: AddressSchema,
   
-  heirs: z.array(HeirSchema).optional(),
+  heirs: z.array(HeirSchema).min(1, "অন্তত একজন ওয়ারিশের তথ্য দিন"),
 
   declaration: z.literal(true, {
     errorMap: () => ({ message: 'প্রত্যয়নে অবশ্যই সম্মতি দিতে হবে' }),

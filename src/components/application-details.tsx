@@ -49,11 +49,11 @@ export function ApplicationDetails({ applicationData }: ApplicationDetailsProps)
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
             <DetailRow label="আবেদন আইডি" value={applicationData.id} />
             <DetailRow label="স্ট্যাটাস" value={applicationData.status} />
-            <DetailRow label="নাম (বাংলা)" value={applicationData.name_bn} />
-            <DetailRow label="নাম (English)" value={applicationData.name_en} />
-            <DetailRow label="জন্ম তারিখ" value={new Date(applicationData.dob).toLocaleDateString('bn-BD')} />
+            <DetailRow label="মৃত ব্যক্তির নাম (বাংলা)" value={applicationData.name_bn} />
+            <DetailRow label="Deceased Person's Name (English)" value={applicationData.name_en} />
+            <DetailRow label="মৃত্যুর তারিখ" value={new Date(applicationData.dod).toLocaleDateString('bn-BD')} />
             <DetailRow label="লিঙ্গ" value={applicationData.gender} />
-            <DetailRow label="জন্ম নিবন্ধন নং" value={applicationData.nid} />
+            <DetailRow label="মৃত্যু নিবন্ধন নং" value={applicationData.death_registration_no} />
         </div>
 
         <div className="border-t pt-4 mt-4">

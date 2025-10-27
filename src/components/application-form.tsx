@@ -395,13 +395,13 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         <div className="space-y-4 rounded-lg border p-6">
-          <SectionTitle title="নাগরিকের পরিচিতি / Applicant's Details" />
+          <SectionTitle title="মৃত ব্যক্তির পরিচিতি / Deceased Person's Details" />
            <FormField
               control={form.control}
               name="photo"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>নাগরিকের ছবি / Applicant's Photo</FormLabel>
+                  <FormLabel>মৃত ব্যক্তির ছবি / Deceased Person's Photo</FormLabel>
                   <FormControl>
                     <div className="flex items-center gap-4">
                       <div className="relative h-24 w-24 rounded-md border bg-muted">
@@ -437,9 +437,9 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
               name="name_bn"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>নাম (বাংলায়)</FormLabel>
+                  <FormLabel>মৃত ব্যক্তির নাম (বাংলায়)</FormLabel>
                   <FormControl>
-                    <Input placeholder="আপনার পুরো নাম বাংলায়" {...field} />
+                    <Input placeholder="মৃত ব্যক্তির পুরো নাম বাংলায়" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -450,9 +450,9 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
               name="name_en"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name (in English)</FormLabel>
+                  <FormLabel>Deceased Person's Name (in English)</FormLabel>
                   <FormControl>
-                    <Input placeholder="Your full name in English" {...field} />
+                    <Input placeholder="Deceased person's full name in English" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -462,12 +462,12 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
              <FormField
               control={form.control}
-              name="nid"
+              name="death_registration_no"
               render={({ field }) => (
                 <FormItem className="md:col-span-2">
-                  <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর / 17-digit Birth Registration No.</FormLabel>
+                  <FormLabel>১৭ ডিজিটের মৃত্যু নিবন্ধন নম্বর / 17-digit Death Registration No.</FormLabel>
                   <FormControl>
-                    <Input placeholder="17-digit Birth Registration Number" {...field} />
+                    <Input placeholder="17-digit Death Registration Number" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -475,10 +475,10 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
             />
             <FormField
               control={form.control}
-              name="dob"
+              name="dod"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>জন্ম তারিখ / Date of Birth</FormLabel>
+                  <FormLabel>মৃত্যুর তারিখ / Date of Death</FormLabel>
                   <FormControl>
                     <Input type="date" {...field} />
                   </FormControl>

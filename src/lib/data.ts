@@ -12,8 +12,8 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
     name_bn: "মোঃ আরিফুল ইসলাম",
     name_en: "Md. Ariful Islam",
     photo: "https://picsum.photos/seed/1/200/200",
-    nid: "19901234567890123",
-    dob: "1990-05-15",
+    death_registration_no: "19901234567890123",
+    dod: "2023-05-15",
     gender: "পুরুষ",
     birth_address: {
       country: "Bangladesh",
@@ -74,13 +74,17 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
     applicant_relation: "নিজ",
     applicant_signature_name: "মোঃ আরিফুল ইসলাম",
     declaration: true,
+    heirs: [
+        { name: "আরিফা বেগম", age: "৫০", relation: "স্ত্রী", comment: "" },
+        { name: "মোঃ আসাদুল ইসলাম", age: "২৫", relation: "পুত্র", comment: "" }
+    ]
   },
   {
     name_bn: "তাসনিয়া আহমেদ",
     name_en: "Tasnia Ahmed",
     photo: "https://picsum.photos/seed/2/200/200",
-    nid: "19950102030405060",
-    dob: "1995-02-20",
+    death_registration_no: "19950102030405060",
+    dod: "2024-01-20",
     gender: "নারী",
      birth_address: {
       country: "Bangladesh",
@@ -141,6 +145,9 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
     applicant_relation: "নিজ",
     applicant_signature_name: "তাসনিয়া আহমেদ",
     declaration: true,
+    heirs: [
+        { name: "জহির আহমেদ", age: "৬০", relation: "স্বামী", comment: "" },
+    ]
   },
 ];
 
