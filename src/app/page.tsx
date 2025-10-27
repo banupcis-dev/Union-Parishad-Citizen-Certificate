@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -83,11 +82,11 @@ export default function Home() {
         <Card className="w-full shadow-2xl print-container">
           <CardHeader>
             <CardTitle className="text-center font-headline text-2xl md:text-3xl">
-              প্রত্যয়ণ পত্রের জন্য আবেদন
+              বিবাহীত সনদের জন্য আবেদন করুন
               {selectedUnion && getUnionNameInBengali(selectedUnion)}
             </CardTitle>
             <p className="text-center text-muted-foreground">
-              Application for Attestation
+              Application for Marriage Certificate
               {selectedUnion && ` - ${selectedUnion}`}
             </p>
           </CardHeader>
