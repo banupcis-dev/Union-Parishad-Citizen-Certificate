@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm, useFieldArray } from "react-hook-form";
@@ -401,7 +402,7 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
               name="photo"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>মৃত ব্যক্তির ছবি / Deceased Person's Photo</FormLabel>
+                  <FormLabel>আবেদনকারীর ছবি / Applicant's Photo</FormLabel>
                   <FormControl>
                     <div className="flex items-center gap-4">
                       <div className="relative h-24 w-24 rounded-md border bg-muted">
@@ -773,3 +774,5 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
     </Form>
   );
 }
+
+    
