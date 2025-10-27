@@ -4,10 +4,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { z } from "zod";
+import { UnmarriedCertificateSchema } from "@/lib/schema";
 
 export default function UnmarriedCertificatePage() {
 
-  const handleFormSubmit = async (data: any) => {
+  const handleFormSubmit = async (data: z.infer<typeof UnmarriedCertificateSchema>) => {
     // Placeholder for submission logic
     console.log("Form Submitted", data);
     alert("আপনার আবেদনটি জমা দেওয়া হয়েছে (এখনও কোনো সার্ভার সেটআপ করা হয়নি)।");

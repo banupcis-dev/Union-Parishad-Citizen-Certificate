@@ -68,3 +68,27 @@ export const ApplicationSchema = z.object({
   verifier_name: z.string().optional(),
   applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
 });
+
+
+export const UnmarriedCertificateSchema = z.object({
+  photo: z.string().min(1, 'ছবি আবশ্যক'),
+  name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
+  name_en: z.string().min(1, "Name (in English) is required"),
+  father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
+  father_name_en: z.string().min(1, "Father's Name (in English) is required"),
+  mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
+  mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
+  nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
+  
+  birth_address: AddressSchema,
+  is_permanent_same_as_birth: z.boolean().default(false),
+  permanent_address: AddressSchema,
+
+  signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
+  date: z.string().min(1, "তারিখ আবশ্যক"),
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: "আপনাকে অবশ্যই ঘোষণা করতে হবে যে আপনি অবিবাহিত।" }),
+  }),
+});

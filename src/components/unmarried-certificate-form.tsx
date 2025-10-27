@@ -3,7 +3,7 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Send, Loader2, User, Upload } from "lucide-react";
 import Image from "next/image";
 
@@ -19,32 +19,302 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-
-const UnmarriedCertificateSchema = z.object({
-  photo: z.string().min(1, 'ছবি আবশ্যক'),
-  name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
-  name_en: z.string().min(1, "Name (in English) is required"),
-  father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
-  father_name_en: z.string().min(1, "Father's Name (in English) is required"),
-  mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
-  mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
-  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
-  nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
-  address_bn: z.string().min(1, "ঠিকানা (বাংলায়) আবশ্যক"),
-  address_en: z.string().min(1, "Address (in English) is required"),
-  signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
-  date: z.string().min(1, "তারিখ আবশ্যক"),
-  declaration: z.literal(true, {
-    errorMap: () => ({ message: "আপনাকে অবশ্যই ঘোষণা করতে হবে যে আপনি অবিবাহিত।" }),
-  }),
-});
+import { UnmarriedCertificateSchema } from "@/lib/schema";
+import { divisions } from "@/lib/address-data";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 type FormValues = z.infer<typeof UnmarriedCertificateSchema>;
 
 interface UnmarriedCertificateFormProps {
   onSubmit: (data: FormValues) => Promise<void>;
 }
+
+const SectionTitle = ({ title }: { title: string }) => (
+  <h2 className="font-headline text-xl font-semibold text-primary">{title}</h2>
+);
+
+
+const AddressFields = ({
+  form,
+  fieldName,
+}: {
+  form: any;
+  fieldName: "birth_address" | "permanent_address";
+}) => {
+  const selectedDivision = form.watch(`${fieldName}.division`);
+  const selectedDistrict = form.watch(`${fieldName}.district`);
+  const selectedUpazila = form.watch(`${fieldName}.upazila`);
+
+  const districts = divisions.find(d => d.name_en === selectedDivision)?.districts || [];
+  const upazilas = districts.find(d => d.name_en === selectedDistrict)?.upazilas || [];
+  const unions = upazilas.find(u => u.name_en === selectedUpazila)?.unions || [];
+  
+  useEffect(() => {
+    if(selectedDivision) form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
+    if(selectedDivision) form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
+    if(selectedDivision) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+  }, [selectedDivision, fieldName, form]);
+
+  useEffect(() => {
+    if(selectedDistrict) form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
+    if(selectedDistrict) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+  }, [selectedDistrict, fieldName, form]);
+
+  useEffect(() => {
+    if(selectedUpazila) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+  }, [selectedUpazila, fieldName, form]);
+
+
+  return (
+  <>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+       <FormField
+        control={form.control}
+        name={`${fieldName}.country`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>দেশ / Country</FormLabel>
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="দেশ নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    <SelectItem value="Bangladesh">বাংলাদেশ / Bangladesh</SelectItem>
+                </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name={`${fieldName}.division`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>বিভাগ / Division</FormLabel>
+            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="বিভাগ নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {divisions.map(division => (
+                      <SelectItem key={division.name_en} value={division.name_en}>{division.name_bn} / {division.name_en}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <FormField
+        control={form.control}
+        name={`${fieldName}.district`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>জেলা / District</FormLabel>
+            <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDivision}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="জেলা নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {districts.map(district => (
+                      <SelectItem key={district.name_en} value={district.name_en}>{district.name_bn} / {district.name_en}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+      <FormField
+        control={form.control}
+        name={`${fieldName}.upazila`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>উপজেলা / Upazila</FormLabel>
+            <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDistrict}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="উপজেলা নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                     {upazilas.map(upazila => (
+                      <SelectItem key={upazila.name_en} value={upazila.name_en}>{upazila.name_bn} / {upazila.name_en}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+       <FormField
+        control={form.control}
+        name={`${fieldName}.union`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>ইউনিয়ন / Union</FormLabel>
+             <Select onValueChange={field.onChange} value={field.value} disabled={!selectedUpazila}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="ইউনিয়ন নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                     {unions.map(union => (
+                      <SelectItem key={union.name_en} value={union.name_en}>{union.name_bn} / {union.name_en}</SelectItem>
+                    ))}
+                </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+       <FormField
+        control={form.control}
+        name={`${fieldName}.ward`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>ওয়ার্ড নম্বর / Ward No.</FormLabel>
+             <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                    <SelectTrigger><SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" /></SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {[...Array(9)].map((_, i) => {
+                      const wardNumber = (i + 1).toString().padStart(2, '0');
+                      return (
+                        <SelectItem key={wardNumber} value={wardNumber}>{wardNumber}</SelectItem>
+                      );
+                    })}
+                </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+       <FormField
+        control={form.control}
+        name={`${fieldName}.post_office`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>পোষ্ট অফিস (বাংলায়)</FormLabel>
+            <FormControl>
+              <Input placeholder="পোষ্ট অফিসের নাম" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+        <FormField
+        control={form.control}
+        name={`${fieldName}.post_office_en`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Post Office (in English)</FormLabel>
+            <FormControl>
+              <Input placeholder="Post office name" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <FormField
+        control={form.control}
+        name={`${fieldName}.village`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>গ্রাম (বাংলায়)</FormLabel>
+            <FormControl>
+              <Input placeholder="গ্রামের নাম" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+       <FormField
+        control={form.control}
+        name={`${fieldName}.village_en`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Village (in English)</FormLabel>
+            <FormControl>
+              <Input placeholder="Village name" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <FormField
+        control={form.control}
+        name={`${fieldName}.house_name`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>বাড়ীর নাম (বাংলায়)</FormLabel>
+            <FormControl>
+              <Input placeholder="বাড়ীর নাম" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+       <FormField
+        control={form.control}
+        name={`${fieldName}.house_name_en`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>House Name (in English)</FormLabel>
+            <FormControl>
+              <Input placeholder="House name" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+       <FormField
+        control={form.control}
+        name={`${fieldName}.holding_no`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>হোল্ডিং নম্বর (বাংলায়)</FormLabel>
+            <FormControl>
+              <Input placeholder="হোল্ডিং নম্বর" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+       <FormField
+        control={form.control}
+        name={`${fieldName}.holding_no_en`}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Holding No. (in English)</FormLabel>
+            <FormControl>
+              <Input placeholder="Holding no." {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </div>
+  </>
+)};
+
 
 export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertificateFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -58,8 +328,21 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
       nationality: 'বাংলাদেশী',
       declaration: false,
       date: new Date().toISOString().split('T')[0],
+      birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "" },
+      permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "" },
+      is_permanent_same_as_birth: false,
     },
   });
+  
+  const watchBirthAddress = form.watch("birth_address");
+  const watchIsPermanentSame = form.watch("is_permanent_same_as_birth");
+
+  useEffect(() => {
+    if (watchIsPermanentSame) {
+      form.setValue("permanent_address", watchBirthAddress, { shouldValidate: true });
+    }
+  }, [watchIsPermanentSame, watchBirthAddress, form]);
+
 
   const handleFormSubmit = async (values: FormValues) => {
     setIsSubmitting(true);
@@ -83,7 +366,7 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
          <FormField
             control={form.control}
@@ -246,32 +529,34 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
               </FormItem>
             )}
           />
-        <FormField
-          control={form.control}
-          name="address_bn"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>স্থায়ী ঠিকানা (বাংলায়)</FormLabel>
-              <FormControl>
-                <Input placeholder="আপনার সম্পূর্ণ ঠিকানা লিখুন" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-         <FormField
-          control={form.control}
-          name="address_en"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Permanent Address (in English)</FormLabel>
-              <FormControl>
-                <Input placeholder="Your full address in English" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="জন্ম স্থানের ঠিকানা / Place of Birth" />
+            <AddressFields form={form} fieldName="birth_address" />
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+            <div className="flex items-center justify-between">
+                <SectionTitle title="স্থায়ী ঠিকানা / Permanent Address" />
+                <FormField
+                    control={form.control}
+                    name="is_permanent_same_as_birth"
+                    render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                            <FormLabel>জন্ম স্থানের ঠিকানা ও স্থায়ী ঠিকানা একই</FormLabel>
+                        </div>
+                        </FormItem>
+                    )}
+                />
+            </div>
+            {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" />}
+        </div>
+
+
         <FormField
           control={form.control}
           name="declaration"
