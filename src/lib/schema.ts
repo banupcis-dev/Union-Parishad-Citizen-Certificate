@@ -59,32 +59,10 @@ export const ApplicationSchema = z.object({
   }),
 
   applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
-  applicant_nid: z.string().optional(),
-  applicant_dob: z.string().optional(),
-  applicant_name: z.string().optional(),
+  applicant_nid: z.string().min(1, "আবেদনকারীর জাতীয় পরিচয়পত্র নম্বর আবশ্যক"),
+  applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
+  applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
   
   verifier_name: z.string().optional(),
   applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
-}).superRefine((data, ctx) => {
-    if (data.applicant_relation === 'অন্যান্য' && !data.applicant_nid) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'আবেদনকারীর ১৭ ডিজিটের নাগরিক সনদ নম্বর আবশ্যক',
-        path: ['applicant_nid'],
-      });
-    }
-    if (data.applicant_relation === 'অন্যান্য' && !data.applicant_dob) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'আবেদনকারীর জন্ম তারিখ আবশ্যক',
-        path: ['applicant_dob'],
-      });
-    }
-    if (data.applicant_relation === 'অন্যান্য' && !data.applicant_name) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'আবেদনকারীর নাম আবশ্যক',
-        path: ['applicant_name'],
-      });
-    }
 });

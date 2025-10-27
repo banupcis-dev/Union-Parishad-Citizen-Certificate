@@ -702,6 +702,39 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
 
         <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="আবেদনকারীর তথ্য ও প্রত্যয়ন / Applicant's Information & Declaration" />
+             <FormField
+              control={form.control}
+              name="applicant_relation"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>মৃত ব্যক্তির সহিত আবেদনকারীর সম্পর্ক</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger><SelectValue placeholder="সম্পর্ক নির্বাচন করুন" /></SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="পিতা">পিতা</SelectItem>
+                      <SelectItem value="মাতা">মাতা</SelectItem>
+                      <SelectItem value="পুত্র">পুত্র</SelectItem>
+                      <SelectItem value="কন্যা">কন্যা</SelectItem>
+                      <SelectItem value="স্ত্রী">স্ত্রী</SelectItem>
+                      <SelectItem value="স্বামী">স্বামী</SelectItem>
+                      <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            
+            {watchApplicantRelation && (
+                <div className="space-y-4 rounded-md border bg-muted/50 p-4 animate-in fade-in-50">
+                    <FormField control={form.control} name="applicant_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম / Applicant's Name</FormLabel><FormControl><Input placeholder="আবেদনকারীর পুরো নাম" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="applicant_nid" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর ১৭ ডিজিটের জাতীয় পরিচয়পত্র নম্বর</FormLabel><FormControl><Input placeholder="17-digit NID" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="applicant_dob" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর জন্ম তারিখ / Applicant's Date of Birth</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+            )}
+            
             <FormField
               control={form.control}
               name="declaration"
@@ -713,39 +746,13 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                   <div className="space-y-1 leading-none">
                     <FormLabel>আবেদনকারীর প্রত্যয়ন / Applicant's Declaration</FormLabel>
                     <FormDescription>
-                      আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক এবং আমার/আবেদনাধীন ব্যক্তির অন্য কোথাও নাগরিক সনদ হয় নাই, হইয়া থাকিলে আমি তাহার জন্য আইনত দায়ী থাকি। / I do hereby declare that the information provided above is true to the best of my knowledge and that I/the applicant have not obtained a citizen certificate from anywhere else. I shall be legally liable if any of the information is found to be false.
+                      আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক এবং আমার জানামতে মৃত ব্যক্তির উল্লেখিত ওয়ারিশগণ ব্যতীত আর কোন ওয়ারিশ নাই। যদি ভবিষ্যতে আরও ওয়ারিশ পাওয়া যায়, তবে তাদের অংশ প্রদানে আমি আইনত বাধ্য থাকিব।
                     </FormDescription>
                      <FormMessage />
                   </div>
                 </FormItem>
               )}
             />
-            <FormField
-              control={form.control}
-              name="applicant_relation"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>আবেদনকারী ব্যক্তির সহিত সম্পর্ক / Relationship with Applicant</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger><SelectValue placeholder="সম্পর্ক নির্বাচন করুন" /></SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="নিজ">নিজ / Self</SelectItem>
-                      <SelectItem value="অন্যান্য">অন্যান্য / Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            {watchApplicantRelation === 'অন্যান্য' && (
-                <div className="space-y-4 rounded-md border bg-muted/50 p-4 animate-in fade-in-50">
-                    <FormField control={form.control} name="applicant_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম / Applicant's Name</FormLabel><FormControl><Input placeholder="আবেদনকারীর পুরো নাম" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="applicant_nid" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর ১৭ ডিজিটের নাগরিক সনদ নম্বর / Applicant's 17-digit NID</FormLabel><FormControl><Input placeholder="17-digit NID" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="applicant_dob" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর জন্ম তারিখ / Applicant's Date of Birth</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                </div>
-            )}
         </div>
         
         <div className="space-y-4 rounded-lg border p-6 text-center">
@@ -774,5 +781,3 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
     </Form>
   );
 }
-
-    
