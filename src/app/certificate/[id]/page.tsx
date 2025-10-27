@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { notFound } from 'next/navigation';
-import { CitizenCertificate } from '@/components/citizen-certificate';
+import { WarishCertificate } from '@/components/warish-certificate';
 import type { ApplicationData } from '@/lib/types';
 import { findApplicationById } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -55,7 +55,7 @@ export default function CertificatePage({ params }: { params: { id: string } }) 
                 </Button>
             </div>
             <div className="bg-white p-2" id="certificate-wrapper">
-                 <CitizenCertificate applicationData={application} />
+                 <WarishCertificate applicationData={application} />
             </div>
         </div>
     </div>
