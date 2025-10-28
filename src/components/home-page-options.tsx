@@ -3,10 +3,10 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake } from "lucide-react";
+import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake, UserX } from "lucide-react";
 
 interface HomePageOptionsProps {
-  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married") => void;
+  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow") => void;
 }
 
 const certificateOptions = [
@@ -18,6 +18,7 @@ const certificateOptions = [
     { type: "landless", icon: FileHeart, title: "ভূমিহীন সনদ", description: "ভূমিহীন হিসেবে নিবন্ধনের জন্য এখানে আবেদন করুন।" },
     { type: "remarriage", icon: BadgeHelp, title: "পুনঃবিবাহ না হওয়া সনদ", description: "পুনরায় বিবাহ না করার সনদপত্রের জন্য আবেদন করুন।" },
     { type: "married", icon: HeartHandshake, title: "বিবাহিত সনদ", description: "বিবাহিত সনদপত্রের জন্য এখানে আবেদন করুন।" },
+    { type: "widow", icon: UserX, title: "বিধবা সনদ", description: "বিধবা সনদের জন্য এখানে আবেদন করুন।" },
 ];
 
 

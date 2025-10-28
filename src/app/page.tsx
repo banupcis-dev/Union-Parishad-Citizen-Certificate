@@ -21,7 +21,7 @@ import CharacterCertificateForm from "@/components/character-certificate-form";
 import MarriedCertificateForm from "@/components/married-certificate-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married";
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -221,6 +221,7 @@ export default function Home() {
         case 'landless': return "ভূমিহীন সনদের জন্য আবেদন";
         case 'remarriage': return "পুনঃবিবাহ না হওয়া সনদের জন্য আবেদন";
         case 'married': return "বিবাহিত সনদের জন্য আবেদন";
+        case 'widow': return "বিধবা সনদের জন্য আবেদন করুন";
         default: return "আবেদনপত্র";
       }
   }
@@ -235,6 +236,7 @@ export default function Home() {
         case 'landless': return "Application for Landless Certificate";
         case 'remarriage': return "Application for No Remarriage Certificate";
         case 'married': return "Application for Married Certificate";
+        case 'widow': return "Application for Widow Certificate";
         default: return "Application Form";
       }
   }
@@ -263,6 +265,8 @@ export default function Home() {
                  return <UnmarriedCertificateForm onSubmit={handleGenericFormSubmit('remarriage')} />;
             case 'married':
                  return <MarriedCertificateForm onSubmit={handleMarriedFormSubmit} />;
+            case 'widow':
+                 return <UnmarriedCertificateForm onSubmit={handleGenericFormSubmit('widow')} />;
             default:
                 return null;
         }
