@@ -20,6 +20,8 @@ import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
 import CharacterCertificateForm from "@/components/character-certificate-form";
 
 
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage";
+
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
   const [formState, setFormState] = useState<FormState>(null);
@@ -27,10 +29,10 @@ export default function Home() {
   const [selectedUnion, setSelectedUnion] = useState<string | null>(null);
   const [foundApplication, setFoundApplication] = useState<ApplicationData | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
-  const [applicationType, setApplicationType] = useState<"warish" | "unmarried" | "character" | null>(null);
+  const [applicationType, setApplicationType] = useState<ApplicationType | null>(null);
 
   
-  const handleStartApplication = (type: "warish" | "unmarried" | "character") => {
+  const handleStartApplication = (type: ApplicationType) => {
     setApplicationType(type);
     setStep("verification");
   };
@@ -113,6 +115,35 @@ export default function Home() {
     } as unknown as ApplicationData);
     setStep("result");
   };
+
+  const handleGenericFormSubmit = (type: ApplicationType) => async (data: any) => {
+    setStep("submitting");
+    console.log(`${type} Form Submitted`, data);
+    const mockId = `${type.toUpperCase()}_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+    setFormState({
+        success: true,
+        message: `আপনার ${getTitle()} সফলভাবে জমা হয়েছে!`,
+        applicationId: mockId
+    });
+    setFoundApplication({
+        ...data,
+        id: mockId,
+        submissionDate: new Date().toISOString(),
+        status: "Pending",
+        name_bn: data.name_bn,
+        name_en: data.name_en,
+        dod: data.dob || new Date().toISOString(),
+        gender: "N/A",
+        death_registration_no: data.nid || 'N/A',
+        heirs: [],
+        applicant_relation: "Self",
+        applicant_name: data.name_bn,
+        applicant_nid: data.nid,
+        applicant_dob: data.dob,
+        applicant_signature_name: data.signature,
+    } as unknown as ApplicationData);
+    setStep("result");
+  };
   
   const handleReset = () => {
     setStep("options");
@@ -150,29 +181,29 @@ export default function Home() {
   }
   
   const getTitle = () => {
-      if (applicationType === 'warish') {
-          return "ওয়ারিশ সনদের জন্য আবেদন";
+      switch (applicationType) {
+        case 'warish': return "ওয়ারিশ সনদের জন্য আবেদন";
+        case 'unmarried': return "অবিবাহিত সনদের জন্য আবেদন";
+        case 'character': return "চারিত্রিক সনদের জন্য আবেদন";
+        case 'nationality': return "নাগরিকত্ব সনদের জন্য আবেদন";
+        case 'inheritance': return "উত্তরাধিকার সনদের জন্য আবেদন";
+        case 'landless': return "ভূমিহীন সনদের জন্য আবেদন";
+        case 'remarriage': return "পুনঃবিবাহ না হওয়া সনদের জন্য আবেদন";
+        default: return "আবেদনপত্র";
       }
-      if (applicationType === 'unmarried') {
-          return "অবিবাহিত সনদের জন্য আবেদন";
-      }
-      if (applicationType === 'character') {
-          return "চারিত্রিক সনদের জন্য আবেদন";
-      }
-      return "";
   }
   
   const getSubTitle = () => {
-      if (applicationType === 'warish') {
-          return "Application for Successor Certificate";
+      switch (applicationType) {
+        case 'warish': return "Application for Successor Certificate";
+        case 'unmarried': return "Application for Unmarried Certificate";
+        case 'character': return "Application for Character Certificate";
+        case 'nationality': return "Application for Nationality Certificate";
+        case 'inheritance': return "Application for Inheritance Certificate";
+        case 'landless': return "Application for Landless Certificate";
+        case 'remarriage': return "Application for No Remarriage Certificate";
+        default: return "Application Form";
       }
-      if (applicationType === 'unmarried') {
-          return "Application for Unmarried Certificate";
-      }
-      if (applicationType === 'character') {
-          return "Application for Character Certificate";
-      }
-      return "";
   }
   
   const renderStep = () => {
@@ -182,16 +213,24 @@ export default function Home() {
       case "verification":
         return <TaxVerificationStep onSuccess={handleTaxVerificationSuccess} />;
       case "form":
-        if (applicationType === 'warish') {
-            return <ApplicationForm onSubmit={handleWarishFormSubmit} onUnionChange={setSelectedUnion} />;
+        switch (applicationType) {
+            case 'warish':
+                return <ApplicationForm onSubmit={handleWarishFormSubmit} onUnionChange={setSelectedUnion} />;
+            case 'unmarried':
+                return <UnmarriedCertificateForm onSubmit={handleUnmarriedFormSubmit} />;
+            case 'character':
+                return <CharacterCertificateForm onSubmit={handleCharacterFormSubmit} />;
+            case 'nationality':
+                 return <CharacterCertificateForm onSubmit={handleGenericFormSubmit('nationality')} />;
+            case 'inheritance':
+                return <ApplicationForm onSubmit={handleGenericFormSubmit('inheritance')} onUnionChange={setSelectedUnion} />;
+            case 'landless':
+                 return <CharacterCertificateForm onSubmit={handleGenericFormSubmit('landless')} />;
+            case 'remarriage':
+                 return <UnmarriedCertificateForm onSubmit={handleGenericFormSubmit('remarriage')} />;
+            default:
+                return null;
         }
-        if (applicationType === 'unmarried') {
-            return <UnmarriedCertificateForm onSubmit={handleUnmarriedFormSubmit} />;
-        }
-        if (applicationType === 'character') {
-            return <CharacterCertificateForm onSubmit={handleCharacterFormSubmit} />;
-        }
-        return null;
       case "submitting":
         return (
           <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
