@@ -12,15 +12,16 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
 import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
 import CharacterCertificateForm from "@/components/character-certificate-form";
+import MarriedCertificateForm from "@/components/married-certificate-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage";
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -115,6 +116,36 @@ export default function Home() {
     } as unknown as ApplicationData);
     setStep("result");
   };
+  
+    const handleMarriedFormSubmit = async (data: z.infer<typeof MarriedCertificateSchema>) => {
+    setStep("submitting");
+    // Placeholder for married submission logic
+    console.log("Married Form Submitted", data);
+    setFormState({
+        success: true,
+        message: "আপনার বিবাহিত সনদের আবেদন সফলভাবে জমা হয়েছে!",
+        applicationId: `MARR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+    });
+    setFoundApplication({
+        ...data,
+        id: `MARR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+        submissionDate: new Date().toISOString(),
+        status: "Pending",
+        name_bn: data.name_bn,
+        name_en: data.name_en,
+        dod: data.dob, // Using dob for dod as a placeholder
+        gender: "N/A",
+        death_registration_no: data.nid,
+        heirs: [],
+        applicant_relation: "Self",
+        applicant_name: data.name_bn,
+        applicant_nid: data.nid,
+        applicant_dob: data.dob,
+        applicant_signature_name: data.signature,
+    } as unknown as ApplicationData);
+    setStep("result");
+  };
+
 
   const handleGenericFormSubmit = (type: ApplicationType) => async (data: any) => {
     setStep("submitting");
@@ -189,6 +220,7 @@ export default function Home() {
         case 'inheritance': return "উত্তরাধিকার সনদের জন্য আবেদন";
         case 'landless': return "ভূমিহীন সনদের জন্য আবেদন";
         case 'remarriage': return "পুনঃবিবাহ না হওয়া সনদের জন্য আবেদন";
+        case 'married': return "বিবাহিত সনদের জন্য আবেদন";
         default: return "আবেদনপত্র";
       }
   }
@@ -202,6 +234,7 @@ export default function Home() {
         case 'inheritance': return "Application for Inheritance Certificate";
         case 'landless': return "Application for Landless Certificate";
         case 'remarriage': return "Application for No Remarriage Certificate";
+        case 'married': return "Application for Married Certificate";
         default: return "Application Form";
       }
   }
@@ -228,6 +261,8 @@ export default function Home() {
                  return <CharacterCertificateForm onSubmit={handleGenericFormSubmit('landless')} />;
             case 'remarriage':
                  return <UnmarriedCertificateForm onSubmit={handleGenericFormSubmit('remarriage')} />;
+            case 'married':
+                 return <MarriedCertificateForm onSubmit={handleMarriedFormSubmit} />;
             default:
                 return null;
         }
