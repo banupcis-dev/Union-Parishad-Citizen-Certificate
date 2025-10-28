@@ -534,9 +534,23 @@ export default function DisabilityCertificateForm({ onSubmit }: DisabilityCertif
                     render={({ field }) => (
                     <FormItem>
                         <FormLabel>প্রতিবন্ধকতার ধরন</FormLabel>
-                        <FormControl>
-                            <Input placeholder="যেমন: শারীরিক, মানসিক" {...field} />
-                        </FormControl>
+                         <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="ধরন নির্বাচন করুন" />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="শারীরিক প্রতিবন্ধী">শারীরিক প্রতিবন্ধী</SelectItem>
+                                <SelectItem value="দৃষ্টি প্রতিবন্ধী">দৃষ্টি প্রতিবন্ধী</SelectItem>
+                                <SelectItem value="শ্রবণ প্রতিবন্ধী">শ্রবণ প্রতিবন্ধী</SelectItem>
+                                <SelectItem value="বাক প্রতিবন্ধী">বাক প্রতিবন্ধী</SelectItem>
+                                <SelectItem value="বুদ্ধি প্রতিবন্ধী">বুদ্ধি প্রতিবন্ধী</SelectItem>
+                                <SelectItem value="সেরিব্রাল পালসি">সেরিব্রাল পালসি</SelectItem>
+                                <SelectItem value="অটিজম">অটিজম</SelectItem>
+                                <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                            </SelectContent>
+                        </Select>
                         <FormMessage />
                     </FormItem>
                     )}
@@ -650,3 +664,5 @@ export default function DisabilityCertificateForm({ onSubmit }: DisabilityCertif
     </Form>
   );
 }
+
+    
