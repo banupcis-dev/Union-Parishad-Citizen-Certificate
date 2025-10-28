@@ -12,7 +12,7 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema, SingleMarriedCertificateSchema, SameNameCertificateSchema, TradeLicenseSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema, SingleMarriedCertificateSchema, SameNameCertificateSchema, TradeLicenseSchema, FamilyCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
@@ -25,9 +25,10 @@ import MedicalCertificateForm from "@/components/medical-certificate-form";
 import SingleMarriedCertificateForm from "@/components/single-married-certificate-form";
 import SameNameCertificateForm from "@/components/same-name-certificate-form";
 import TradeLicenseForm from "@/components/trade-license-form";
+import FamilyCertificateForm from "@/components/family-certificate-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license";
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license" | "family";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -306,6 +307,7 @@ export default function Home() {
   const getTitle = () => {
       switch (applicationType) {
         case 'warish': return "ওয়ারিশ সনদের জন্য আবেদন";
+        case 'family': return "পারিবারিক সনদের জন্য আবেদন";
         case 'unmarried': return "অবিবাহিত সনদের জন্য আবেদন";
         case 'character': return "চারিত্রিক সনদের জন্য আবেদন";
         case 'nationality': return "নাগরিকত্ব সনদের জন্য আবেদন";
@@ -326,6 +328,7 @@ export default function Home() {
   const getSubTitle = () => {
       switch (applicationType) {
         case 'warish': return "Application for Successor Certificate";
+        case 'family': return "Application for Family Certificate";
         case 'unmarried': return "Application for Unmarried Certificate";
         case 'character': return "Application for Character Certificate";
         case 'nationality': return "Application for Nationality Certificate";
@@ -353,6 +356,8 @@ export default function Home() {
         switch (applicationType) {
             case 'warish':
                 return <ApplicationForm onSubmit={handleWarishFormSubmit} onUnionChange={setSelectedUnion} />;
+             case 'family':
+                return <FamilyCertificateForm onSubmit={handleGenericFormSubmit('family')} />;
             case 'unmarried':
                 return <UnmarriedCertificateForm onSubmit={handleUnmarriedFormSubmit} />;
             case 'character':
