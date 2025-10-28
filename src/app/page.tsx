@@ -12,11 +12,12 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
 import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
+import CharacterCertificateForm from "@/components/character-certificate-form";
 
 
 export default function Home() {
@@ -26,10 +27,10 @@ export default function Home() {
   const [selectedUnion, setSelectedUnion] = useState<string | null>(null);
   const [foundApplication, setFoundApplication] = useState<ApplicationData | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
-  const [applicationType, setApplicationType] = useState<"warish" | "unmarried" | null>(null);
+  const [applicationType, setApplicationType] = useState<"warish" | "unmarried" | "character" | null>(null);
 
   
-  const handleStartApplication = (type: "warish" | "unmarried") => {
+  const handleStartApplication = (type: "warish" | "unmarried" | "character") => {
     setApplicationType(type);
     setStep("verification");
   };
@@ -67,6 +68,35 @@ export default function Home() {
     setFoundApplication({
         ...data,
         id: `UNMARRIED_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+        submissionDate: new Date().toISOString(),
+        status: "Pending",
+        name_bn: data.name_bn,
+        name_en: data.name_en,
+        dod: data.dob, // Using dob for dod as a placeholder
+        gender: "N/A",
+        death_registration_no: data.nid,
+        heirs: [],
+        applicant_relation: "Self",
+        applicant_name: data.name_bn,
+        applicant_nid: data.nid,
+        applicant_dob: data.dob,
+        applicant_signature_name: data.signature,
+    } as unknown as ApplicationData);
+    setStep("result");
+  };
+
+  const handleCharacterFormSubmit = async (data: z.infer<typeof CharacterCertificateSchema>) => {
+    setStep("submitting");
+    // Placeholder for character submission logic
+    console.log("Character Form Submitted", data);
+    setFormState({
+        success: true,
+        message: "আপনার চারিত্রিক সনদের আবেদন সফলভাবে জমা হয়েছে!",
+        applicationId: `CHAR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+    });
+    setFoundApplication({
+        ...data,
+        id: `CHAR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
         submissionDate: new Date().toISOString(),
         status: "Pending",
         name_bn: data.name_bn,
@@ -126,6 +156,9 @@ export default function Home() {
       if (applicationType === 'unmarried') {
           return "অবিবাহিত সনদের জন্য আবেদন";
       }
+      if (applicationType === 'character') {
+          return "চারিত্রিক সনদের জন্য আবেদন";
+      }
       return "";
   }
   
@@ -135,6 +168,9 @@ export default function Home() {
       }
       if (applicationType === 'unmarried') {
           return "Application for Unmarried Certificate";
+      }
+      if (applicationType === 'character') {
+          return "Application for Character Certificate";
       }
       return "";
   }
@@ -151,6 +187,9 @@ export default function Home() {
         }
         if (applicationType === 'unmarried') {
             return <UnmarriedCertificateForm onSubmit={handleUnmarriedFormSubmit} />;
+        }
+        if (applicationType === 'character') {
+            return <CharacterCertificateForm onSubmit={handleCharacterFormSubmit} />;
         }
         return null;
       case "submitting":
