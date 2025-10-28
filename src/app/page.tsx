@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import type { z } from "zod";
-import { Search } from "lucide-react";
+import { Search, HeartPulse } from "lucide-react";
 import Link from "next/link";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +12,7 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
@@ -21,9 +21,10 @@ import CharacterCertificateForm from "@/components/character-certificate-form";
 import MarriedCertificateForm from "@/components/married-certificate-form";
 import WidowCertificateForm from "@/components/widow-certificate-form";
 import DisabilityCertificateForm from "@/components/disability-certificate-form";
+import MedicalCertificateForm from "@/components/medical-certificate-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability";
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -204,6 +205,35 @@ export default function Home() {
     } as unknown as ApplicationData);
     setStep("result");
   };
+  
+    const handleMedicalFormSubmit = async (data: z.infer<typeof MedicalCertificateSchema>) => {
+    setStep("submitting");
+    console.log("Medical Form Submitted", data);
+    const mockId = `MED_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+    setFormState({
+        success: true,
+        message: "আপনার চিকিৎসার জন্য আবেদন সফলভাবে জমা হয়েছে!",
+        applicationId: mockId
+    });
+    setFoundApplication({
+        ...data,
+        id: mockId,
+        submissionDate: new Date().toISOString(),
+        status: "Pending",
+        name_bn: data.name_bn,
+        name_en: data.name_en,
+        dod: data.dob, 
+        gender: "N/A", 
+        death_registration_no: data.nid,
+        heirs: [],
+        applicant_relation: "Self",
+        applicant_name: data.name_bn,
+        applicant_nid: data.nid,
+        applicant_dob: data.dob,
+        applicant_signature_name: data.signature,
+    } as unknown as ApplicationData);
+    setStep("result");
+  };
 
 
   const handleGenericFormSubmit = (type: ApplicationType) => async (data: any) => {
@@ -282,6 +312,7 @@ export default function Home() {
         case 'married': return "বিবাহিত সনদের জন্য আবেদন";
         case 'widow': return "বিধবা সনদের জন্য আবেদন";
         case 'disability': return "প্রতিবন্ধী সনদের জন্য আবেদন";
+        case 'medical': return "বিনামূল্যে চিকিৎসা প্রদানের জন্য আবেদন";
         default: return "আবেদনপত্র";
       }
   }
@@ -298,6 +329,7 @@ export default function Home() {
         case 'married': return "Application for Married Certificate";
         case 'widow': return "Application for Widow Certificate";
         case 'disability': return "Application for Disability Certificate";
+        case 'medical': return "Application for Free Medical Treatment";
         default: return "Application Form";
       }
   }
@@ -330,6 +362,8 @@ export default function Home() {
                  return <WidowCertificateForm onSubmit={handleWidowFormSubmit} />;
             case 'disability':
                  return <DisabilityCertificateForm onSubmit={handleDisabilityFormSubmit} />;
+             case 'medical':
+                 return <MedicalCertificateForm onSubmit={handleMedicalFormSubmit} />;
             default:
                 return null;
         }
@@ -405,3 +439,5 @@ export default function Home() {
     </main>
   );
 }
+
+    

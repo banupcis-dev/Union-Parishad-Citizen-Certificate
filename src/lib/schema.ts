@@ -227,6 +227,7 @@ export const DisabilityCertificateSchema = z.object({
   disability_degree: z.string().min(1, 'প্রতিবন্ধকতার মাত্রা আবশ্যক'),
   
   permanent_address: AddressSchema,
+  is_current_same_as_permanent: z.boolean().default(false),
   current_address: AddressSchema,
 
   signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
@@ -235,3 +236,35 @@ export const DisabilityCertificateSchema = z.object({
     errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
   }),
 });
+
+
+export const MedicalCertificateSchema = z.object({
+  photo: z.string().min(1, 'ছবি আবশ্যক'),
+  name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
+  name_en: z.string().min(1, "Name (in English) is required"),
+  
+  father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
+  father_name_en: z.string().min(1, "Father's Name (in English) is required"),
+  
+  mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
+  mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
+
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
+  
+  illness_details: z.string().min(1, 'অসুখের বিবরণ আবশ্যক'),
+  prescription_doc: z.string().min(1, 'ডাক্তারের ব্যবস্থাপত্র আবশ্যক'),
+  estimated_cost: z.string().min(1, 'আনুমানিক খরচ আবশ্যক'),
+  
+  permanent_address: AddressSchema,
+  is_current_same_as_permanent: z.boolean().default(false),
+  current_address: AddressSchema,
+
+  signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
+  date: z.string().min(1, "তারিখ আবশ্যক"),
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
+  }),
+});
+
+    

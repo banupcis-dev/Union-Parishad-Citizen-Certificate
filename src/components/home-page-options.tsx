@@ -3,10 +3,10 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake, UserX, Accessibility } from "lucide-react";
+import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake, UserX, Accessibility, HeartPulse } from "lucide-react";
 
 interface HomePageOptionsProps {
-  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability") => void;
+  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical") => void;
 }
 
 const certificateOptions = [
@@ -20,6 +20,7 @@ const certificateOptions = [
     { type: "married", icon: HeartHandshake, title: "বিবাহিত সনদ", description: "বিবাহিত সনদপত্রের জন্য এখানে আবেদন করুন।" },
     { type: "widow", icon: UserX, title: "বিধবা সনদ", description: "বিধবা সনদের জন্য এখানে আবেদন করুন।" },
     { type: "disability", icon: Accessibility, title: "প্রতিবন্ধী সনদ", description: "প্রতিবন্ধী সনদের জন্য এখানে আবেদন করুন।" },
+    { type: "medical", icon: HeartPulse, title: "বিনামূল্যে চিকিৎসা", description: "বিনামূল্যে চিকিৎসা সহায়তার জন্য আবেদন করুন।" },
 ];
 
 
@@ -51,3 +52,5 @@ export default function HomePageOptions({ onStartApplication }: HomePageOptionsP
     </div>
   );
 }
+
+    
