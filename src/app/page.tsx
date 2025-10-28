@@ -12,7 +12,7 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema, SingleMarriedCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
@@ -22,9 +22,10 @@ import MarriedCertificateForm from "@/components/married-certificate-form";
 import WidowCertificateForm from "@/components/widow-certificate-form";
 import DisabilityCertificateForm from "@/components/disability-certificate-form";
 import MedicalCertificateForm from "@/components/medical-certificate-form";
+import SingleMarriedCertificateForm from "@/components/single-married-certificate-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical";
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -313,6 +314,7 @@ export default function Home() {
         case 'widow': return "বিধবা সনদের জন্য আবেদন";
         case 'disability': return "প্রতিবন্ধী সনদের জন্য আবেদন";
         case 'medical': return "বিনামূল্যে চিকিৎসা প্রদানের জন্য আবেদন";
+        case 'single-married': return "একমাত্র বিবাহিত স্ত্রী/স্বামী সনদের জন্য আবেদন";
         default: return "আবেদনপত্র";
       }
   }
@@ -330,6 +332,7 @@ export default function Home() {
         case 'widow': return "Application for Widow Certificate";
         case 'disability': return "Application for Disability Certificate";
         case 'medical': return "Application for Free Medical Treatment";
+        case 'single-married': return "Application for Only Married Spouse Certificate";
         default: return "Application Form";
       }
   }
@@ -358,6 +361,8 @@ export default function Home() {
                  return <UnmarriedCertificateForm onSubmit={handleGenericFormSubmit('remarriage')} />;
             case 'married':
                  return <MarriedCertificateForm onSubmit={handleMarriedFormSubmit} />;
+            case 'single-married':
+                 return <SingleMarriedCertificateForm onSubmit={handleGenericFormSubmit('single-married')} />;
             case 'widow':
                  return <WidowCertificateForm onSubmit={handleWidowFormSubmit} />;
             case 'disability':

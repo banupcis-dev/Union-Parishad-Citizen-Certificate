@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake, UserX, Accessibility, HeartPulse } from "lucide-react";
 
 interface HomePageOptionsProps {
-  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical") => void;
+  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married") => void;
 }
 
 const certificateOptions = [
@@ -21,6 +21,7 @@ const certificateOptions = [
     { type: "widow", icon: UserX, title: "বিধবা সনদ", description: "বিধবা সনদের জন্য এখানে আবেদন করুন।" },
     { type: "disability", icon: Accessibility, title: "প্রতিবন্ধী সনদ", description: "প্রতিবন্ধী সনদের জন্য এখানে আবেদন করুন।" },
     { type: "medical", icon: HeartPulse, title: "বিনামূল্যে চিকিৎসা", description: "বিনামূল্যে চিকিৎসা সহায়তার জন্য আবেদন করুন।" },
+    { type: "single-married", icon: UserCheck, title: "একমাত্র বিবাহিত স্ত্রী/স্বামী সনদ", description: "একমাত্র স্ত্রী বা স্বামী প্রমাণের জন্য আবেদন করুন।" },
 ];
 
 
