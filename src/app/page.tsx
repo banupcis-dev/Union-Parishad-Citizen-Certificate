@@ -12,13 +12,14 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
 import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
 import CharacterCertificateForm from "@/components/character-certificate-form";
 import MarriedCertificateForm from "@/components/married-certificate-form";
+import WidowCertificateForm from "@/components/widow-certificate-form";
 
 
 type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow";
@@ -145,6 +146,34 @@ export default function Home() {
     } as unknown as ApplicationData);
     setStep("result");
   };
+  
+   const handleWidowFormSubmit = async (data: z.infer<typeof WidowCertificateSchema>) => {
+    setStep("submitting");
+    console.log("Widow Form Submitted", data);
+    setFormState({
+        success: true,
+        message: "আপনার বিধবা সনদের আবেদন সফলভাবে জমা হয়েছে!",
+        applicationId: `WIDW_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+    });
+    setFoundApplication({
+        ...data,
+        id: `WIDW_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+        submissionDate: new Date().toISOString(),
+        status: "Pending",
+        name_bn: data.name_bn,
+        name_en: data.name_en,
+        dod: data.dob,
+        gender: "N/A",
+        death_registration_no: data.nid,
+        heirs: [],
+        applicant_relation: "Self",
+        applicant_name: data.name_bn,
+        applicant_nid: data.nid,
+        applicant_dob: data.dob,
+        applicant_signature_name: data.signature,
+    } as unknown as ApplicationData);
+    setStep("result");
+  };
 
 
   const handleGenericFormSubmit = (type: ApplicationType) => async (data: any) => {
@@ -221,7 +250,7 @@ export default function Home() {
         case 'landless': return "ভূমিহীন সনদের জন্য আবেদন";
         case 'remarriage': return "পুনঃবিবাহ না হওয়া সনদের জন্য আবেদন";
         case 'married': return "বিবাহিত সনদের জন্য আবেদন";
-        case 'widow': return "বিধবা সনদের জন্য আবেদন করুন";
+        case 'widow': return "বিধবা সনদের জন্য আবেদন";
         default: return "আবেদনপত্র";
       }
   }
@@ -266,7 +295,7 @@ export default function Home() {
             case 'married':
                  return <MarriedCertificateForm onSubmit={handleMarriedFormSubmit} />;
             case 'widow':
-                 return <UnmarriedCertificateForm onSubmit={handleGenericFormSubmit('widow')} />;
+                 return <WidowCertificateForm onSubmit={handleWidowFormSubmit} />;
             default:
                 return null;
         }
