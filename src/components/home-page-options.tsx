@@ -3,10 +3,10 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake, UserX, Accessibility, HeartPulse } from "lucide-react";
+import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake, UserX, Accessibility, HeartPulse, Copy, Briefcase } from "lucide-react";
 
 interface HomePageOptionsProps {
-  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married") => void;
+  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license") => void;
 }
 
 const certificateOptions = [
@@ -22,6 +22,8 @@ const certificateOptions = [
     { type: "disability", icon: Accessibility, title: "প্রতিবন্ধী সনদ", description: "প্রতিবন্ধী সনদের জন্য এখানে আবেদন করুন।" },
     { type: "medical", icon: HeartPulse, title: "বিনামূল্যে চিকিৎসা", description: "বিনামূল্যে চিকিৎসা সহায়তার জন্য আবেদন করুন।" },
     { type: "single-married", icon: UserCheck, title: "একমাত্র বিবাহিত স্ত্রী/স্বামী সনদ", description: "একমাত্র স্ত্রী বা স্বামী প্রমাণের জন্য আবেদন করুন।" },
+    { type: "same-name", icon: Copy, title: "একই নামের সনদ", description: "ভিন্ন নামে পরিচিত একই ব্যক্তির সনদপত্রের জন্য আবেদন করুন।" },
+    { type: "trade-license", icon: Briefcase, title: "ট্রেড লাইসেন্স", description: "ব্যবসার জন্য ট্রেড লাইসেন্স আবেদন করুন।" },
 ];
 
 

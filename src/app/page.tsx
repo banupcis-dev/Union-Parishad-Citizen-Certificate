@@ -12,7 +12,7 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema, SingleMarriedCertificateSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema, SingleMarriedCertificateSchema, SameNameCertificateSchema, TradeLicenseSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
@@ -23,9 +23,11 @@ import WidowCertificateForm from "@/components/widow-certificate-form";
 import DisabilityCertificateForm from "@/components/disability-certificate-form";
 import MedicalCertificateForm from "@/components/medical-certificate-form";
 import SingleMarriedCertificateForm from "@/components/single-married-certificate-form";
+import SameNameCertificateForm from "@/components/same-name-certificate-form";
+import TradeLicenseForm from "@/components/trade-license-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married";
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -315,6 +317,8 @@ export default function Home() {
         case 'disability': return "প্রতিবন্ধী সনদের জন্য আবেদন";
         case 'medical': return "বিনামূল্যে চিকিৎসা প্রদানের জন্য আবেদন";
         case 'single-married': return "একমাত্র বিবাহিত স্ত্রী/স্বামী সনদের জন্য আবেদন";
+        case 'same-name': return "একই নামের সনদের জন্য আবেদন করুন";
+        case 'trade-license': return "ট্রেড লাইসেন্স এর জন্য আবেদন করুন";
         default: return "আবেদনপত্র";
       }
   }
@@ -333,6 +337,8 @@ export default function Home() {
         case 'disability': return "Application for Disability Certificate";
         case 'medical': return "Application for Free Medical Treatment";
         case 'single-married': return "Application for Only Married Spouse Certificate";
+        case 'same-name': return "Application for Same Name Certificate";
+        case 'trade-license': return "Application for Trade License";
         default: return "Application Form";
       }
   }
@@ -369,6 +375,10 @@ export default function Home() {
                  return <DisabilityCertificateForm onSubmit={handleDisabilityFormSubmit} />;
              case 'medical':
                  return <MedicalCertificateForm onSubmit={handleMedicalFormSubmit} />;
+            case 'same-name':
+                return <SameNameCertificateForm onSubmit={handleGenericFormSubmit('same-name')} />;
+            case 'trade-license':
+                return <TradeLicenseForm onSubmit={handleGenericFormSubmit('trade-license')} />;
             default:
                 return null;
         }

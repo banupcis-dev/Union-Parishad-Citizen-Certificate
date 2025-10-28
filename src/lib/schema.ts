@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 
 export const AddressSchema = z.object({
@@ -301,3 +302,9 @@ export const SingleMarriedCertificateSchema = z.object({
     errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
   }),
 });
+
+
+export const SameNameCertificateSchema = CharacterCertificateSchema.extend({});
+export const TradeLicenseSchema = CharacterCertificateSchema.extend({});
+
+    
