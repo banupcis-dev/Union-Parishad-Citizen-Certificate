@@ -12,7 +12,7 @@ import ApplicationForm from "@/components/application-form";
 import SubmissionResult from "@/components/submission-result";
 import ApplicationSearch from "@/components/application-search";
 import HomePageOptions from "@/components/home-page-options";
-import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema } from "@/lib/schema";
+import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
 import type { ApplicationData, FormState } from "@/lib/types";
@@ -20,9 +20,10 @@ import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
 import CharacterCertificateForm from "@/components/character-certificate-form";
 import MarriedCertificateForm from "@/components/married-certificate-form";
 import WidowCertificateForm from "@/components/widow-certificate-form";
+import DisabilityCertificateForm from "@/components/disability-certificate-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow";
+type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -175,6 +176,35 @@ export default function Home() {
     setStep("result");
   };
 
+  const handleDisabilityFormSubmit = async (data: z.infer<typeof DisabilityCertificateSchema>) => {
+    setStep("submitting");
+    console.log("Disability Form Submitted", data);
+    const mockId = `DIS_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+    setFormState({
+        success: true,
+        message: "আপনার প্রতিবন্ধী সনদের আবেদন সফলভাবে জমা হয়েছে!",
+        applicationId: mockId
+    });
+    setFoundApplication({
+        ...data,
+        id: mockId,
+        submissionDate: new Date().toISOString(),
+        status: "Pending",
+        name_bn: data.name_bn,
+        name_en: data.name_en,
+        dod: data.dob, 
+        gender: "N/A", 
+        death_registration_no: data.nid,
+        heirs: [],
+        applicant_relation: "Self",
+        applicant_name: data.name_bn,
+        applicant_nid: data.nid,
+        applicant_dob: data.dob,
+        applicant_signature_name: data.signature,
+    } as unknown as ApplicationData);
+    setStep("result");
+  };
+
 
   const handleGenericFormSubmit = (type: ApplicationType) => async (data: any) => {
     setStep("submitting");
@@ -251,6 +281,7 @@ export default function Home() {
         case 'remarriage': return "পুনঃবিবাহ না হওয়া সনদের জন্য আবেদন";
         case 'married': return "বিবাহিত সনদের জন্য আবেদন";
         case 'widow': return "বিধবা সনদের জন্য আবেদন";
+        case 'disability': return "প্রতিবন্ধী সনদের জন্য আবেদন";
         default: return "আবেদনপত্র";
       }
   }
@@ -266,6 +297,7 @@ export default function Home() {
         case 'remarriage': return "Application for No Remarriage Certificate";
         case 'married': return "Application for Married Certificate";
         case 'widow': return "Application for Widow Certificate";
+        case 'disability': return "Application for Disability Certificate";
         default: return "Application Form";
       }
   }
@@ -296,6 +328,8 @@ export default function Home() {
                  return <MarriedCertificateForm onSubmit={handleMarriedFormSubmit} />;
             case 'widow':
                  return <WidowCertificateForm onSubmit={handleWidowFormSubmit} />;
+            case 'disability':
+                 return <DisabilityCertificateForm onSubmit={handleDisabilityFormSubmit} />;
             default:
                 return null;
         }
