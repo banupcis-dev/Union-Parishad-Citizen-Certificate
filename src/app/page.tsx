@@ -15,7 +15,7 @@ import HomePageOptions from "@/components/home-page-options";
 import { ApplicationSchema, UnmarriedCertificateSchema, CharacterCertificateSchema, MarriedCertificateSchema, WidowCertificateSchema, DisabilityCertificateSchema, MedicalCertificateSchema, SingleMarriedCertificateSchema, SameNameCertificateSchema, TradeLicenseSchema, FamilyCertificateSchema } from "@/lib/schema";
 import { submitApplication, findApplicationById } from "./actions";
 import { Button } from "@/components/ui/button";
-import type { ApplicationData, FormState } from "@/lib/types";
+import type { ApplicationData, FormState, AddressInfo } from "@/lib/types";
 import UnmarriedCertificateForm from "@/components/unmarried-certificate-form";
 import CharacterCertificateForm from "@/components/character-certificate-form";
 import MarriedCertificateForm from "@/components/married-certificate-form";
@@ -35,7 +35,7 @@ export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
   const [formState, setFormState] = useState<FormState>(null);
   const [applicationData, setApplicationData] = useState<z.infer<typeof ApplicationSchema> | null>(null);
-  const [selectedUnion, setSelectedUnion] = useState<string | null>(null);
+  const [selectedAddress, setSelectedAddress] = useState<AddressInfo | null>(null);
   const [foundApplication, setFoundApplication] = useState<ApplicationData | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [applicationType, setApplicationType] = useState<ApplicationType | null>(null);
@@ -276,7 +276,7 @@ export default function Home() {
     setStep("options");
     setFormState(null);
     setApplicationData(null);
-    setSelectedUnion(null);
+    setSelectedAddress(null);
     setFoundApplication(null);
     setSearchError(null);
     setApplicationType(null);
@@ -286,7 +286,7 @@ export default function Home() {
     setStep("form");
     setFormState(null);
     setApplicationData(null);
-    // Keep selectedUnion and applicationType
+    // Keep selectedAddress and applicationType
     setFoundApplication(null);
     setSearchError(null);
   };
@@ -302,9 +302,10 @@ export default function Home() {
     }
   };
   
-  const getUnionNameInBengali = (unionEn: string) => {
-    if (!unionEn) return "";
-    return ` - ${unionEn}`;
+  const getAddressTitle = () => {
+    if (!selectedAddress) return "";
+    const { ward, union, upazila, district } = selectedAddress;
+    return `${ward}নং ${union}, ${upazila}, ${district}`;
   }
   
   const getTitle = () => {
@@ -358,7 +359,7 @@ export default function Home() {
       case "form":
         switch (applicationType) {
             case 'warish':
-                return <ApplicationForm onSubmit={handleWarishFormSubmit} onUnionChange={setSelectedUnion} />;
+                return <ApplicationForm onSubmit={handleWarishFormSubmit} onAddressChange={setSelectedAddress} />;
              case 'family':
                 return <FamilyCertificateForm onSubmit={handleGenericFormSubmit('family')} />;
             case 'unmarried':
@@ -368,7 +369,7 @@ export default function Home() {
             case 'nationality':
                  return <NationalityCertificateForm onSubmit={handleGenericFormSubmit('nationality')} />;
             case 'inheritance':
-                return <ApplicationForm onSubmit={handleGenericFormSubmit('inheritance')} onUnionChange={setSelectedUnion} />;
+                return <ApplicationForm onSubmit={handleGenericFormSubmit('inheritance')} onAddressChange={setSelectedAddress} />;
             case 'landless':
                  return <CharacterCertificateForm onSubmit={handleGenericFormSubmit('landless')} />;
             case 'remarriage':
@@ -422,12 +423,13 @@ export default function Home() {
               <>
                 <CardTitle className="text-center font-headline text-2xl md:text-3xl">
                   {getTitle()}
-                  {selectedUnion && getUnionNameInBengali(selectedUnion)}
                 </CardTitle>
                 <p className="text-center text-muted-foreground">
                   {getSubTitle()}
-                  {selectedUnion && ` - ${selectedUnion}`}
                 </p>
+                {selectedAddress && (
+                    <p className="text-center font-semibold pt-2">{getAddressTitle()}</p>
+                )}
               </>
             )}
           </CardHeader>

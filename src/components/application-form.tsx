@@ -32,13 +32,14 @@ import { Separator } from "@/components/ui/separator";
 import { ApplicationSchema } from "@/lib/schema";
 import { divisions } from "@/lib/address-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { AddressInfo } from "@/lib/types";
 
 
 type ApplicationFormValues = z.infer<typeof ApplicationSchema>;
 
 interface ApplicationFormProps {
   onSubmit: (data: ApplicationFormValues) => Promise<void>;
-  onUnionChange: (union: string | null) => void;
+  onAddressChange: (address: AddressInfo | null) => void;
 }
 
 const SectionTitle = ({ title }: { title: string }) => (
@@ -48,27 +49,41 @@ const SectionTitle = ({ title }: { title: string }) => (
 const AddressFields = ({
   form,
   fieldName,
-  onUnionChange,
+  onAddressChange,
 }: {
   form: any;
   fieldName: "birth_address" | "permanent_address" | "current_address";
-  onUnionChange?: (union: string | null) => void;
+  onAddressChange?: (address: AddressInfo | null) => void;
 }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
   const selectedUpazila = form.watch(`${fieldName}.upazila`);
   const selectedUnion = form.watch(`${fieldName}.union`);
+  const selectedWard = form.watch(`${fieldName}.ward`);
 
   const districts = divisions.find(d => d.name_en === selectedDivision)?.districts || [];
   const upazilas = districts.find(d => d.name_en === selectedDistrict)?.upazilas || [];
   const unions = upazilas.find(u => u.name_en === selectedUpazila)?.unions || [];
 
   useEffect(() => {
-    if (fieldName === 'permanent_address' && onUnionChange) {
+    if (fieldName === 'permanent_address' && onAddressChange) {
+      const divisionData = divisions.find(d => d.name_en === selectedDivision);
+      const districtData = districts.find(d => d.name_en === selectedDistrict);
+      const upazilaData = upazilas.find(u => u.name_en === selectedUpazila);
       const unionData = unions.find(u => u.name_en === selectedUnion);
-      onUnionChange(unionData ? `${unionData.name_bn} / ${unionData.name_en}` : null);
+
+      if (unionData && upazilaData && districtData && divisionData && selectedWard) {
+         onAddressChange({
+            ward: selectedWard,
+            union: unionData.name_bn,
+            upazila: upazilaData.name_bn,
+            district: districtData.name_bn,
+         });
+      } else {
+        onAddressChange(null);
+      }
     }
-  }, [selectedUnion, fieldName, onUnionChange, unions]);
+  }, [selectedDivision, selectedDistrict, selectedUpazila, selectedUnion, selectedWard, fieldName, onAddressChange, divisions, districts, upazilas, unions]);
 
   useEffect(() => {
     form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
@@ -330,7 +345,7 @@ const AddressFields = ({
   </>
 )};
 
-export default function ApplicationForm({ onSubmit, onUnionChange }: ApplicationFormProps) {
+export default function ApplicationForm({ onSubmit, onAddressChange }: ApplicationFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -579,7 +594,7 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
                     )}
                 />
             </div>
-            {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" onUnionChange={onUnionChange} />}
+            {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" onAddressChange={onAddressChange} />}
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">

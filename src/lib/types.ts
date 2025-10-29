@@ -1,3 +1,4 @@
+
 import type { z } from "zod";
 import type { ApplicationSchema, HeirSchema } from "./schema";
 
@@ -18,3 +19,10 @@ export type ApplicationData = z.infer<typeof ApplicationSchema> & {
   submissionDate: string;
   status: Status;
 };
+
+export type AddressInfo = {
+  ward: string;
+  union: string;
+  upazila: string;
+  district: string;
+}
