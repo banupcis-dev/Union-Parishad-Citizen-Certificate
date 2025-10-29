@@ -566,9 +566,13 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                         </FormControl>
                         <SelectContent>
                             <SelectItem value="কৃষক">কৃষক</SelectItem>
-                            <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
-                            <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
-                            <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
+                            <SelectItem value="মৎস্যজীবী">মৎস্যজীবী</SelectItem>
+                            <SelectItem value="পশুপালক">পশুপালক</SelectItem>
+                            <SelectItem value="দিনমজুর">দিনমজুর</SelectItem>
+                            <SelectItem value="কৃষি শ্রমিক">কৃষি শ্রমিক</SelectItem>
+                            <SelectItem value="বাগান কর্মী">বাগান কর্মী</SelectItem>
+                            <SelectItem value="মৌচাষী">মৌচাষী</SelectItem>
+                            <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
                             <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
                         </SelectContent>
                     </Select>
@@ -583,9 +587,21 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
-                    <FormControl>
-                      <Input placeholder="সর্বশেষ শিক্ষাগত যোগ্যতা" {...field} />
-                    </FormControl>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                          <SelectTrigger>
+                          <SelectValue placeholder="শিক্ষাগত যোগ্যতা নির্বাচন করুন" />
+                          </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                          <SelectItem value="পিএসসি">পিএসসি</SelectItem>
+                          <SelectItem value="জিএসসি">জিএসসি</SelectItem>
+                          <SelectItem value="এসএসসি">এসএসসি</SelectItem>
+                          <SelectItem value="এইচএসসি">এইচএসসি</SelectItem>
+                          <SelectItem value="ব্যাচেলর ডিগ্রী">ব্যাচেলর ডিগ্রী</SelectItem>
+                          <SelectItem value="মাষ্টারস">মাষ্টারস</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -786,6 +802,8 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
     </Form>
   );
 }
+
+    
 
     
 
