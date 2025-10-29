@@ -602,7 +602,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                           <SelectItem value="এসএসসি">এসএসসি</SelectItem>
                           <SelectItem value="এইচএসসি">এইচএসসি</SelectItem>
                           <SelectItem value="ব্যাচেলর ডিগ্রী">ব্যাচেলর ডিগ্রী</SelectItem>
-                          <SelectItem value="মাষ্টারস">মাষ্টারস</SelectItem>
+                          <SelectItem value="মাস্টার্স">মাস্টার্স</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
