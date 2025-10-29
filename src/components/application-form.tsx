@@ -823,7 +823,7 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
         
         <div className="space-y-4 rounded-lg border p-6 text-center">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <FormField control={form.control} name="verifier_name" render={({ field }) => (<FormItem><FormLabel>যাচাই কারীর নাম ও স্বাক্ষর / Verifier's Name & Signature</FormLabel><FormControl><Input placeholder="যাচাইকারী কর্মকর্তার জন্য" disabled {...field} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="verifier_name" render={({ field }) => (<FormItem><FormLabel>যাচাইকারীর স্বাক্ষর (মেম্বার/চেয়ারম্যান)</FormLabel><FormControl><Input placeholder="যাচাইকারী কর্মকর্তার জন্য" disabled {...field} /></FormControl></FormItem>)} />
                 <FormField control={form.control} name="applicant_signature_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম ও স্বাক্ষর / Applicant's Name & Signature</FormLabel><FormControl><Input placeholder="আপনার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
             </div>
         </div>
