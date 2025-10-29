@@ -470,7 +470,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
+                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" maxLength={17} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -573,6 +573,9 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                             <SelectItem value="বাগান কর্মী">বাগান কর্মী</SelectItem>
                             <SelectItem value="মৌচাষী">মৌচাষী</SelectItem>
                             <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
+                            <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
+                            <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
+                            <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
                             <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
                         </SelectContent>
                     </Select>
@@ -617,7 +620,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                   <FormItem>
                     <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="মোবাইল নম্বর" {...field} maxLength={11}/>
+                      <Input placeholder="মোবাইল নম্বর" maxLength={11} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -802,6 +805,8 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
     </Form>
   );
 }
+
+    
 
     
 
