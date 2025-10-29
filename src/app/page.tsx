@@ -26,6 +26,7 @@ import SingleMarriedCertificateForm from "@/components/single-married-certificat
 import SameNameCertificateForm from "@/components/same-name-certificate-form";
 import TradeLicenseForm from "@/components/trade-license-form";
 import FamilyCertificateForm from "@/components/family-certificate-form";
+import NationalityCertificateForm from "@/components/nationality-certificate-form";
 
 
 type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license" | "family";
@@ -363,7 +364,7 @@ export default function Home() {
             case 'character':
                 return <CharacterCertificateForm onSubmit={handleCharacterFormSubmit} />;
             case 'nationality':
-                 return <CharacterCertificateForm onSubmit={handleGenericFormSubmit('nationality')} />;
+                 return <NationalityCertificateForm onSubmit={handleGenericFormSubmit('nationality')} />;
             case 'inheritance':
                 return <ApplicationForm onSubmit={handleGenericFormSubmit('inheritance')} onUnionChange={setSelectedUnion} />;
             case 'landless':
@@ -459,5 +460,7 @@ export default function Home() {
     </main>
   );
 }
+
+    
 
     
