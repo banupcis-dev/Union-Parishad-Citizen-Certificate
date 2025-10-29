@@ -33,8 +33,8 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
     year: 'numeric'
   });
 
-  const getAddressLine = (addr: typeof permanent_address) => {
-    return `ডাকঘর: ${addr.post_office}, উপজেলা: ${addr.upazila}, জেলা: ${addr.district}, বাংলাদেশ।`;
+  const getAddressLine = () => {
+    return `${permanent_address.upazila}, ${permanent_address.district}।`;
   };
   
   const getUnionName = (addr: typeof permanent_address) => {
@@ -54,7 +54,7 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
         <h2 className="text-2xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h2>
         <p className="font-bold">স্থানীয় সরকার বিভাগ</p>
         <h1 className="text-4xl font-bold text-green-800 my-2">{`৮নং ${unionName} ইউনিয়ন পরিষদ`}</h1>
-        <p>{getAddressLine(permanent_address)}</p>
+        <p>{getAddressLine()}</p>
       </div>
 
       <div className="flex justify-center my-6">
