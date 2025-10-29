@@ -19,6 +19,7 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
     permanent_address,
     heirs,
     dod,
+    certificate_comment,
   } = applicationData;
 
   const formattedSubmissionDate = new Date(submissionDate).toLocaleDateString('bn-BD', {
@@ -53,7 +54,7 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
       <div className="text-center mb-6">
         <h2 className="text-2xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h2>
         <h1 className="text-4xl font-bold text-green-800 my-2">{`${wardNo}নং ${unionName} ইউনিয়ন পরিষদ`}</h1>
-        <p>{getAddressLine()}</p>
+        <p>{`${permanent_address.upazila}, ${permanent_address.district}`}</p>
       </div>
 
       <div className="flex justify-center my-6">
@@ -83,6 +84,8 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
           - অত্র ইউনিয়নের একজন স্থায়ী বাসিন্দা ছিলেন। তিনি গত <span className="font-semibold border-b border-dotted border-black px-2">{formattedDod}</span> তারিখে মৃত্যুবরণ করেন।
           মৃত্যুকালে তিনি নিম্নবর্ণিত ওয়ারিশগণকে রাখিয়া যান।
         </p>
+        
+        {certificate_comment && <p>{certificate_comment}</p>}
 
         <h4 className="text-xl font-bold pt-6 pb-2 text-center underline">ওয়ারিশগণের তালিকা</h4>
         <div className="w-full">
@@ -129,3 +132,5 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
     </div>
   );
 }
+
+    
