@@ -331,6 +331,9 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
       name_en: "",
       gender: "",
       applicant_phone: "",
+      education: "",
+      religion: "",
+      profession: "",
       father_name_bn: "",
       father_name_en: "",
       father_nationality: "বাংলাদেশী",
@@ -511,20 +514,6 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
               )}
             />
             <FormField
-                control={form.control}
-                name="applicant_phone"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
-                    <FormControl>
-                      <Input placeholder="মোবাইল নম্বর" {...field} maxLength={11}/>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-          </div>
-          <FormField
               control={form.control}
               name="nationality"
               render={({ field }) => (
@@ -537,6 +526,65 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                 </FormItem>
               )}
             />
+          </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                 <FormField
+                control={form.control}
+                name="religion"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>ধর্ম</FormLabel>
+                    <FormControl>
+                      <Input placeholder="ধর্ম" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+               <FormField
+                control={form.control}
+                name="profession"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>পেশা</FormLabel>
+                    <FormControl>
+                      <Input placeholder="পেশা" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </div>
+            <FormField
+                control={form.control}
+                name="education"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
+                    <FormControl>
+                      <Input placeholder="শিক্ষাগত যোগ্যতা" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+        </div>
+        
+        <div className="space-y-4 rounded-lg border p-6">
+             <SectionTitle title="আবেদনকারীর বিবরণ" />
+             <FormField
+                control={form.control}
+                name="applicant_phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
+                    <FormControl>
+                      <Input placeholder="মোবাইল নম্বর" {...field} maxLength={11}/>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">

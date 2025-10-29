@@ -75,7 +75,7 @@ export const ApplicationSchema = z.object({
   applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
-  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে'),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   
   verifier_name: z.string().optional(),
   applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
@@ -120,7 +120,10 @@ export const CharacterCertificateSchema = z.object({
   name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
   name_en: z.string().min(1, "Name (in English) is required"),
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
-  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে'),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  education: z.string().optional(),
+  religion: z.string().optional(),
+  profession: z.string().optional(),
   
   father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
   father_name_en: z.string().min(1, "Father's Name (in English) is required"),
