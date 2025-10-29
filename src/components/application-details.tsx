@@ -90,17 +90,18 @@ export function ApplicationDetails({ applicationData }: ApplicationDetailsProps)
             </div>
         </div>
         
-        <div className="border-t pt-4 mt-4">
-            <h3 className="font-semibold mb-2 text-base">আবেদনকারী</h3>
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
-                <DetailRow label="নাম" value={applicationData.applicant_name} />
-                {!isWarishCertificate && <DetailRow label="মোবাইল" value={applicationData.applicant_phone} />}
-                {isWarishCertificate && <DetailRow label="সম্পর্ক" value={applicationData.applicant_relation} />}
-                <DetailRow label="জন্ম তারিখ" value={new Date(applicationData.applicant_dob).toLocaleDateString('bn-BD')} />
-                {isWarishCertificate && <DetailRow label="মোবাইল" value={applicationData.applicant_phone} />}
-                <DetailRow label="জন্ম নিবন্ধন" value={applicationData.applicant_nid} />
+        {isWarishCertificate && (
+            <div className="border-t pt-4 mt-4">
+                <h3 className="font-semibold mb-2 text-base">আবেদনকারী</h3>
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                    <DetailRow label="নাম" value={applicationData.applicant_name} />
+                    <DetailRow label="সম্পর্ক" value={applicationData.applicant_relation} />
+                    <DetailRow label="জন্ম তারিখ" value={new Date(applicationData.applicant_dob).toLocaleDateString('bn-BD')} />
+                    <DetailRow label="মোবাইল" value={applicationData.applicant_phone} />
+                    <DetailRow label="জন্ম নিবন্ধন" value={applicationData.applicant_nid} />
+                </div>
             </div>
-        </div>
+        )}
 
         <div className="border-t pt-4 mt-4">
             <h3 className="font-semibold mb-2 text-base">জন্মস্থানের ঠিকানা</h3>
