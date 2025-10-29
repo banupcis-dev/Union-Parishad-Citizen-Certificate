@@ -535,7 +535,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                   <FormItem>
                     <FormLabel>ধর্ম</FormLabel>
                     <FormControl>
-                      <Input placeholder="ধর্ম" {...field} />
+                      <Input placeholder="যেমন: ইসলাম, হিন্দু, বৌদ্ধ" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -548,7 +548,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                   <FormItem>
                     <FormLabel>পেশা</FormLabel>
                     <FormControl>
-                      <Input placeholder="পেশা" {...field} />
+                      <Input placeholder="যেমন: কৃষক, চাকুরী, প্রবাসী" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -562,7 +562,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                   <FormItem>
                     <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
                     <FormControl>
-                      <Input placeholder="শিক্ষাগত যোগ্যতা" {...field} />
+                      <Input placeholder="সর্বশেষ শিক্ষাগত যোগ্যতা" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -764,3 +764,5 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
     </Form>
   );
 }
+
+    
