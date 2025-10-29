@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { ApplicationData } from "@/lib/types";
@@ -50,7 +51,8 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
     }}>
       <div className="text-center mb-6">
         <p>বিসমিল্লাহির রাহমানির রাহিম</p>
-        <h2 className="text-2xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ</h2>
+        <h2 className="text-2xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h2>
+        <p className="font-bold">স্থানীয় সরকার বিভাগ</p>
         <h1 className="text-4xl font-bold text-green-800 my-2">{`৮নং ${unionName} ইউনিয়ন পরিষদ`}</h1>
         <p>{getAddressLine(permanent_address)}</p>
       </div>
