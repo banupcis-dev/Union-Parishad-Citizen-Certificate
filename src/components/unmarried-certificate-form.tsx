@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -455,7 +456,7 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} />
+                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -667,3 +668,5 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
     </Form>
   );
 }
+
+    

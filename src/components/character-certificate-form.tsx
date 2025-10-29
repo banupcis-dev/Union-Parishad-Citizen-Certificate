@@ -456,7 +456,7 @@ export default function CharacterCertificateForm({ onSubmit }: CharacterCertific
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} />
+                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -668,3 +668,5 @@ export default function CharacterCertificateForm({ onSubmit }: CharacterCertific
     </Form>
   );
 }
+
+    

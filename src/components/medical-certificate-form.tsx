@@ -450,7 +450,7 @@ export default function MedicalCertificateForm({ onSubmit }: MedicalCertificateF
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="রোগীর জন্ম নিবন্ধন নম্বর" {...field} />
+                      <Input placeholder="রোগীর জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -685,5 +685,7 @@ export default function MedicalCertificateForm({ onSubmit }: MedicalCertificateF
     </Form>
   );
 }
+
+    
 
     

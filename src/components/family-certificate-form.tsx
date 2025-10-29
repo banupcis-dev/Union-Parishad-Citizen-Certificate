@@ -464,7 +464,7 @@ export default function FamilyCertificateForm({ onSubmit }: FamilyCertificateFor
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} />
+                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -662,7 +662,7 @@ export default function FamilyCertificateForm({ onSubmit }: FamilyCertificateFor
                         render={({ field }) => (
                             <FormItem>
                             <FormControl>
-                                <Input placeholder="জন্ম নিবন্ধন নম্বর" {...field} />
+                                <Input placeholder="জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -825,3 +825,5 @@ export default function FamilyCertificateForm({ onSubmit }: FamilyCertificateFor
     </Form>
   );
 }
+
+    
