@@ -72,7 +72,7 @@ export const ApplicationSchema = z.object({
   }),
 
   applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
-  applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
   
@@ -94,7 +94,7 @@ export const UnmarriedCertificateSchema = z.object({
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
   mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
 
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
   
@@ -127,7 +127,7 @@ export const CharacterCertificateSchema = z.object({
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
   mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
 
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
   
@@ -162,7 +162,7 @@ export const MarriedCertificateSchema = z.object({
   spouse_name_bn: z.string().min(1, "স্বামীর/স্ত্রীর নাম (বাংলায়) আবশ্যক"),
   spouse_name_en: z.string().min(1, "Spouse's Name (in English) is required"),
 
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
   
@@ -200,7 +200,7 @@ export const WidowCertificateSchema = z.object({
   husband_death_date: z.string().min(1, "স্বামীর মৃত্যুর তারিখ আবশ্যক"),
   husband_death_certificate: z.string().min(1, "স্বামীর মৃত্যুর সনদ আবশ্যক"),
 
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
   
@@ -231,7 +231,7 @@ export const DisabilityCertificateSchema = z.object({
   mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
 
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   
   disability_type: z.string().min(1, 'প্রতিবন্ধকতার ধরন আবশ্যক'),
@@ -260,7 +260,7 @@ export const MedicalCertificateSchema = z.object({
   mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
 
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   
   illness_details: z.string().min(1, 'অসুখের বিবরণ আবশ্যক'),
@@ -294,7 +294,7 @@ export const SingleMarriedCertificateSchema = z.object({
   spouse_name_bn: z.string().min(1, "স্বামীর/স্ত্রীর নাম (বাংলায়) আবশ্যক"),
   spouse_name_en: z.string().min(1, "Spouse's Name (in English) is required"),
 
-  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
   
@@ -326,7 +326,7 @@ export const FamilyCertificateSchema = z.object({
     mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
     mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
   
-    nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে"),
+    nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
     dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
     nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
     
@@ -350,3 +350,5 @@ export const FamilyCertificateSchema = z.object({
 
 export const SameNameCertificateSchema = CharacterCertificateSchema.extend({});
 export const TradeLicenseSchema = CharacterCertificateSchema.extend({});
+
+    
