@@ -54,7 +54,7 @@ export default function CertificatePage({ params }: { params: { id: string } }) 
                     প্রিন্ট করুন
                 </Button>
             </div>
-            <div className="bg-white p-2" id="certificate-wrapper">
+            <div className="bg-white p-2" id="printable-area">
                  <WarishCertificate applicationData={application} />
             </div>
         </div>

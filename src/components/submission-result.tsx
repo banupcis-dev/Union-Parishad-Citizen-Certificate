@@ -50,8 +50,9 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
               </Button>
             </div>
           </div>
-          <ApplicationDetails applicationData={applicationData} />
-
+          <div id="printable-area">
+            <ApplicationDetails applicationData={applicationData} />
+          </div>
         </>
       ) : result.isDuplicate ? (
         <div className="no-print">
