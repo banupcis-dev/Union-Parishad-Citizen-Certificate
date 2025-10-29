@@ -119,6 +119,8 @@ export const CharacterCertificateSchema = z.object({
   photo: z.string().min(1, 'ছবি আবশ্যক'),
   name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
   name_en: z.string().min(1, "Name (in English) is required"),
+  gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে'),
   
   father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
   father_name_en: z.string().min(1, "Father's Name (in English) is required"),
@@ -351,5 +353,3 @@ export const FamilyCertificateSchema = z.object({
 
 export const SameNameCertificateSchema = CharacterCertificateSchema.extend({});
 export const TradeLicenseSchema = CharacterCertificateSchema.extend({});
-
-    

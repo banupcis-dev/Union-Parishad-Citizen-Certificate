@@ -113,7 +113,8 @@ export default function Home() {
         name_bn: data.name_bn,
         name_en: data.name_en,
         dod: data.dob, // Using dob for dod as a placeholder
-        gender: "N/A",
+        gender: data.gender,
+        applicant_phone: data.applicant_phone,
         death_registration_no: data.nid,
         heirs: [],
         applicant_relation: "Self",
@@ -258,7 +259,8 @@ export default function Home() {
         name_bn: data.name_bn,
         name_en: data.name_en,
         dod: data.dob || new Date().toISOString(),
-        gender: "N/A",
+        gender: data.gender || "N/A",
+        applicant_phone: data.applicant_phone || 'N/A',
         death_registration_no: data.nid || 'N/A',
         heirs: [],
         applicant_relation: "Self",
@@ -460,7 +462,3 @@ export default function Home() {
     </main>
   );
 }
-
-    
-
-    

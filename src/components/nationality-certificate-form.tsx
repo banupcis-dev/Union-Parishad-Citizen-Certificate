@@ -329,6 +329,8 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
       photo: "",
       name_bn: "",
       name_en: "",
+      gender: "",
+      applicant_phone: "",
       father_name_bn: "",
       father_name_en: "",
       father_nationality: "বাংলাদেশী",
@@ -479,6 +481,43 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                     <FormLabel>জন্ম তারিখ</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+             <FormField
+              control={form.control}
+              name="gender"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>লিঙ্গ / Gender</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="লিঙ্গ নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="পুরুষ">পুরুষ / Male</SelectItem>
+                      <SelectItem value="নারী">নারী / Female</SelectItem>
+                      <SelectItem value="তৃতীয় লিঙ্গ">তৃতীয় লিঙ্গ / Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+                control={form.control}
+                name="applicant_phone"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
+                    <FormControl>
+                      <Input placeholder="মোবাইল নম্বর" {...field} maxLength={11}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -677,5 +716,3 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
     </Form>
   );
 }
-
-    
