@@ -26,8 +26,8 @@ const getDeliveryDate = (submissionDate: string) => {
     });
 }
 
-const DetailRow = ({ label, value }: { label: string, value?: string | null }) => (
-    value ? <div><span className="font-semibold">{label}:</span> {value}</div> : null
+const DetailRow = ({ label, value }: { label: string, value?: string | null | boolean }) => (
+    value ? <div><span className="font-semibold">{label}:</span> {typeof value === 'boolean' ? (value ? 'হ্যাঁ' : 'না') : value}</div> : null
 );
 
 export function ApplicationDetails({ applicationData }: ApplicationDetailsProps) {
@@ -44,7 +44,7 @@ export function ApplicationDetails({ applicationData }: ApplicationDetailsProps)
 
 
   return (
-    <Card className="print-card w-full max-w-2xl text-left mt-6">
+    <Card className="print-card w-full max-w-4xl text-left mt-6">
       <CardHeader>
         <div className="flex flex-col sm:flex-row items-center gap-4">
              {applicationData.photo && (
@@ -70,11 +70,12 @@ export function ApplicationDetails({ applicationData }: ApplicationDetailsProps)
               </>
             ) : (
                <>
-                <DetailRow label="আবেদনকারীর নাম (বাংলা)" value={applicationData.name_bn} />
-                <DetailRow label="Applicant's Name (English)" value={applicationData.name_en} />
+                <DetailRow label="নাগরিকের নাম (বাংলা)" value={applicationData.name_bn} />
+                <DetailRow label="Citizen's Name (English)" value={applicationData.name_en} />
                 <DetailRow label="জন্ম তারিখ" value={new Date(applicationData.applicant_dob).toLocaleDateString('bn-BD')} />
-                 <DetailRow label="লিঙ্গ" value={applicationData.gender} />
+                <DetailRow label="লিঙ্গ" value={applicationData.gender} />
                 <DetailRow label="জন্ম নিবন্ধন নং" value={applicationData.applicant_nid} />
+                <DetailRow label="মোবাইল" value={applicationData.applicant_phone} />
                </>
             )}
             
@@ -91,7 +92,7 @@ export function ApplicationDetails({ applicationData }: ApplicationDetailsProps)
         </div>
         
         {isWarishCertificate && (
-            <div className="border-t pt-4 mt-4">
+             <div className="border-t pt-4 mt-4">
                 <h3 className="font-semibold mb-2 text-base">আবেদনকারী</h3>
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
                     <DetailRow label="নাম" value={applicationData.applicant_name} />

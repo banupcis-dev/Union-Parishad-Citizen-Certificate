@@ -112,10 +112,10 @@ export default function Home() {
         status: "Pending",
         name_bn: data.name_bn,
         name_en: data.name_en,
-        dod: data.dob, // Using dob for dod as a placeholder
+        dod: '',
         gender: data.gender,
         applicant_phone: data.applicant_phone,
-        death_registration_no: data.nid,
+        death_registration_no: '',
         heirs: [],
         applicant_relation: "Self",
         applicant_name: data.name_bn,
@@ -251,24 +251,25 @@ export default function Home() {
         message: `আপনার ${getTitle()} সফলভাবে জমা হয়েছে!`,
         applicationId: mockId
     });
-    setFoundApplication({
-        ...data,
-        id: mockId,
-        submissionDate: new Date().toISOString(),
-        status: "Pending",
-        name_bn: data.name_bn,
-        name_en: data.name_en,
-        dod: "", // Not applicable for these certs
-        gender: data.gender,
-        applicant_phone: data.applicant_phone,
-        death_registration_no: "", // Not applicable
-        heirs: [],
-        applicant_relation: "Self",
-        applicant_name: data.name_bn,
-        applicant_nid: data.nid,
-        applicant_dob: data.dob,
-        applicant_signature_name: data.signature,
-    } as unknown as ApplicationData);
+    
+    // Dynamically build application data
+    const application: Partial<ApplicationData> = {
+      ...data,
+      id: mockId,
+      submissionDate: new Date().toISOString(),
+      status: 'Pending',
+      applicant_name: data.name_bn,
+      applicant_nid: data.nid,
+      applicant_dob: data.dob,
+      heirs: 'family_members' in data ? data.family_members : [],
+    };
+
+    if (type !== 'warish' && type !== 'inheritance') {
+        application.applicant_relation = 'Self';
+    }
+
+
+    setFoundApplication(application as ApplicationData);
     setStep("result");
   };
   

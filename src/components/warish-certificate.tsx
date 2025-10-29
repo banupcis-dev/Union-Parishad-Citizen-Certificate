@@ -51,7 +51,6 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
         borderImage: `url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' stroke='%23059669' stroke-width='16' stroke-dasharray='30%2c 10' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e") 10 / 1 / 0 stretch`
     }}>
       <div className="text-center mb-6">
-        <p>বিসমিল্লাহির রাহমানির রাহিম</p>
         <h2 className="text-2xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h2>
         <h1 className="text-4xl font-bold text-green-800 my-2">{`${wardNo}নং ${unionName} ইউনিয়ন পরিষদ`}</h1>
         <p>{getAddressLine()}</p>
@@ -119,7 +118,7 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
             <p className="border-t-2 border-dashed border-black pt-2 font-semibold">{chairmanName}</p>
             <p>চেয়ারম্যান</p>
             <p>{`${wardNo}নং ${unionName} ইউনিয়ন পরিষদ`}</p>
-            <p>হোমনা, কুমিল্লা।</p>
+            <p>{getAddressLine()}</p>
         </div>
       </div>
 

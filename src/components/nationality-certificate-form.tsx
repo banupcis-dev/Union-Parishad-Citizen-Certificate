@@ -397,13 +397,13 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
         <div className="space-y-4 rounded-lg border p-6">
-          <SectionTitle title="আবেদনকারীর পরিচিতি" />
+          <SectionTitle title="নাগরিকের পরিচিতি" />
           <FormField
             control={form.control}
             name="photo"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>আবেদনকারীর ছবি</FormLabel>
+                <FormLabel>নাগরিকের ছবি</FormLabel>
                 <FormControl>
                   <div className="flex items-center gap-4">
                     <div className="relative h-24 w-24 rounded-md border bg-muted">
@@ -440,9 +440,9 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
               name="name_bn"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>আপনার নাম (বাংলায়)</FormLabel>
+                  <FormLabel>নাগরিকের নাম (বাংলায়)</FormLabel>
                   <FormControl>
-                    <Input placeholder="আপনার সম্পূর্ণ নাম বাংলায় লিখুন" {...field} />
+                    <Input placeholder="নাগরিকের সম্পূর্ণ নাম বাংলায় লিখুন" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -453,9 +453,9 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
               name="name_en"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Your Name (in English)</FormLabel>
+                  <FormLabel>Citizen's Name (in English)</FormLabel>
                   <FormControl>
-                    <Input placeholder="Your full name in English" {...field} />
+                    <Input placeholder="Citizen's full name in English" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -470,7 +470,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" maxLength={17} {...field} />
+                      <Input placeholder="নাগরিকের জন্ম নিবন্ধন নম্বর" maxLength={17} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -506,7 +506,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                     <SelectContent>
                       <SelectItem value="পুরুষ">পুরুষ / Male</SelectItem>
                       <SelectItem value="নারী">নারী / Female</SelectItem>
-                      <SelectItem value="তৃতীয় লিঙ্গ">তৃতীয় লিঙ্গ / Other</SelectItem>
+                      <SelectItem value="অন্যান্য">অন্যান্য / Other</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
