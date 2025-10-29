@@ -364,6 +364,7 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
       applicant_nid: "",
       applicant_dob: "",
       applicant_name: "",
+      applicant_phone: "",
       verifier_name: "",
       applicant_signature_name: ""
     },
@@ -780,6 +781,7 @@ export default function ApplicationForm({ onSubmit, onUnionChange }: Application
             
             <div className="space-y-4 rounded-md border bg-muted/50 p-4 animate-in fade-in-50">
                 <FormField control={form.control} name="applicant_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম / Applicant's Name</FormLabel><FormControl><Input placeholder="আবেদনকারীর পুরো নাম" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="applicant_phone" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর মোবাইল নম্বর / Applicant's Mobile No.</FormLabel><FormControl><Input placeholder="মোবাইল নম্বর" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="applicant_nid" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17 Digit BRN" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="applicant_dob" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর জন্ম তারিখ / Applicant's Date of Birth</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
             </div>

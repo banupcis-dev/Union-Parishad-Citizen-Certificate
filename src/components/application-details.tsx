@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
@@ -31,6 +32,14 @@ const DetailRow = ({ label, value }: { label: string, value?: string | null }) =
 
 export function ApplicationDetails({ applicationData }: ApplicationDetailsProps) {
   if (!applicationData) return null;
+  
+  const getFullAddress = (address: ApplicationData['current_address'], lang: 'bn' | 'en') => {
+      if(lang === 'bn') {
+          return `${address.house_name}, ${address.village}, ${address.post_office}, ওয়ার্ড-${address.ward}, ${address.union.split(' / ')[0]}, ${address.upazila}, ${address.district}, ${address.division}`;
+      }
+      return `${address.house_name_en}, ${address.village_en}, ${address.post_office_en}, Ward-${address.ward}, ${address.union.split(' / ')[1] || address.union.split(' / ')[0]}, ${address.upazila}, ${address.district}, ${address.division}`;
+  }
+
 
   return (
     <Card className="print-card w-full max-w-2xl text-left mt-6">
@@ -65,12 +74,34 @@ export function ApplicationDetails({ applicationData }: ApplicationDetailsProps)
                 <DetailRow label="Mother's Name" value={applicationData.mother_name_en} />
             </div>
         </div>
+        
+        <div className="border-t pt-4 mt-4">
+            <h3 className="font-semibold mb-2 text-base">আবেদনকারী</h3>
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm">
+                <DetailRow label="নাম" value={applicationData.applicant_name} />
+                <DetailRow label="সম্পর্ক" value={applicationData.applicant_relation} />
+                <DetailRow label="জন্ম তারিখ" value={new Date(applicationData.applicant_dob).toLocaleDateString('bn-BD')} />
+                <DetailRow label="মোবাইল" value={applicationData.applicant_phone} />
+                <DetailRow label="জন্ম নিবন্ধন" value={applicationData.applicant_nid} />
+            </div>
+        </div>
 
         <div className="border-t pt-4 mt-4">
+            <h3 className="font-semibold mb-2 text-base">জন্মস্থানের ঠিকানা</h3>
+             <p className="text-sm">{getFullAddress(applicationData.birth_address, 'bn')}</p>
+             <p className="text-sm">{getFullAddress(applicationData.birth_address, 'en')}</p>
+        </div>
+
+        <div className="border-t pt-4 mt-4">
+            <h3 className="font-semibold mb-2 text-base">স্থায়ী ঠিকানা</h3>
+             <p className="text-sm">{getFullAddress(applicationData.permanent_address, 'bn')}</p>
+             <p className="text-sm">{getFullAddress(applicationData.permanent_address, 'en')}</p>
+        </div>
+        
+        <div className="border-t pt-4 mt-4">
             <h3 className="font-semibold mb-2 text-base">বর্তমান ঠিকানা</h3>
-             <p className="text-sm">
-                {`${applicationData.current_address.house_name_en}, ${applicationData.current_address.village_en}, ${applicationData.current_address.post_office_en}, Ward-${applicationData.current_address.ward}, ${applicationData.current_address.union}, ${applicationData.current_address.upazila}, ${applicationData.current_address.district}, ${applicationData.current_address.division}`}
-            </p>
+             <p className="text-sm">{getFullAddress(applicationData.current_address, 'bn')}</p>
+             <p className="text-sm">{getFullAddress(applicationData.current_address, 'en')}</p>
         </div>
         
         <div className="border-t pt-4 mt-4">
@@ -80,6 +111,7 @@ export function ApplicationDetails({ applicationData }: ApplicationDetailsProps)
         
         <div className="border-t pt-4 mt-4 flex justify-between text-xs">
             <div>
+                 <p className="font-semibold">{applicationData.applicant_signature_name}</p>
                 <p className="mt-8 border-t-2 border-dashed w-48 text-center pt-2">আবেদনকারীর স্বাক্ষর</p>
             </div>
              <div>

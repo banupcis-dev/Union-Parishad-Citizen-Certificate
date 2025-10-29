@@ -75,6 +75,7 @@ export const ApplicationSchema = z.object({
   applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে'),
   
   verifier_name: z.string().optional(),
   applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
