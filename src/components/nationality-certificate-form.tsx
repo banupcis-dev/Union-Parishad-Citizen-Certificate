@@ -529,27 +529,49 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
           </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                  <FormField
-                control={form.control}
-                name="religion"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>ধর্ম</FormLabel>
-                    <FormControl>
-                      <Input placeholder="যেমন: ইসলাম, হিন্দু, বৌদ্ধ" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+                    control={form.control}
+                    name="religion"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>ধর্ম</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger>
+                                <SelectValue placeholder="ধর্ম নির্বাচন করুন" />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="ইসলাম">ইসলাম</SelectItem>
+                                <SelectItem value="হিন্দু">হিন্দু</SelectItem>
+                                <SelectItem value="বৌদ্ধ">বৌদ্ধ</SelectItem>
+                                <SelectItem value="খ্রিস্টান">খ্রিস্টান</SelectItem>
+                                <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
                <FormField
                 control={form.control}
                 name="profession"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>পেশা</FormLabel>
-                    <FormControl>
-                      <Input placeholder="যেমন: কৃষক, চাকুরী, প্রবাসী" {...field} />
-                    </FormControl>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                            <SelectValue placeholder="পেশা নির্বাচন করুন" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="কৃষক">কৃষক</SelectItem>
+                            <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
+                            <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
+                            <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
+                            <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                        </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -764,5 +786,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
     </Form>
   );
 }
+
+    
 
     
