@@ -84,29 +84,29 @@
 }
 
 @media print {
-  body * {
-    visibility: hidden;
+  body > *:not(#printable-area) {
+    display: none !important;
   }
-  #printable-area, #printable-area * {
-    visibility: visible;
-  }
-  #printable-area {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-  }
+  
   .no-print {
     display: none !important;
   }
-  main, .main-container {
-      padding: 0;
-      margin: 0;
-  }
-  #certificate-wrapper, .print-card {
+
+  #printable-area {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
     padding: 0;
     margin: 0;
+  }
+
+  .print-card, #certificate-wrapper {
     box-shadow: none !important;
     border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 }
