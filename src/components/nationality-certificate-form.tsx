@@ -334,9 +334,13 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
       education: "",
       religion: "",
       profession: "",
+      father_nid: "",
+      father_dob: "",
       father_name_bn: "",
       father_name_en: "",
       father_nationality: "বাংলাদেশী",
+      mother_nid: "",
+      mother_dob: "",
       mother_name_bn: "",
       mother_name_en: "",
       mother_nationality: "বাংলাদেশী",
@@ -359,6 +363,12 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
   const watchIsPermanentSame = form.watch("is_permanent_same_as_birth");
   const watchIsCurrentSame = form.watch("is_current_same_as_permanent");
 
+  const watchFatherNid = form.watch("father_nid");
+  const watchFatherDob = form.watch("father_dob");
+  const watchMotherNid = form.watch("mother_nid");
+  const watchMotherDob = form.watch("mother_dob");
+
+
   useEffect(() => {
     if (watchIsPermanentSame) {
       form.setValue("permanent_address", watchBirthAddress, { shouldValidate: true });
@@ -370,6 +380,37 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
       form.setValue("current_address", watchPermanentAddress, { shouldValidate: true });
     }
   }, [watchIsCurrentSame, watchPermanentAddress, form]);
+  
+  const findParentInfo = async (nid: string | undefined, dob: string | undefined, type: 'father' | 'mother') => {
+    if (nid && nid.length === 17 && dob) {
+        // This is a mock API call. In a real application, you would fetch this from a server.
+        console.log(`Searching for ${type} with NID: ${nid} and DOB: ${dob}`);
+        
+        // Mock data
+        const mockDatabase: { [key: string]: { name_bn: string, name_en: string } } = {
+            "12345678901234567-1970-01-01": { name_bn: "মোঃ আবুল কালাম", name_en: "Md. Abul Kalam" },
+            "98765432109876543-1975-02-15": { name_bn: "ফাতেমা বেগম", name_en: "Fatema Begum" },
+        };
+
+        const key = `${nid}-${dob}`;
+        const parent = mockDatabase[key];
+
+        if (parent) {
+            form.setValue(`${type}_name_bn`, parent.name_bn);
+            form.setValue(`${type}_name_en`, parent.name_en);
+        } else {
+             console.log(`${type} not found in mock database.`);
+        }
+    }
+  };
+  
+  useEffect(() => {
+      findParentInfo(watchFatherNid, watchFatherDob, 'father');
+  }, [watchFatherNid, watchFatherDob, form]);
+
+  useEffect(() => {
+      findParentInfo(watchMotherNid, watchMotherDob, 'mother');
+  }, [watchMotherNid, watchMotherDob, form]);
 
 
   const handleFormSubmit = async (values: FormValues) => {
@@ -565,7 +606,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                             </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                            <SelectItem value="কৃষক">কৃষক</SelectItem>
+                            <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
                             <SelectItem value="শিক্ষক">শিক্ষক</SelectItem>
                             <SelectItem value="ডাক্তার">ডাক্তার</SelectItem>
                             <SelectItem value="প্রকৌশলী">প্রকৌশলী</SelectItem>
@@ -573,19 +614,15 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                             <SelectItem value="সাংবাদিক">সাংবাদিক</SelectItem>
                             <SelectItem value="চালক">চালক</SelectItem>
                             <SelectItem value="গৃহিণী">গৃহিণী</SelectItem>
-                            <SelectItem value="মৎস্যজীবী">মৎস্যজীবী</SelectItem>
-                            <SelectItem value="পশুপালক">পশুপালক</SelectItem>
+                            <SelectItem value="কৃষক">কৃষক</SelectItem>
+                            <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
+                            <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
                             <SelectItem value="দিনমজুর">দিনমজুর</SelectItem>
-                            <SelectItem value="কৃষি শ্রমিক">কৃষি শ্রমিক</SelectItem>
+                            <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
                             <SelectItem value="কামার">কামার</SelectItem>
                             <SelectItem value="কুমার">কুমার</SelectItem>
                             <SelectItem value="তাঁতি">তাঁতি</SelectItem>
-                            <SelectItem value="বাগান কর্মী">বাগান কর্মী</SelectItem>
-                            <SelectItem value="মৌচাষী">মৌচাষী</SelectItem>
-                            <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
-                            <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
-                            <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
-                            <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
+                            <SelectItem value="জেলে">জেলে</SelectItem>
                             <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
                         </SelectContent>
                     </Select>
@@ -611,15 +648,17 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                           </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                          <SelectItem value="পিএসসি/ইবতেদায়ী">পিএসসি/ইবতেদায়ী</SelectItem>
-                          <SelectItem value="জেএসসি/জেডিসি">জেএসসি/জেডিসি</SelectItem>
-                          <SelectItem value="এসএসসি/দাখিল">এসএসসি/দাখিল</SelectItem>
-                          <SelectItem value="এইচএসসি/আলিম">এইচএসসি/আলিম</SelectItem>
+                          <SelectItem value="প্রাথমিক শিক্ষা সমাপনী (PSC)/ইবতেদায়ী">প্রাথমিক শিক্ষা সমাপনী (PSC)/ইবতেদায়ী</SelectItem>
+                          <SelectItem value="জুনিয়র স্কুল সার্টিফিকেট (JSC)/জুনিয়র দাখিল সার্টিফিকেট (JDC)">জুনিয়র স্কুল সার্টিফিকেট (JSC)/জুনিয়র দাখিল সার্টিফিকেট (JDC)</SelectItem>
+                          <SelectItem value="মাধ্যমিক স্কুল সার্টিফিকেট (SSC)/দাখিল">মাধ্যমিক স্কুল সার্টিফিকেট (SSC)/দাখিল</SelectItem>
+                          <SelectItem value="উচ্চ মাধ্যমিক সার্টিফিকেট (HSC)/আলিম">উচ্চ মাধ্যমিক সার্টিফিকেট (HSC)/আলিম</SelectItem>
                           <SelectItem value="ডিপ্লোমা">ডিপ্লোমা</SelectItem>
                           <SelectItem value="স্নাতক (পাস)">স্নাতক (পাস)</SelectItem>
                           <SelectItem value="স্নাতক (সম্মান)">স্নাতক (সম্মান)</SelectItem>
+                          <SelectItem value="ফাজিল">ফাজিল</SelectItem>
                           <SelectItem value="স্নাতকোত্তর">স্নাতকোত্তর</SelectItem>
-                          <SelectItem value="ডক্টরেট">ডক্টরেট</SelectItem>
+                          <SelectItem value="কামিল">কামিল</SelectItem>
+                          <SelectItem value="ডক্টরেট (PhD)">ডক্টরেট (PhD)</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -635,6 +674,34 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
 
         <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="পিতা ও মাতার তথ্য" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                 <FormField
+                    control={form.control}
+                    name="father_nid"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>পিতার ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর (ঐচ্ছিক)</FormLabel>
+                        <FormControl>
+                        <Input placeholder="পিতার জন্ম নিবন্ধন নম্বর" {...field} maxLength={17}/>
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                 <FormField
+                    control={form.control}
+                    name="father_dob"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>পিতার জন্ম তারিখ (ঐচ্ছিক)</FormLabel>
+                        <FormControl>
+                        <Input type="date" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+            </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
                 control={form.control}
@@ -665,6 +732,36 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
             </div>
             <FormField control={form.control} name="father_nationality" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা / Father's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
             <Separator className="my-6" />
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                 <FormField
+                    control={form.control}
+                    name="mother_nid"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>মাতার ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর (ঐচ্ছিক)</FormLabel>
+                        <FormControl>
+                        <Input placeholder="মাতার জন্ম নিবন্ধন নম্বর" {...field} maxLength={17}/>
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                 <FormField
+                    control={form.control}
+                    name="mother_dob"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>মাতার জন্ম তারিখ (ঐচ্ছিক)</FormLabel>
+                        <FormControl>
+                        <Input type="date" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+            </div>
+
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
                 control={form.control}

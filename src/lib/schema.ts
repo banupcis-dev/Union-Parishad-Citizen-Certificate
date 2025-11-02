@@ -127,10 +127,14 @@ export const CharacterCertificateSchema = z.object({
   religion: z.string().optional(),
   profession: z.string().optional(),
   
+  father_nid: z.string().optional(),
+  father_dob: z.string().optional(),
   father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
   father_name_en: z.string().min(1, "Father's Name (in English) is required"),
   father_nationality: z.string().min(1, 'পিতার জাতীয়তা আবশ্যক'),
   
+  mother_nid: z.string().optional(),
+  mother_dob: z.string().optional(),
   mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
   mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
