@@ -84,7 +84,7 @@ export function NationalityCertificate({ applicationData }: NationalityCertifica
           - অত্র ইউনিয়নের একজন স্থায়ী বাসিন্দা এবং জন্মসূত্রে বাংলাদেশের নাগরিক। তাহার জন্ম তারিখ <span className="font-semibold border-b border-dotted border-black px-2">{formattedDob}</span>।
         </p>
         
-        <p>আমার জানামতে সে রাষ্ট্র বা সমাজ বিরোধী কোন কাজের সাথে জড়িত নয়। আমি তাহার জীবনের সর্বাঙ্গীন মঙ্গল কামনা করি।</p>
+        <p>উল্লেখিত ব্যক্তি অত্র ইউনিয়নের স্থায়ী বাসিন্দা এবং আমার বেশ পরিচিত ব্যক্তি। আমার জানামতে তার স্বভাব চরিত্র বেশ ভাল। সে রাষ্ট্র বিরোধী কোন কাজে জড়িত নয়। আমি তার উজ্জ্বল ভবিষ্যৎ কামনা করছি।</p>
       </div>
 
       <div className="flex justify-end mt-24">
@@ -103,4 +103,3 @@ export function NationalityCertificate({ applicationData }: NationalityCertifica
     </div>
   );
 }
-
