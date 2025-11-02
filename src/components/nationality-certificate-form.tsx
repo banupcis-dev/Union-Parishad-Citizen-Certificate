@@ -558,7 +558,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>পেশা</FormLabel>
-                     <Select onValuechange={field.onChange} defaultValue={field.value}>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                             <SelectTrigger>
                             <SelectValue placeholder="পেশা নির্বাচন করুন" />
@@ -566,10 +566,20 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                         </FormControl>
                         <SelectContent>
                             <SelectItem value="কৃষক">কৃষক</SelectItem>
+                            <SelectItem value="শিক্ষক">শিক্ষক</SelectItem>
+                            <SelectItem value="ডাক্তার">ডাক্তার</SelectItem>
+                            <SelectItem value="প্রকৌশলী">প্রকৌশলী</SelectItem>
+                            <SelectItem value="আইনজীবী">আইনজীবী</SelectItem>
+                            <SelectItem value="সাংবাদিক">সাংবাদিক</SelectItem>
+                            <SelectItem value="চালক">চালক</SelectItem>
+                            <SelectItem value="গৃহিণী">গৃহিণী</SelectItem>
                             <SelectItem value="মৎস্যজীবী">মৎস্যজীবী</SelectItem>
                             <SelectItem value="পশুপালক">পশুপালক</SelectItem>
                             <SelectItem value="দিনমজুর">দিনমজুর</SelectItem>
                             <SelectItem value="কৃষি শ্রমিক">কৃষি শ্রমিক</SelectItem>
+                            <SelectItem value="কামার">কামার</SelectItem>
+                            <SelectItem value="কুমার">কুমার</SelectItem>
+                            <SelectItem value="তাঁতি">তাঁতি</SelectItem>
                             <SelectItem value="বাগান কর্মী">বাগান কর্মী</SelectItem>
                             <SelectItem value="মৌচাষী">মৌচাষী</SelectItem>
                             <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
@@ -617,7 +627,7 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                 )}
               />
         </div>
-
+        
         <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="জন্ম স্থানের ঠিকানা" />
             <AddressFields form={form} fieldName="birth_address" />
