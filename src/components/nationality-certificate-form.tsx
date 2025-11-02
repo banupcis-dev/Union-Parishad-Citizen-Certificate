@@ -601,12 +601,15 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
                           </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                          <SelectItem value="পিএসসি">পিএসসি</SelectItem>
-                          <SelectItem value="জিএসসি">জিএসসি</SelectItem>
-                          <SelectItem value="এসএসসি">এসএসসি</SelectItem>
-                          <SelectItem value="এইচএসসি">এইচএসসি</SelectItem>
-                          <SelectItem value="ব্যাচেলর ডিগ্রী">ব্যাচেলর ডিগ্রী</SelectItem>
-                          <SelectItem value="মাস্টার্স">মাস্টার্স</SelectItem>
+                          <SelectItem value="পিএসসি/ইবতেদায়ী">পিএসসি/ইবতেদায়ী</SelectItem>
+                          <SelectItem value="জেএসসি/জেডিসি">জেএসসি/জেডিসি</SelectItem>
+                          <SelectItem value="এসএসসি/দাখিল">এসএসসি/দাখিল</SelectItem>
+                          <SelectItem value="এইচএসসি/আলিম">এইচএসসি/আলিম</SelectItem>
+                          <SelectItem value="ডিপ্লোমা">ডিপ্লোমা</SelectItem>
+                          <SelectItem value="স্নাতক (পাস)">স্নাতক (পাস)</SelectItem>
+                          <SelectItem value="স্নাতক (সম্মান)">স্নাতক (সম্মান)</SelectItem>
+                          <SelectItem value="স্নাতকোত্তর">স্নাতকোত্তর</SelectItem>
+                          <SelectItem value="ডক্টরেট">ডক্টরেট</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
