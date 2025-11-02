@@ -587,6 +587,40 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
         </div>
         
         <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="শিক্ষাগত যোগ্যতা" />
+             <FormField
+                control={form.control}
+                name="education"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                          <SelectTrigger>
+                          <SelectValue placeholder="শিক্ষাগত যোগ্যতা নির্বাচন করুন" />
+                          </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                          <SelectItem value="পিএসসি">পিএসসি</SelectItem>
+                          <SelectItem value="জিএসসি">জিএসসি</SelectItem>
+                          <SelectItem value="এসএসসি">এসএসসি</SelectItem>
+                          <SelectItem value="এইচএসসি">এইচএসসি</SelectItem>
+                          <SelectItem value="ব্যাচেলর ডিগ্রী">ব্যাচেলর ডিগ্রী</SelectItem>
+                          <SelectItem value="মাস্টার্স">মাস্টার্স</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="জন্ম স্থানের ঠিকানা" />
+            <AddressFields form={form} fieldName="birth_address" />
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="পিতা ও মাতার তথ্য" />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -649,41 +683,6 @@ export default function NationalityCertificateForm({ onSubmit }: NationalityCert
              <FormField control={form.control} name="mother_nationality" render={({ field }) => (<FormItem><FormLabel>মাতার জাতীয়তা / Mother's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         </div>
         
-         <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="শিক্ষাগত যোগ্যতা" />
-             <FormField
-                control={form.control}
-                name="education"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                          <SelectTrigger>
-                          <SelectValue placeholder="শিক্ষাগত যোগ্যতা নির্বাচন করুন" />
-                          </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                          <SelectItem value="পিএসসি">পিএসসি</SelectItem>
-                          <SelectItem value="জিএসসি">জিএসসি</SelectItem>
-                          <SelectItem value="এসএসসি">এসএসসি</SelectItem>
-                          <SelectItem value="এইচএসসি">এইচএসসি</SelectItem>
-                          <SelectItem value="ব্যাচেলর ডিগ্রী">ব্যাচেলর ডিগ্রী</SelectItem>
-                          <SelectItem value="মাস্টার্স">মাস্টার্স</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-        </div>
-
-        <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="জন্ম স্থানের ঠিকানা" />
-            <AddressFields form={form} fieldName="birth_address" />
-        </div>
-
-
         <div className="space-y-4 rounded-lg border p-6">
             <div className="flex items-center justify-between">
                 <SectionTitle title="স্থায়ী ঠিকানা" />
