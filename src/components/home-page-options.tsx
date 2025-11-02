@@ -32,7 +32,7 @@ export default function HomePageOptions({ onStartApplication }: HomePageOptionsP
   return (
     <div className="p-4">
       <div className="text-center mb-10">
-        <h1 className="font-headline text-3xl md:text-4xl font-bold">সার্টিফিকেট সেবাসমূহ</h1>
+        <h1 className="font-headline text-3xl md:text-4xl font-bold">নাগরিক সেবাসমূহ</h1>
         <p className="text-muted-foreground mt-2">আপনার প্রয়োজনীয় সেবাটি নির্বাচন করুন</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
