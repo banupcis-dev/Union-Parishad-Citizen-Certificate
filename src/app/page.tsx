@@ -437,7 +437,7 @@ export default function Home() {
           <CardContent>
             {renderStep()}
              {step !== "options" && step !== "search" && (
-               <div className="text-center mt-6">
+               <div className="text-center mt-6 no-print">
                     <Button asChild variant="outline" onClick={handleReset}>
                         <Link href="#">মূল পাতায় ফিরুন</Link>
                     </Button>

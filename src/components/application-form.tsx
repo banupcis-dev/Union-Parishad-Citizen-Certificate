@@ -84,7 +84,7 @@ const AddressFields = ({
         onAddressChange(null);
       }
     }
-  }, [selectedDivision, selectedDistrict, selectedUpazila, selectedUnion, selectedWard, fieldName, onAddressChange, divisions, districts, upazilas, unions]);
+  }, [selectedDivision, selectedDistrict, selectedUpazila, selectedUnion, selectedWard, fieldName, onAddressChange, districts, upazilas, unions]);
 
   useEffect(() => {
     form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
