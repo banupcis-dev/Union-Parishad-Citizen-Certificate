@@ -85,6 +85,12 @@ export default function Home() {
     setApplicationData(submissionData);
     const result = await submitApplication(submissionData, type);
     setFormState(result);
+    
+    if (result.success === false && result.errors) {
+      setStep("form"); // Go back to form if validation fails
+      return;
+    }
+
 
     if (result.success && result.applicationId) {
       const appWithDate = await findApplicationById(result.applicationId);

@@ -5,9 +5,10 @@ import type { ApplicationSchema, HeirSchema } from "./schema";
 export type FormState = {
   isDuplicate?: boolean;
   duplicateDetails?: string;
-  message?: string;
+  message: string;
   success: boolean;
   applicationId?: string;
+  errors?: z.ZodError['errors'];
 } | null;
 
 export type Status = "Pending" | "Approved" | "Rejected";
