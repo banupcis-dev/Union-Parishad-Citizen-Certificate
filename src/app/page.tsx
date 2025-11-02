@@ -245,7 +245,7 @@ export default function Home() {
   const handleGenericFormSubmit = (type: ApplicationType) => async (data: any) => {
     setStep("submitting");
     console.log(`${type} Form Submitted`, data);
-    const mockId = `${type.toUpperCase()}_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
+    const mockId = `${type.slice(0,4).toUpperCase()}_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
     setFormState({
         success: true,
         message: `আপনার ${getTitle()} সফলভাবে জমা হয়েছে!`,
@@ -261,7 +261,7 @@ export default function Home() {
       applicant_name: data.name_bn,
       applicant_nid: data.nid,
       applicant_dob: data.dob,
-      heirs: 'family_members' in data ? data.family_members : [],
+      heirs: 'family_members' in data ? data.family_members : ('heirs' in data ? data.heirs : []),
     };
 
     if (type !== 'warish' && type !== 'inheritance') {
@@ -400,7 +400,7 @@ export default function Home() {
           </div>
         );
       case "result":
-        return formState && <SubmissionResult result={formState} onReset={handleNewApplication} applicationData={foundApplication}/>;
+        return formState && <SubmissionResult result={formState} onReset={handleNewApplication} applicationData={foundApplication} applicationType={applicationType} />;
       case "search":
         return (
           <ApplicationSearch 

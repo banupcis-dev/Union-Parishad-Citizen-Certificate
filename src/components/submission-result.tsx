@@ -7,15 +7,18 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/
 import { useToast } from "@/hooks/use-toast";
 import type { ApplicationData, FormState } from "@/lib/types";
 import { ApplicationDetails } from "./application-details";
+import { WarishCertificate } from "./warish-certificate";
+import { NationalityCertificate } from "./nationality-certificate";
 
 
 interface SubmissionResultProps {
   result: FormState;
   onReset: () => void;
   applicationData: ApplicationData | null;
+  applicationType: string | null;
 }
 
-export default function SubmissionResult({ result, onReset, applicationData }: SubmissionResultProps) {
+export default function SubmissionResult({ result, onReset, applicationData, applicationType }: SubmissionResultProps) {
   if (!result) return null;
   const { toast } = useToast();
 
@@ -34,10 +37,25 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
   };
   
   const getUnionParishadAddress = () => {
-    if (!applicationData || !applicationData.birth_address) return "";
-    const { union, upazila, district } = applicationData.birth_address;
+    if (!applicationData || !applicationData.permanent_address) return "";
+    const { union, upazila, district } = applicationData.permanent_address;
     const unionName = union.split(' / ')[0];
     return `${unionName} ইউনিয়ন পরিষদ, ${upazila}, ${district}`;
+  }
+  
+  const renderCertificate = () => {
+    if (!applicationData) return null;
+    
+    if (applicationType === 'warish' || applicationType === 'inheritance') {
+        return <WarishCertificate applicationData={applicationData} />;
+    }
+    
+    if (applicationType === 'nationality') {
+        return <NationalityCertificate applicationData={applicationData} />;
+    }
+
+    // Fallback to application details if no specific certificate component matches
+    return <ApplicationDetails applicationData={applicationData} />;
   }
 
   return (
@@ -48,7 +66,7 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
             <CircleCheck className="h-16 w-16 text-green-500 mx-auto" />
             <h2 className="font-headline text-2xl font-bold mt-4">আবেদন সফলভাবে জমা হয়েছে!</h2>
             <p className="max-w-md text-muted-foreground">
-              আপনার নাগরিক সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে।
+              আপনার সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে।
             </p>
             <div className="mt-4 font-semibold text-lg">{getUnionParishadAddress()}</div>
             <p className="max-w-md text-muted-foreground">
@@ -63,7 +81,7 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
             </div>
           </div>
           <div id="printable-area">
-            <ApplicationDetails applicationData={applicationData} />
+            {renderCertificate()}
           </div>
         </>
       ) : result.isDuplicate ? (
@@ -108,3 +126,4 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
     </div>
   );
 }
+
