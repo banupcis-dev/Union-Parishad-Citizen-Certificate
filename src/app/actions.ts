@@ -89,3 +89,4 @@ export async function updateApplicationStatus(id: string, status: Status): Promi
         return { success: false };
     }
 }
+
