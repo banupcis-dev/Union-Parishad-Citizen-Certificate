@@ -35,17 +35,17 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
   });
 
   const getAddressLine = () => {
-    return `${permanent_address.upazila}, ${permanent_address.district}`;
+    return `হোমনা, কুমিল্লা`;
   };
   
   const getUnionName = (addr: typeof permanent_address) => {
     const unionData = addr.union.split(' / ');
-    return unionData[0] || '';
+    return `৮নং ${unionData[0] || ''} ইউনিয়ন পরিষদ`;
   }
   
   const chairmanName = "মোঃ শাহজাহান মোল্লা";
   const unionName = getUnionName(permanent_address);
-  const wardNo = permanent_address.ward;
+  const addressLine = getAddressLine();
 
   return (
     <div className="font-sans bg-white text-black p-8 border-8 border-green-700" style={{
@@ -53,8 +53,8 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
     }}>
       <div className="text-center mb-6">
         <h2 className="text-2xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h2>
-        <h1 className="text-4xl font-bold text-green-800 my-2">{`${wardNo}নং ${unionName} ইউনিয়ন পরিষদ`}</h1>
-        <p>{`${permanent_address.upazila}, ${permanent_address.district}`}</p>
+        <h1 className="text-4xl font-bold text-green-800 my-2">{unionName}</h1>
+        <p>{addressLine}</p>
       </div>
 
       <div className="flex justify-center my-6">
@@ -120,8 +120,8 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
         <div className="text-center">
             <p className="border-t-2 border-dashed border-black pt-2 font-semibold">{chairmanName}</p>
             <p>চেয়ারম্যান</p>
-            <p>{`${wardNo}নং ${unionName} ইউনিয়ন পরিষদ`}</p>
-            <p>{getAddressLine()}</p>
+            <p>{unionName}</p>
+            <p>{addressLine}</p>
         </div>
       </div>
 
@@ -132,5 +132,3 @@ export function WarishCertificate({ applicationData }: WarishCertificateProps) {
     </div>
   );
 }
-
-    
