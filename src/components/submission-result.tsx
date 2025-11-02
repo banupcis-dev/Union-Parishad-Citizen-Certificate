@@ -1,3 +1,4 @@
+
 "use client";
 
 import { CircleCheck, FileWarning, RefreshCcw, Copy, Printer } from "lucide-react";
@@ -31,6 +32,13 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
   const handlePrint = () => {
     window.print();
   };
+  
+  const getUnionParishadAddress = () => {
+    if (!applicationData || !applicationData.birth_address) return "";
+    const { union, upazila, district } = applicationData.birth_address;
+    const unionName = union.split(' / ')[0];
+    return `${unionName} ইউনিয়ন পরিষদ, ${upazila}, ${district}`;
+  }
 
   return (
     <div className="flex flex-col items-center justify-center gap-6 p-8 text-center">
@@ -40,9 +48,13 @@ export default function SubmissionResult({ result, onReset, applicationData }: S
             <CircleCheck className="h-16 w-16 text-green-500 mx-auto" />
             <h2 className="font-headline text-2xl font-bold mt-4">আবেদন সফলভাবে জমা হয়েছে!</h2>
             <p className="max-w-md text-muted-foreground">
-              আপনার নাগরিক সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে। আপনার আবেদন আইডি নিচে দেওয়া হলো।
+              আপনার নাগরিক সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে।
             </p>
-             <div className="mt-4 flex items-center gap-2 rounded-md border bg-muted p-3">
+            <div className="mt-4 font-semibold text-lg">{getUnionParishadAddress()}</div>
+            <p className="max-w-md text-muted-foreground">
+              আপনার আবেদন আইডি নিচে দেওয়া হলো।
+            </p>
+             <div className="mt-2 flex items-center gap-2 rounded-md border bg-muted p-3">
               <span className="font-mono text-lg font-bold text-primary">{applicationData.id}</span>
               <Button variant="ghost" size="icon" onClick={copyToClipboard}>
                 <Copy className="h-5 w-5" />
