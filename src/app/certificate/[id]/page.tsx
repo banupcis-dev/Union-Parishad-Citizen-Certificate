@@ -8,6 +8,8 @@ import type { ApplicationData } from '@/lib/types';
 import { findApplicationById } from '@/app/actions';
 import { Button } from '@/components/ui/button';
 import { Printer, Loader2 } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AlertCircle } from 'lucide-react';
 
 
 export default function CertificatePage({ params }: { params: { id: string } }) {
@@ -43,6 +45,20 @@ export default function CertificatePage({ params }: { params: { id: string } }) 
 
   if (!application) {
     return notFound();
+  }
+  
+  if (application.status !== 'Approved') {
+     return (
+        <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-100 p-4">
+            <Alert variant="destructive" className="max-w-lg">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>অনুমোদিত নয়</AlertTitle>
+                <AlertDescription>
+                    এই আবেদনটি এখনো অনুমোদিত হয়নি। অনুমোদনের পর সনদপত্র দেখা যাবে।
+                </AlertDescription>
+            </Alert>
+        </div>
+     )
   }
 
   return (

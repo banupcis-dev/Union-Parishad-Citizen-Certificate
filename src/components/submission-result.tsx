@@ -8,7 +8,6 @@ import { useToast } from "@/hooks/use-toast";
 import type { ApplicationData, FormState } from "@/lib/types";
 import { ApplicationDetails } from "./application-details";
 import { WarishCertificate } from "./warish-certificate";
-import { NationalityCertificate } from "./nationality-certificate";
 
 
 interface SubmissionResultProps {
@@ -46,15 +45,12 @@ export default function SubmissionResult({ result, onReset, applicationData, app
   const renderCertificate = () => {
     if (!applicationData) return null;
     
+    // Only render Warish certificate for applicant view
     if (applicationType === 'warish' || applicationType === 'inheritance') {
         return <WarishCertificate applicationData={applicationData} />;
     }
-    
-    if (applicationType === 'nationality') {
-        return <NationalityCertificate applicationData={applicationData} />;
-    }
 
-    // Fallback to application details if no specific certificate component matches
+    // For all other types, show application details
     return <ApplicationDetails applicationData={applicationData} />;
   }
 
@@ -65,12 +61,9 @@ export default function SubmissionResult({ result, onReset, applicationData, app
           <div className="no-print">
             <CircleCheck className="h-16 w-16 text-green-500 mx-auto" />
             <h2 className="font-headline text-2xl font-bold mt-4">আবেদন সফলভাবে জমা হয়েছে!</h2>
+             <div className="mt-4 font-semibold text-lg">{getUnionParishadAddress()}</div>
             <p className="max-w-md text-muted-foreground">
-              আপনার সনদপত্রের আবেদন সফলভাবে জমা দেওয়া হয়েছে।
-            </p>
-            <div className="mt-4 font-semibold text-lg">{getUnionParishadAddress()}</div>
-            <p className="max-w-md text-muted-foreground">
-              আপনার আবেদন আইডি নিচে দেওয়া হলো।
+              আপনার আবেদন আইডি নিচে দেওয়া হলো। অনুগ্রহ করে এটি ভবিষ্যতের জন্য সংরক্ষণ করুন।
             </p>
              <div className="mt-2 flex items-center gap-2 rounded-md border bg-muted p-3">
               <span className="font-mono text-lg font-bold text-primary">{applicationData.id}</span>
@@ -116,7 +109,7 @@ export default function SubmissionResult({ result, onReset, applicationData, app
             <RefreshCcw className="mr-2 h-4 w-4" />
             নতুন আবেদন করুন
           </Button>
-        {result.success && applicationData && (
+        {result.success && applicationData && (applicationType === 'warish' || applicationType === 'inheritance') && (
             <Button variant="outline" onClick={handlePrint}>
                 <Printer className="mr-2 h-4 w-4" />
                 প্রিন্ট করুন
@@ -126,4 +119,3 @@ export default function SubmissionResult({ result, onReset, applicationData, app
     </div>
   );
 }
-

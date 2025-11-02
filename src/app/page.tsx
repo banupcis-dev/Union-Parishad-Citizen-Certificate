@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import type { z } from "zod";
-import { Search, HeartPulse } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -50,226 +50,48 @@ export default function Home() {
     setStep("form");
   };
 
-  const handleWarishFormSubmit = async (data: z.infer<typeof ApplicationSchema>) => {
+  const handleFormSubmit = (type: ApplicationType) => async (data: any) => {
     setStep("submitting");
-    setApplicationData(data);
-    const result = await submitApplication(data);
-    setFormState(result);
-    if(result.success && result.applicationId) {
-      const appWithDate = await findApplicationById(result.applicationId);
-      if(!appWithDate.notFound && appWithDate.application) {
-         setFoundApplication(appWithDate.application as ApplicationData);
-      }
-    }
-    setStep("result");
-  };
-
-  const handleUnmarriedFormSubmit = async (data: z.infer<typeof UnmarriedCertificateSchema>) => {
-    setStep("submitting");
-    // Placeholder for unmarried submission logic
-    console.log("Unmarried Form Submitted", data);
-    setFormState({
-        success: true,
-        message: "আপনার অবিবাহিত সনদের আবেদন সফলভাবে জমা হয়েছে!",
-        // Mocking an ID for now
-        applicationId: `UNMARRIED_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-    });
-    // In a real scenario, you'd have a different application data structure for unmarried certs.
-    // For now, we'll reuse the foundApplication state with a cast, which is not ideal.
-    setFoundApplication({
-        ...data,
-        id: `UNMARRIED_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
-        submissionDate: new Date().toISOString(),
-        status: "Pending",
-        name_bn: data.name_bn,
-        name_en: data.name_en,
-        dod: data.dob, // Using dob for dod as a placeholder
-        gender: "N/A",
-        death_registration_no: data.nid,
-        heirs: [],
-        applicant_relation: "Self",
-        applicant_name: data.name_bn,
-        applicant_nid: data.nid,
-        applicant_dob: data.dob,
-        applicant_signature_name: data.signature,
-    } as unknown as ApplicationData);
-    setStep("result");
-  };
-
-  const handleCharacterFormSubmit = async (data: z.infer<typeof CharacterCertificateSchema>) => {
-    setStep("submitting");
-    // Placeholder for character submission logic
-    console.log("Character Form Submitted", data);
-    setFormState({
-        success: true,
-        message: "আপনার চারিত্রিক সনদের আবেদন সফলভাবে জমা হয়েছে!",
-        applicationId: `CHAR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-    });
-    setFoundApplication({
-        ...data,
-        id: `CHAR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
-        submissionDate: new Date().toISOString(),
-        status: "Pending",
-        name_bn: data.name_bn,
-        name_en: data.name_en,
-        dod: '',
-        gender: data.gender,
-        applicant_phone: data.applicant_phone,
-        death_registration_no: '',
-        heirs: [],
-        applicant_relation: "Self",
-        applicant_name: data.name_bn,
-        applicant_nid: data.nid,
-        applicant_dob: data.dob,
-        applicant_signature_name: data.signature,
-    } as unknown as ApplicationData);
-    setStep("result");
-  };
-  
-    const handleMarriedFormSubmit = async (data: z.infer<typeof MarriedCertificateSchema>) => {
-    setStep("submitting");
-    // Placeholder for married submission logic
-    console.log("Married Form Submitted", data);
-    setFormState({
-        success: true,
-        message: "আপনার বিবাহিত সনদের আবেদন সফলভাবে জমা হয়েছে!",
-        applicationId: `MARR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-    });
-    setFoundApplication({
-        ...data,
-        id: `MARR_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
-        submissionDate: new Date().toISOString(),
-        status: "Pending",
-        name_bn: data.name_bn,
-        name_en: data.name_en,
-        dod: data.dob, // Using dob for dod as a placeholder
-        gender: "N/A",
-        death_registration_no: data.nid,
-        heirs: [],
-        applicant_relation: "Self",
-        applicant_name: data.name_bn,
-        applicant_nid: data.nid,
-        applicant_dob: data.dob,
-        applicant_signature_name: data.signature,
-    } as unknown as ApplicationData);
-    setStep("result");
-  };
-  
-   const handleWidowFormSubmit = async (data: z.infer<typeof WidowCertificateSchema>) => {
-    setStep("submitting");
-    console.log("Widow Form Submitted", data);
-    setFormState({
-        success: true,
-        message: "আপনার বিধবা সনদের আবেদন সফলভাবে জমা হয়েছে!",
-        applicationId: `WIDW_${Math.random().toString(36).substring(2, 8).toUpperCase()}`
-    });
-    setFoundApplication({
-        ...data,
-        id: `WIDW_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
-        submissionDate: new Date().toISOString(),
-        status: "Pending",
-        name_bn: data.name_bn,
-        name_en: data.name_en,
-        dod: data.dob,
-        gender: "N/A",
-        death_registration_no: data.nid,
-        heirs: [],
-        applicant_relation: "Self",
-        applicant_name: data.name_bn,
-        applicant_nid: data.nid,
-        applicant_dob: data.dob,
-        applicant_signature_name: data.signature,
-    } as unknown as ApplicationData);
-    setStep("result");
-  };
-
-  const handleDisabilityFormSubmit = async (data: z.infer<typeof DisabilityCertificateSchema>) => {
-    setStep("submitting");
-    console.log("Disability Form Submitted", data);
-    const mockId = `DIS_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-    setFormState({
-        success: true,
-        message: "আপনার প্রতিবন্ধী সনদের আবেদন সফলভাবে জমা হয়েছে!",
-        applicationId: mockId
-    });
-    setFoundApplication({
-        ...data,
-        id: mockId,
-        submissionDate: new Date().toISOString(),
-        status: "Pending",
-        name_bn: data.name_bn,
-        name_en: data.name_en,
-        dod: data.dob, 
-        gender: "N/A", 
-        death_registration_no: data.nid,
-        heirs: [],
-        applicant_relation: "Self",
-        applicant_name: data.name_bn,
-        applicant_nid: data.nid,
-        applicant_dob: data.dob,
-        applicant_signature_name: data.signature,
-    } as unknown as ApplicationData);
-    setStep("result");
-  };
-  
-    const handleMedicalFormSubmit = async (data: z.infer<typeof MedicalCertificateSchema>) => {
-    setStep("submitting");
-    console.log("Medical Form Submitted", data);
-    const mockId = `MED_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-    setFormState({
-        success: true,
-        message: "আপনার চিকিৎসার জন্য আবেদন সফলভাবে জমা হয়েছে!",
-        applicationId: mockId
-    });
-    setFoundApplication({
-        ...data,
-        id: mockId,
-        submissionDate: new Date().toISOString(),
-        status: "Pending",
-        name_bn: data.name_bn,
-        name_en: data.name_en,
-        dod: data.dob, 
-        gender: "N/A", 
-        death_registration_no: data.nid,
-        heirs: [],
-        applicant_relation: "Self",
-        applicant_name: data.name_bn,
-        applicant_nid: data.nid,
-        applicant_dob: data.dob,
-        applicant_signature_name: data.signature,
-    } as unknown as ApplicationData);
-    setStep("result");
-  };
-
-
-  const handleGenericFormSubmit = (type: ApplicationType) => async (data: any) => {
-    setStep("submitting");
-    console.log(`${type} Form Submitted`, data);
-    const mockId = `${type.slice(0,4).toUpperCase()}_${Math.random().toString(36).substring(2, 8).toUpperCase()}`;
-    setFormState({
-        success: true,
-        message: `আপনার ${getTitle()} সফলভাবে জমা হয়েছে!`,
-        applicationId: mockId
-    });
-    
-    // Dynamically build application data
-    const application: Partial<ApplicationData> = {
-      ...data,
-      id: mockId,
-      submissionDate: new Date().toISOString(),
-      status: 'Pending',
+    // This is a workaround to fit different schemas into the main one.
+    // In a real app, you'd have different submission logic or a more unified schema.
+    const submissionData: z.infer<typeof ApplicationSchema> = {
+      photo: data.photo || '',
+      name_bn: data.name_bn,
+      name_en: data.name_en,
+      death_registration_no: data.nid, // Using NID as a placeholder
+      dod: data.dob, // Using DOB as a placeholder for non-warish
+      gender: data.gender || 'N/A',
+      birth_address: data.birth_address,
+      is_permanent_same_as_birth: data.is_permanent_same_as_birth,
+      permanent_address: data.permanent_address,
+      is_current_same_as_permanent: data.is_current_same_as_permanent,
+      current_address: data.current_address,
+      father_name_bn: data.father_name_bn,
+      father_name_en: data.father_name_en,
+      father_nationality: data.father_nationality || 'বাংলাদেশী',
+      mother_name_bn: data.mother_name_bn,
+      mother_name_en: data.mother_name_en,
+      mother_nationality: data.mother_nationality || 'বাংলাদেশী',
+      applicant_relation: data.applicant_relation || 'Self',
       applicant_name: data.name_bn,
       applicant_nid: data.nid,
       applicant_dob: data.dob,
-      heirs: 'family_members' in data ? data.family_members : ('heirs' in data ? data.heirs : []),
+      applicant_phone: data.applicant_phone || 'N/A',
+      applicant_signature_name: data.signature,
+      declaration: data.declaration,
+      heirs: data.heirs || data.family_members || [],
     };
 
-    if (type !== 'warish' && type !== 'inheritance') {
-        application.applicant_relation = 'Self';
+    setApplicationData(submissionData);
+    const result = await submitApplication(submissionData, type);
+    setFormState(result);
+
+    if (result.success && result.applicationId) {
+      const appWithDate = await findApplicationById(result.applicationId);
+      if (!appWithDate.notFound && appWithDate.application) {
+        setFoundApplication(appWithDate.application as ApplicationData);
+      }
     }
-
-
-    setFoundApplication(application as ApplicationData);
     setStep("result");
   };
   
@@ -284,12 +106,8 @@ export default function Home() {
   };
   
   const handleNewApplication = () => {
-    setStep("form");
-    setFormState(null);
-    setApplicationData(null);
-    // Keep selectedAddress and applicationType
-    setFoundApplication(null);
-    setSearchError(null);
+    setStep("options");
+    handleReset();
   };
 
   const handleSearch = async (id: string) => {
@@ -360,35 +178,35 @@ export default function Home() {
       case "form":
         switch (applicationType) {
             case 'warish':
-                return <ApplicationForm onSubmit={handleWarishFormSubmit} onAddressChange={setSelectedAddress} />;
+                return <ApplicationForm onSubmit={handleFormSubmit('warish')} onAddressChange={setSelectedAddress} />;
              case 'family':
-                return <FamilyCertificateForm onSubmit={handleGenericFormSubmit('family')} />;
+                return <FamilyCertificateForm onSubmit={handleFormSubmit('family')} />;
             case 'unmarried':
-                return <UnmarriedCertificateForm onSubmit={handleUnmarriedFormSubmit} />;
+                return <UnmarriedCertificateForm onSubmit={handleFormSubmit('unmarried')} />;
             case 'character':
-                return <CharacterCertificateForm onSubmit={handleCharacterFormSubmit} />;
+                return <CharacterCertificateForm onSubmit={handleFormSubmit('character')} />;
             case 'nationality':
-                 return <NationalityCertificateForm onSubmit={handleGenericFormSubmit('nationality')} />;
+                 return <NationalityCertificateForm onSubmit={handleFormSubmit('nationality')} />;
             case 'inheritance':
-                return <ApplicationForm onSubmit={handleGenericFormSubmit('inheritance')} onAddressChange={setSelectedAddress} />;
+                return <ApplicationForm onSubmit={handleFormSubmit('inheritance')} onAddressChange={setSelectedAddress} />;
             case 'landless':
-                 return <CharacterCertificateForm onSubmit={handleGenericFormSubmit('landless')} />;
+                 return <CharacterCertificateForm onSubmit={handleFormSubmit('landless')} />;
             case 'remarriage':
-                 return <UnmarriedCertificateForm onSubmit={handleGenericFormSubmit('remarriage')} />;
+                 return <UnmarriedCertificateForm onSubmit={handleFormSubmit('remarriage')} />;
             case 'married':
-                 return <MarriedCertificateForm onSubmit={handleMarriedFormSubmit} />;
+                 return <MarriedCertificateForm onSubmit={handleFormSubmit('married')} />;
             case 'single-married':
-                 return <SingleMarriedCertificateForm onSubmit={handleGenericFormSubmit('single-married')} />;
+                 return <SingleMarriedCertificateForm onSubmit={handleFormSubmit('single-married')} />;
             case 'widow':
-                 return <WidowCertificateForm onSubmit={handleWidowFormSubmit} />;
+                 return <WidowCertificateForm onSubmit={handleFormSubmit('widow')} />;
             case 'disability':
-                 return <DisabilityCertificateForm onSubmit={handleDisabilityFormSubmit} />;
+                 return <DisabilityCertificateForm onSubmit={handleFormSubmit('disability')} />;
              case 'medical':
-                 return <MedicalCertificateForm onSubmit={handleMedicalFormSubmit} />;
+                 return <MedicalCertificateForm onSubmit={handleFormSubmit('medical')} />;
             case 'same-name':
-                return <SameNameCertificateForm onSubmit={handleGenericFormSubmit('same-name')} />;
+                return <SameNameCertificateForm onSubmit={handleFormSubmit('same-name')} />;
             case 'trade-license':
-                return <TradeLicenseForm onSubmit={handleGenericFormSubmit('trade-license')} />;
+                return <TradeLicenseForm onSubmit={handleFormSubmit('trade-license')} />;
             default:
                 return null;
         }

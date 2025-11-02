@@ -18,6 +18,7 @@ export type ApplicationData = z.infer<typeof ApplicationSchema> & {
   id: string;
   submissionDate: string;
   status: Status;
+  certificate_type?: string;
 };
 
 export type AddressInfo = {

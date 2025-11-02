@@ -1,3 +1,4 @@
+
 import { z } from 'zod';
 import { ApplicationSchema } from './schema';
 import { ApplicationData, Status } from './types';
@@ -7,7 +8,7 @@ import { ApplicationData, Status } from './types';
 const submittedApplications: ApplicationData[] = [];
 
 
-export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate' | 'status'>[] = [
+export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate' | 'status' | 'certificate_type'>[] = [
   {
     name_bn: "মোঃ আরিফুল ইসলাম",
     name_en: "Md. Ariful Islam",
@@ -37,7 +38,7 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
         division: "চট্টগ্রাম",
         district: "কুমিল্লা",
         upazila: "মুরাদনগর",
-        union: "ঘারমোড়া",
+        union: "ঘারমোড়া / Gharmora",
         ward: "01",
         post_office: "ঘারমোড়া",
         post_office_en: "Gharmora",
@@ -54,7 +55,7 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
         division: "চট্টগ্রাম",
         district: "কুমিল্লা",
         upazila: "মুরাদনগর",
-        union: "ঘারমোড়া",
+        union: "ঘারমোড়া / Gharmora",
         ward: "01",
         post_office: "ঘারমোড়া",
         post_office_en: "Gharmora",
@@ -82,79 +83,6 @@ export const previousApplications: Omit<ApplicationData, 'id' | 'submissionDate'
         { serial_no: "২", name: "মোঃ আসাদুল ইসলাম", nid: "19951234567890123", age: "২৫", relation: "পুত্র", comment: "" }
     ]
   },
-  {
-    name_bn: "তাসনিয়া আহমেদ",
-    name_en: "Tasnia Ahmed",
-    photo: "https://picsum.photos/seed/2/200/200",
-    death_registration_no: "19950102030405060",
-    dod: "2024-01-20",
-    gender: "নারী",
-     birth_address: {
-      country: "Bangladesh",
-      division: "চট্টগ্রাম",
-      district: "কুমিল্লা",
-      upazila: "মুরাদনগর",
-      union: "ঘারমোড়া",
-      ward: "02",
-      post_office: "রামচন্দ্রপুর",
-      post_office_en: "Ramchandrapur",
-      village: "উত্তরপাড়া",
-      village_en: "Uttarpara",
-      house_name: "আহমেদ বাড়ি",
-      house_name_en: "Ahmed Bari",
-      holding_no: "45-B",
-      holding_no_en: "45-B",
-    },
-    is_permanent_same_as_birth: true,
-     permanent_address: {
-      country: "Bangladesh",
-      division: "চট্টগ্রাম",
-      district: "কুমিল্লা",
-      upazila: "মুরাদনগর",
-      union: "ঘারমোড়া",
-      ward: "02",
-      post_office: "রামচন্দ্রপুর",
-      post_office_en: "Ramchandrapur",
-      village: "উত্তরপাড়া",
-      village_en: "Uttarpara",
-      house_name: "আহমেদ বাড়ি",
-      house_name_en: "Ahmed Bari",
-      holding_no: "45-B",
-      holding_no_en: "45-B",
-    },
-    is_current_same_as_permanent: true,
-     current_address: {
-      country: "Bangladesh",
-      division: "চট্টগ্রাম",
-      district: "কুমিল্লা",
-      upazila: "মুরাদনগর",
-      union: "ঘারমোড়া",
-      ward: "02",
-      post_office: "রামচন্দ্রপুর",
-      post_office_en: "Ramchandrapur",
-      village: "উত্তরপাড়া",
-      village_en: "Uttarpara",
-      house_name: "আহমেদ বাড়ি",
-      house_name_en: "Ahmed Bari",
-      holding_no: "45-B",
-      holding_no_en: "45-B",
-    },
-    father_name_bn: "জহির আহমেদ",
-    father_name_en: "Zahir Ahmed",
-    father_nationality: "বাংলাদেশী",
-    mother_name_bn: "ফাতেমা আহমেদ",
-    mother_name_en: "Fatema Ahmed",
-    mother_nationality: "বাংলাদেশী",
-    applicant_relation: "স্বামী",
-    applicant_name: "জহির আহমেদ",
-    applicant_nid: "19651234567890123",
-    applicant_dob: "1965-01-01",
-    applicant_signature_name: "জহির আহমেদ",
-    declaration: true,
-    heirs: [
-        { serial_no: "১", name: "জহির আহমেদ", nid: "19651234567890123", age: "৬০", relation: "স্বামী", comment: "" },
-    ]
-  },
 ];
 
 // Seed the in-memory array with previous applications
@@ -166,21 +94,23 @@ if (submittedApplications.length === 0) {
             ...app,
             id: `PREV${100 + index}`,
             submissionDate: submissionDate.toISOString(),
-            status: "Approved"
+            status: "Approved",
+            certificate_type: 'warish',
         });
     });
 }
 
 
 // Function to add a new application
-export function addApplication(application: z.infer<typeof ApplicationSchema>): string {
+export function addApplication(application: z.infer<typeof ApplicationSchema>, type?: string): string {
   const newId = Math.random().toString(36).substring(2, 8).toUpperCase();
   const submissionDate = new Date().toISOString();
   const newApplication: ApplicationData = { 
     ...application, 
     id: newId, 
     submissionDate,
-    status: "Pending"
+    status: "Pending",
+    certificate_type: type,
   };
   submittedApplications.push(newApplication);
   return newId;

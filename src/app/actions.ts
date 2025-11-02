@@ -1,3 +1,4 @@
+
 "use server";
 
 import { z } from "zod";
@@ -7,7 +8,7 @@ import { ApplicationSchema } from "@/lib/schema";
 import { ApplicationData, Status } from "@/lib/types";
 
 
-export async function submitApplication(values: z.infer<typeof ApplicationSchema>) {
+export async function submitApplication(values: z.infer<typeof ApplicationSchema>, type: string) {
   try {
     const validatedData = ApplicationSchema.parse(values);
     
@@ -27,7 +28,7 @@ export async function submitApplication(values: z.infer<typeof ApplicationSchema
       };
     }
 
-    const newApplicationId = addApplication(validatedData);
+    const newApplicationId = addApplication(validatedData, type);
 
     return {
       success: true,
