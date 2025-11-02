@@ -19,16 +19,17 @@ export async function submitApplication(values: z.infer<typeof ApplicationSchema
       previousApplications: allApps.map(app => JSON.stringify(app)),
     });
 
+    const newApplicationId = addApplication(validatedData, type);
+
     if (result.isDuplicate) {
       return {
-        success: false,
+        success: true,
+        applicationId: newApplicationId,
         isDuplicate: true,
         duplicateDetails: result.duplicateDetails || "একটি সদৃশ আবেদন পাওয়া গেছে।",
-        message: "Duplicate Application Detected",
+        message: "Application submitted successfully, but a potential duplicate was detected.",
       };
     }
-
-    const newApplicationId = addApplication(validatedData, type);
 
     return {
       success: true,

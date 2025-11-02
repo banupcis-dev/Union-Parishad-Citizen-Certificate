@@ -1,9 +1,10 @@
 
 "use client";
 
-import { CircleCheck, FileWarning, RefreshCcw, Copy, Printer } from "lucide-react";
+import { CircleCheck, FileWarning, RefreshCcw, Copy, Printer, AlertTriangle } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
+import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { useToast } from "@/hooks/use-toast";
 import type { ApplicationData, FormState } from "@/lib/types";
 import { ApplicationDetails } from "./application-details";
@@ -72,29 +73,20 @@ export default function SubmissionResult({ result, onReset, applicationData, app
                 <span className="sr-only">Copy ID</span>
               </Button>
             </div>
+             {result.isDuplicate && (
+                <Alert variant="destructive" className="mt-6 max-w-md text-left bg-yellow-50 border-yellow-300 text-yellow-800 [&>svg]:text-yellow-600">
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle className="font-bold">সতর্কবার্তা: সদৃশ আবেদন</AlertTitle>
+                    <AlertDescription className="text-yellow-700">
+                        {result.duplicateDetails || "আমাদের সিস্টেমে আপনার প্রদত্ত তথ্যের সাথে মিল থাকা একটি আবেদন পাওয়া গেছে।"}
+                    </AlertDescription>
+                </Alert>
+            )}
           </div>
           <div id="printable-area">
             {renderCertificate()}
           </div>
         </>
-      ) : result.isDuplicate ? (
-        <div className="no-print">
-          <FileWarning className="h-16 w-16 text-yellow-500 mx-auto" />
-          <h2 className="font-headline text-2xl font-bold mt-4">সদৃশ আবেদন শনাক্ত হয়েছে</h2>
-          <p className="max-w-md text-muted-foreground">
-            আমাদের সিস্টেম একটি বিদ্যমান আবেদনের সাথে আপনার জমা দেওয়া তথ্যের মিল খুঁজে পেয়েছে।
-          </p>
-          <Card className="mt-4 w-full max-w-md text-left">
-            <CardHeader>
-              <CardTitle className="font-headline text-lg">সদৃশ আবেদনের বিবরণ</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-sm text-muted-foreground">
-                {result.duplicateDetails || "একটি বিদ্যমান আবেদন পাওয়া গেছে।"}
-              </p>
-            </CardContent>
-          </Card>
-        </div>
       ) : (
         <div className="no-print">
           <FileWarning className="h-16 w-16 text-destructive mx-auto" />
