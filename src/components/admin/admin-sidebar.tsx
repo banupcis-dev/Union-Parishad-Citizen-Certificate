@@ -3,8 +3,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, LayoutDashboard } from "lucide-react";
+import { Home, LayoutDashboard, FileText, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const certificateOptions = [
+    { type: "inheritance", title: "উত্তরাধিকার সনদ", href: "/?form=inheritance" },
+    { type: "family", title: "পারিবারিক সনদ", href: "/?form=family" },
+    { type: "unmarried", title: "অবিবাহিত সনদ", href: "/?form=unmarried" },
+    { type: "character", title: "চারিত্রিক সনদ", href: "/?form=character" },
+    { type: "nationality", title: "নাগরিকত্ব সনদ", href: "/?form=nationality" },
+    { type: "landless", title: "ভূমিহীন সনদ", href: "/?form=landless" },
+    { type: "remarriage", title: "পুনঃবিবাহ না হওয়া সনদ", href: "/?form=remarriage" },
+    { type: "married", title: "বিবাহিত সনদ", href: "/?form=married" },
+    { type: "widow", title: "বিধবা সনদ", href: "/?form=widow" },
+    { type: "disability", title: "প্রতিবন্ধী সনদ", href: "/?form=disability" },
+    { type: "medical", title: "বিনামূল্যে চিকিৎসা", href: "/?form=medical" },
+    { type: "single-married", title: "একমাত্র বিবাহিত স্ত্রী/স্বামী", href: "/?form=single-married" },
+    { type: "same-name", title: "একই নামের সনদ", href: "/?form=same-name" },
+    { type: "trade-license", title: "ট্রেড লাইসেন্স", href: "/?form=trade-license" },
+];
+
 
 export function AdminSidebar() {
   const pathname = usePathname();
@@ -15,7 +33,7 @@ export function AdminSidebar() {
         <h2 className="font-headline text-2xl font-bold text-primary">
           Banupcis
         </h2>
-        <nav className="mt-8 flex-1">
+        <nav className="mt-8 flex-1 space-y-4">
           <ul className="space-y-2">
             <li>
               <Link
@@ -39,6 +57,25 @@ export function AdminSidebar() {
               </Link>
             </li>
           </ul>
+          
+          <div>
+            <h3 className="mb-2 px-3 text-xs font-semibold uppercase text-muted-foreground">
+                আবেদনপত্র
+            </h3>
+            <ul className="space-y-1">
+                 {certificateOptions.map((opt) => (
+                   <li key={opt.type}>
+                     <Link
+                        href={opt.href}
+                        className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-card-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                      >
+                       <FileText className="h-4 w-4" />
+                       <span>{opt.title}</span>
+                     </Link>
+                   </li>
+                 ))}
+            </ul>
+          </div>
         </nav>
       </div>
     </aside>

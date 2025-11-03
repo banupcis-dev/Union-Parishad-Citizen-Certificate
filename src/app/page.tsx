@@ -1,10 +1,12 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { z } from "zod";
 import { Search } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from 'next/navigation'
+
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import TaxVerificationStep from "@/components/tax-verification-step";
@@ -39,6 +41,15 @@ export default function Home() {
   const [foundApplication, setFoundApplication] = useState<ApplicationData | null>(null);
   const [searchError, setSearchError] = useState<string | null>(null);
   const [applicationType, setApplicationType] = useState<ApplicationType | null>(null);
+  
+  const searchParams = useSearchParams()
+  const formQuery = searchParams.get('form') as ApplicationType | null;
+
+  useEffect(() => {
+    if (formQuery) {
+        handleStartApplication(formQuery);
+    }
+  }, [formQuery]);
 
   
   const handleStartApplication = (type: ApplicationType) => {
@@ -289,3 +300,4 @@ export default function Home() {
 }
 
     
+
