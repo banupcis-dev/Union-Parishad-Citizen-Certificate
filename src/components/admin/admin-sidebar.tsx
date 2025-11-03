@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -12,7 +13,7 @@ export function AdminSidebar() {
     <aside className="w-64 flex-shrink-0 border-r bg-card p-4 no-print">
       <div className="flex h-full flex-col">
         <h2 className="font-headline text-2xl font-bold text-primary">
-          অ্যাডমিন
+          Banupcis
         </h2>
         <nav className="mt-8 flex-1">
           <ul className="space-y-2">
