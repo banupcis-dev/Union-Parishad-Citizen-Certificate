@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import type { z } from "zod";
 import { Search } from "lucide-react";
 import Link from "next/link";
@@ -33,7 +33,7 @@ import NationalityCertificateForm from "@/components/nationality-certificate-for
 
 type ApplicationType = "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license" | "family";
 
-export default function Home() {
+function HomePageContent() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
   const [formState, setFormState] = useState<FormState>(null);
   const [applicationData, setApplicationData] = useState<z.infer<typeof ApplicationSchema> | null>(null);
@@ -122,6 +122,8 @@ export default function Home() {
     setFoundApplication(null);
     setSearchError(null);
     setApplicationType(null);
+     // Clear the query parameter from the URL
+    window.history.pushState({}, '', '/');
   };
   
   const handleNewApplication = () => {
@@ -271,8 +273,8 @@ export default function Home() {
             {renderStep()}
              {step !== "options" && step !== "search" && (
                <div className="text-center mt-6 no-print">
-                    <Button asChild variant="outline" onClick={handleReset}>
-                        <Link href="#">মূল পাতায় ফিরুন</Link>
+                    <Button variant="outline" onClick={handleReset}>
+                        মূল পাতায় ফিরুন
                     </Button>
                 </div>
             )}
@@ -298,6 +300,11 @@ export default function Home() {
     </main>
   );
 }
-
     
-
+export default function Home() {
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <HomePageContent />
+        </Suspense>
+    )
+}
