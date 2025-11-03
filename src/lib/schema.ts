@@ -266,6 +266,17 @@ export const DisabilityCertificateSchema = z.object({
   disability_type: z.string().min(1, 'প্রতিবন্ধকতার ধরন আবশ্যক'),
   disability_degree: z.string().min(1, 'প্রতিবন্ধকতার মাত্রা আবশ্যক'),
   
+  gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  education: z.string().optional(),
+  religion: z.string().optional(),
+  profession: z.string().optional(),
+  nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
+  
+  birth_address: AddressSchema,
+  
+  is_permanent_same_as_birth: z.boolean().default(false),
   permanent_address: AddressSchema,
   is_current_same_as_permanent: z.boolean().default(false),
   current_address: AddressSchema,
