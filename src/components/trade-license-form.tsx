@@ -841,7 +841,7 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
         
         <div className="space-y-4 rounded-lg border p-6">
              <div className="flex items-center justify-between">
-                <SectionTitle title="বর্তমান ঠিকানা" />
+                <SectionTitle title="ব্যবসায়িক ঠিকানা" />
                 <FormField
                     control={form.control}
                     name="is_current_same_as_permanent"
@@ -851,7 +851,7 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
                             <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <div className="space-y-1 leading-none">
-                            <FormLabel>স্থায়ী ঠিকানা ও বর্তমান ঠিকানা একই</FormLabel>
+                            <FormLabel>স্থায়ী ঠিকানা ও ব্যবসায়িক ঠিকানা একই</FormLabel>
                         </div>
                         </FormItem>
                     )}
@@ -945,3 +945,4 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
 
     
 
+    
