@@ -340,6 +340,12 @@ export default function SingleMarriedCertificateForm({ onSubmit }: SingleMarried
       nid: '',
       dob: '',
       nationality: 'বাংলাদেশী',
+      gender: '',
+      resident_type: '',
+      applicant_phone: '',
+      education: '',
+      religion: '',
+      profession: '',
       birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_permanent_same_as_birth: false,
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
@@ -487,7 +493,52 @@ export default function SingleMarriedCertificateForm({ onSubmit }: SingleMarried
                 )}
               />
           </div>
-          <FormField
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+             <FormField
+              control={form.control}
+              name="gender"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>লিঙ্গ / Gender</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="লিঙ্গ নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="পুরুষ">পুরুষ / Male</SelectItem>
+                      <SelectItem value="নারী">নারী / Female</SelectItem>
+                      <SelectItem value="অন্যান্য">অন্যান্য / Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="resident_type"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>বাসিন্দা</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="বাসিন্দা নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="স্থায়ী">স্থায়ী</SelectItem>
+                      <SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+           <FormField
               control={form.control}
               name="nationality"
               render={({ field }) => (
@@ -500,6 +551,99 @@ export default function SingleMarriedCertificateForm({ onSubmit }: SingleMarried
                 </FormItem>
               )}
             />
+             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                 <FormField
+                    control={form.control}
+                    name="religion"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>ধর্ম</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger>
+                                <SelectValue placeholder="ধর্ম নির্বাচন করুন" />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="ইসলাম">ইসলাম</SelectItem>
+                                <SelectItem value="হিন্দু">হিন্দু</SelectItem>
+                                <SelectItem value="বৌদ্ধ">বৌদ্ধ</SelectItem>
+                                <SelectItem value="খ্রিস্টান">খ্রিস্টান</SelectItem>
+                                <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+               <FormField
+                control={form.control}
+                name="profession"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>পেশা</FormLabel>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                            <SelectValue placeholder="পেশা নির্বাচন করুন" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
+                            <SelectItem value="শিক্ষক">শিক্ষক</SelectItem>
+                            <SelectItem value="ডাক্তার">ডাক্তার</SelectItem>
+                            <SelectItem value="প্রকৌশলী">প্রকৌশলী</SelectItem>
+                            <SelectItem value="আইনজীবী">আইনজীবী</SelectItem>
+                            <SelectItem value="সাংবাদিক">সাংবাদিক</SelectItem>
+                            <SelectItem value="চালক">চালক</SelectItem>
+                            <SelectItem value="গৃহিণী">গৃহিণী</SelectItem>
+                            <SelectItem value="কৃষক">কৃষক</SelectItem>
+                            <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
+                            <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
+                            <SelectItem value="দিনমজুর">দিনমজুর</SelectItem>
+                            <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
+                            <SelectItem value="কামার">কামার</SelectItem>
+                            <SelectItem value="কুমার">কুমার</SelectItem>
+                            <SelectItem value="তাঁতি">তাঁতি</SelectItem>
+                            <SelectItem value="জেলে">জেলে</SelectItem>
+                            <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </div>
+          <FormField
+                control={form.control}
+                name="education"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                          <SelectTrigger>
+                          <SelectValue placeholder="শিক্ষাগত যোগ্যতা নির্বাচন করুন" />
+                          </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                          <SelectItem value="প্রাথমিক শিক্ষা সমাপনী (PSC)/ইবতেদায়ী">প্রাথমিক শিক্ষা সমাপনী (PSC)/ইবতেদায়ী</SelectItem>
+                          <SelectItem value="জুনিয়র স্কুল সার্টিফিকেট (JSC)/জুনিয়র দাখিল সার্টিফিকেট (JDC)">জুনিয়র স্কুল সার্টিফিকেট (JSC)/জুনিয়র দাখিল সার্টিফিকেট (JDC)</SelectItem>
+                          <SelectItem value="মাধ্যমিক স্কুল সার্টিফিকেট (SSC)/দাখিল">মাধ্যমিক স্কুল সার্টিফিকেট (SSC)/দাখিল</SelectItem>
+                          <SelectItem value="উচ্চ মাধ্যমিক সার্টিফিকেট (HSC)/আলিম">উচ্চ মাধ্যমিক সার্টিফিকেট (HSC)/আলিম</SelectItem>
+                          <SelectItem value="ডিপ্লোমা">ডিপ্লোমা</SelectItem>
+                          <SelectItem value="স্নাতক (পাস)">স্নাতক (পাস)</SelectItem>
+                          <SelectItem value="স্নাতক (সম্মান)">স্নাতক (সম্মান)</SelectItem>
+                          <SelectItem value="ফাজিল">ফাজিল</SelectItem>
+                          <SelectItem value="স্নাতকোত্তর">স্নাতকোত্তর</SelectItem>
+                          <SelectItem value="কামিল">কামিল</SelectItem>
+                          <SelectItem value="ডক্টরেট (PhD)">ডক্টরেট (PhD)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">
@@ -676,6 +820,20 @@ export default function SingleMarriedCertificateForm({ onSubmit }: SingleMarried
           />
            <FormField
             control={form.control}
+            name="applicant_phone"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
+                <FormControl>
+                  <Input placeholder="মোবাইল নম্বর" maxLength={11} {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+         <FormField
+            control={form.control}
             name="date"
             render={({ field }) => (
               <FormItem>
@@ -687,7 +845,6 @@ export default function SingleMarriedCertificateForm({ onSubmit }: SingleMarried
               </FormItem>
             )}
           />
-        </div>
 
         <div className="flex justify-end">
           <Button type="submit" disabled={isSubmitting}>
