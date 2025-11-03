@@ -679,5 +679,3 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
 }
 
     
-
-    
