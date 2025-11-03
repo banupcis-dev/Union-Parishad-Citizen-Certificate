@@ -44,6 +44,7 @@ export const ApplicationSchema = z.object({
   death_registration_no: z.string().length(17, 'মৃত্যু নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dod: z.string().min(1, 'মৃত্যুর তারিখ আবশ্যক'),
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  resident_type: z.string().optional(),
   
   birth_address: AddressSchema,
   
@@ -122,6 +123,7 @@ export const CharacterCertificateSchema = z.object({
   name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
   name_en: z.string().min(1, "Name (in English) is required"),
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   education: z.string().optional(),
   religion: z.string().optional(),

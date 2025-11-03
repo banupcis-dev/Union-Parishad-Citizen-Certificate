@@ -61,6 +61,7 @@ export default function Home() {
       death_registration_no: data.nid, // Using NID as a placeholder
       dod: data.dob, // Using DOB as a placeholder for non-warish
       gender: data.gender || 'N/A',
+      resident_type: data.resident_type || 'N/A',
       birth_address: data.birth_address,
       is_permanent_same_as_birth: data.is_permanent_same_as_birth,
       permanent_address: data.permanent_address,
@@ -84,10 +85,10 @@ export default function Home() {
 
     setApplicationData(submissionData);
     const result = await submitApplication(submissionData, type);
-    setFormState(result);
     
     if (result.success === false && result.errors) {
       setStep("form"); // Go back to form if validation fails
+      setFormState(result); // This will allow the form to show errors
       return;
     }
 
@@ -98,6 +99,7 @@ export default function Home() {
         setFoundApplication(appWithDate.application as ApplicationData);
       }
     }
+    setFormState(result);
     setStep("result");
   };
   
