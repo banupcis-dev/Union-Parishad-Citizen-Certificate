@@ -330,6 +330,7 @@ export default function CharacterCertificateForm({ onSubmit }: CharacterCertific
       name_bn: "",
       name_en: "",
       gender: "",
+      resident_type: "",
       applicant_phone: "",
       education: "",
       religion: "",
@@ -556,6 +557,29 @@ export default function CharacterCertificateForm({ onSubmit }: CharacterCertific
             />
             <FormField
               control={form.control}
+              name="resident_type"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>বাসিন্দা</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="বাসিন্দা নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="স্থায়ী">স্থায়ী</SelectItem>
+                      <SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+             <FormField
+              control={form.control}
               name="nationality"
               render={({ field }) => (
                 <FormItem>
@@ -567,6 +591,7 @@ export default function CharacterCertificateForm({ onSubmit }: CharacterCertific
                 </FormItem>
               )}
             />
+            <div/>
           </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                  <FormField
