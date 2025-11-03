@@ -7,20 +7,20 @@ import { Home, LayoutDashboard, FileText, Users, FilePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const certificateOptions = [
-    { type: "inheritance", title: "উত্তরাধিকার সনদ", href: "/?form=inheritance" },
-    { type: "family", title: "পারিবারিক সনদ", href: "/?form=family" },
-    { type: "unmarried", title: "অবিবাহিত সনদ", href: "/?form=unmarried" },
-    { type: "character", title: "চারিত্রিক সনদ", href: "/?form=character" },
-    { type: "nationality", title: "নাগরিকত্ব সনদ", href: "/?form=nationality" },
-    { type: "landless", title: "ভূমিহীন সনদ", href: "/?form=landless" },
-    { type: "remarriage", title: "পুনঃবিবাহ না হওয়া সনদ", href: "/?form=remarriage" },
-    { type: "married", title: "বিবাহিত সনদ", href: "/?form=married" },
-    { type: "widow", title: "বিধবা সনদ", href: "/?form=widow" },
-    { type: "disability", title: "প্রতিবন্ধী সনদ", href: "/?form=disability" },
-    { type: "medical", title: "বিনামূল্যে চিকিৎসা", href: "/?form=medical" },
-    { type: "single-married", title: "একমাত্র বিবাহিত স্ত্রী/স্বামী", href: "/?form=single-married" },
-    { type: "same-name", title: "একই নামের সনদ", href: "/?form=same-name" },
-    { type: "trade-license", title: "ট্রেড লাইসেন্স", href: "/?form=trade-license" },
+    { type: "inheritance", title: "উত্তরাধিকার সনদ", href: "/admin/forms?form=inheritance" },
+    { type: "family", title: "পারিবারিক সনদ", href: "/admin/forms?form=family" },
+    { type: "unmarried", title: "অবিবাহিত সনদ", href: "/admin/forms?form=unmarried" },
+    { type: "character", title: "চারিত্রিক সনদ", href: "/admin/forms?form=character" },
+    { type: "nationality", title: "নাগরিকত্ব সনদ", href: "/admin/forms?form=nationality" },
+    { type: "landless", title: "ভূমিহীন সনদ", href: "/admin/forms?form=landless" },
+    { type: "remarriage", title: "পুনঃবিবাহ না হওয়া সনদ", href: "/admin/forms?form=remarriage" },
+    { type: "married", title: "বিবাহিত সনদ", href: "/admin/forms?form=married" },
+    { type: "widow", title: "বিধবা সনদ", href: "/admin/forms?form=widow" },
+    { type: "disability", title: "প্রতিবন্ধী সনদ", href: "/admin/forms?form=disability" },
+    { type: "medical", title: "বিনামূল্যে চিকিৎসা", href: "/admin/forms?form=medical" },
+    { type: "single-married", title: "একমাত্র বিবাহিত স্ত্রী/স্বামী", href: "/admin/forms?form=single-married" },
+    { type: "same-name", title: "একই নামের সনদ", href: "/admin/forms?form=same-name" },
+    { type: "trade-license", title: "ট্রেড লাইসেন্স", href: "/admin/forms?form=trade-license" },
 ];
 
 
