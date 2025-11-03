@@ -277,6 +277,10 @@ export const MedicalCertificateSchema = z.object({
   nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   
+  nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
+  profession: z.string().optional(),
+  education: z.string().optional(),
+  
   illness_details: z.string().min(1, 'অসুখের বিবরণ আবশ্যক'),
   prescription_doc: z.string().min(1, 'ডাক্তারের ব্যবস্থাপত্র আবশ্যক'),
   estimated_cost: z.string().min(1, 'আনুমানিক খরচ আবশ্যক'),
@@ -374,5 +378,7 @@ export const FamilyCertificateSchema = z.object({
 
 export const SameNameCertificateSchema = CharacterCertificateSchema.extend({});
 export const TradeLicenseSchema = CharacterCertificateSchema.extend({});
+
+    
 
     
