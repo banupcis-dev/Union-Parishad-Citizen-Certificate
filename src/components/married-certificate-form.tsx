@@ -329,6 +329,8 @@ export default function MarriedCertificateForm({ onSubmit }: MarriedCertificateF
       photo: '',
       name_bn: '',
       name_en: '',
+      gender: '',
+      applicant_phone: '',
       father_name_bn: '',
       father_name_en: '',
       father_nationality: 'বাংলাদেশী',
@@ -467,7 +469,7 @@ export default function MarriedCertificateForm({ onSubmit }: MarriedCertificateF
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
+                      <Input placeholder="আপনার জন্ম নিবন্ধন নম্বর" maxLength={17} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -486,6 +488,43 @@ export default function MarriedCertificateForm({ onSubmit }: MarriedCertificateF
                   </FormItem>
                 )}
               />
+          </div>
+           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+             <FormField
+              control={form.control}
+              name="gender"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>লিঙ্গ / Gender</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="লিঙ্গ নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="পুরুষ">পুরুষ / Male</SelectItem>
+                      <SelectItem value="নারী">নারী / Female</SelectItem>
+                      <SelectItem value="অন্যান্য">অন্যান্য / Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="applicant_phone"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
+                  <FormControl>
+                    <Input placeholder="মোবাইল নম্বর" maxLength={11} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           </div>
           <FormField
               control={form.control}

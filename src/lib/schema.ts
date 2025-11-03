@@ -188,6 +188,8 @@ export const MarriedCertificateSchema = z.object({
   nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
+  gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   
   birth_address: AddressSchema,
   
