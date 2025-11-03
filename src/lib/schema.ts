@@ -284,7 +284,8 @@ export const MedicalCertificateSchema = z.object({
   illness_details: z.string().min(1, 'অসুখের বিবরণ আবশ্যক'),
   prescription_doc: z.string().min(1, 'ডাক্তারের ব্যবস্থাপত্র আবশ্যক'),
   estimated_cost: z.string().min(1, 'আনুমানিক খরচ আবশ্যক'),
-  
+
+  birth_address: AddressSchema,
   permanent_address: AddressSchema,
   is_current_same_as_permanent: z.boolean().default(false),
   current_address: AddressSchema,
@@ -378,6 +379,8 @@ export const FamilyCertificateSchema = z.object({
 
 export const SameNameCertificateSchema = CharacterCertificateSchema.extend({});
 export const TradeLicenseSchema = CharacterCertificateSchema.extend({});
+
+    
 
     
 

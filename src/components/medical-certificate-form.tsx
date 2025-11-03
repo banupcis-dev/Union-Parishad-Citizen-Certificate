@@ -48,7 +48,7 @@ const AddressFields = ({
   fieldName,
 }: {
   form: any;
-  fieldName: "permanent_address" | "current_address";
+  fieldName: "birth_address" | "permanent_address" | "current_address";
 }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
@@ -344,6 +344,7 @@ export default function MedicalCertificateForm({ onSubmit }: MedicalCertificateF
       illness_details: '',
       prescription_doc: '',
       estimated_cost: '',
+      birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_current_same_as_permanent: false,
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
@@ -570,6 +571,11 @@ export default function MedicalCertificateForm({ onSubmit }: MedicalCertificateF
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="জন্ম স্থানের ঠিকানা" />
+            <AddressFields form={form} fieldName="birth_address" />
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="পিতা ও মাতার তথ্য" />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -782,6 +788,8 @@ export default function MedicalCertificateForm({ onSubmit }: MedicalCertificateF
     </Form>
   );
 }
+
+    
 
     
 
