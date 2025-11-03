@@ -673,17 +673,40 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
                         </FormItem>
                     )}
                 />
-                <FormField
+                 <FormField
                     control={form.control}
                     name="business_type"
                     render={({ field }) => (
-                        <FormItem>
+                    <FormItem>
                         <FormLabel>ব্যবসার ধরণ</FormLabel>
-                        <FormControl>
-                            <Input placeholder="যেমন: মুদি দোকান, ফার্মেসি" {...field} />
-                        </FormControl>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger>
+                                <SelectValue placeholder="ব্যবসার ধরণ নির্বাচন করুন" />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="মুদি দোকান">মুদি দোকান</SelectItem>
+                                <SelectItem value="ফার্মেসি">ফার্মেসি</SelectItem>
+                                <SelectItem value="রেস্টুরেন্ট/হোটেল">রেস্টুরেন্ট/হোটেল</SelectItem>
+                                <SelectItem value="কাপড়ের দোকান">কাপড়ের দোকান</SelectItem>
+                                <SelectItem value="ইলেকট্রনিক্স শপ">ইলেকট্রনিক্স শপ</SelectItem>
+                                <SelectItem value="হার্ডওয়্যার স্টোর">হার্ডওয়্যার স্টোর</SelectItem>
+                                <SelectItem value="সেলুন/বিউটি পার্লার">সেলুন/বিউটি পার্লার</SelectItem>
+                                <SelectItem value="কৃষিপণ্য ব্যবসা">কৃষিপণ্য ব্যবসা</SelectItem>
+                                <SelectItem value="উৎপাদনকারী/ফ্যাক্টরি">উৎপাদনকারী/ফ্যাক্টরি</SelectItem>
+                                <SelectItem value="আইটি/সফটওয়্যার ফার্ম">আইটি/সফটওয়্যার ফার্ম</SelectItem>
+                                <SelectItem value="পরিবহন ব্যবসা">পরিবহন ব্যবসা</SelectItem>
+                                <SelectItem value="শিক্ষা প্রতিষ্ঠান">শিক্ষা প্রতিষ্ঠান</SelectItem>
+                                <SelectItem value="ঠিকাদারি প্রতিষ্ঠান">ঠিকাদারি প্রতিষ্ঠান</SelectItem>
+                                <SelectItem value="আমদানি-রপ্তানি">আমদানি-রপ্তানি</SelectItem>
+                                <SelectItem value="পরামর্শ কেন্দ্র">পরামর্শ কেন্দ্র</SelectItem>
+                                <SelectItem value="রিয়েল এস্টেট">রিয়েল এস্টেট</SelectItem>
+                                <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                            </SelectContent>
+                        </Select>
                         <FormMessage />
-                        </FormItem>
+                    </FormItem>
                     )}
                 />
             </div>
