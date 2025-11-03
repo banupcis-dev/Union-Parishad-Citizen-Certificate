@@ -229,6 +229,10 @@ export const WidowCertificateSchema = z.object({
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
   
+  resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
+  profession: z.string().optional(),
+  education: z.string().optional(),
+  
   birth_address: AddressSchema,
   
   is_permanent_same_as_birth: z.boolean().default(false),
