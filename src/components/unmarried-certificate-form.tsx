@@ -341,6 +341,8 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
       mother_name_bn: "",
       mother_name_en: "",
       mother_nationality: "বাংলাদেশী",
+      spouse_name_bn: "",
+      spouse_name_en: "",
       nid: "",
       dob: "",
       nationality: "বাংলাদেশী",
@@ -720,6 +722,38 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
              <FormField control={form.control} name="mother_nationality" render={({ field }) => (<FormItem><FormLabel>মাতার জাতীয়তা / Mother's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
         </div>
         
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="স্বামীর/স্ত্রীর তথ্য (ঐচ্ছিক)" />
+             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="spouse_name_bn"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>স্বামীর/স্ত্রীর নাম (বাংলায়)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="আপনার স্বামীর/স্ত্রীর নাম" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="spouse_name_en"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Spouse's Name (in English)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Your spouse's name" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+        </div>
+
         <div className="space-y-4 rounded-lg border p-6">
             <div className="flex items-center justify-between">
                 <SectionTitle title="স্থায়ী ঠিকানা" />
