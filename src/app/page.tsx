@@ -29,7 +29,7 @@ import FamilyCertificateForm from "@/components/family-certificate-form";
 import NationalityCertificateForm from "@/components/nationality-certificate-form";
 
 
-type ApplicationType = "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license" | "family";
+type ApplicationType = "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license" | "family";
 
 export default function Home() {
   const [step, setStep] = useState<"options" | "verification" | "form" | "submitting" | "result" | "search">("options");
@@ -137,7 +137,6 @@ export default function Home() {
   
   const getTitle = () => {
       switch (applicationType) {
-        case 'warish': return "ওয়ারিশ সনদের জন্য আবেদন";
         case 'family': return "পারিবারিক সনদের জন্য আবেদন";
         case 'unmarried': return "অবিবাহিত সনদের জন্য আবেদন";
         case 'character': return "চারিত্রিক সনদের জন্য আবেদন";
@@ -158,7 +157,6 @@ export default function Home() {
   
   const getSubTitle = () => {
       switch (applicationType) {
-        case 'warish': return "Application for Successor Certificate";
         case 'family': return "Application for Family Certificate";
         case 'unmarried': return "Application for Unmarried Certificate";
         case 'character': return "Application for Character Certificate";
@@ -185,8 +183,8 @@ export default function Home() {
         return <TaxVerificationStep onSuccess={handleTaxVerificationSuccess} />;
       case "form":
         switch (applicationType) {
-            case 'warish':
-                return <ApplicationForm onSubmit={handleFormSubmit('warish')} onAddressChange={setSelectedAddress} />;
+            case 'inheritance':
+                return <ApplicationForm onSubmit={handleFormSubmit('inheritance')} onAddressChange={setSelectedAddress} />;
              case 'family':
                 return <FamilyCertificateForm onSubmit={handleFormSubmit('family')} />;
             case 'unmarried':
@@ -195,8 +193,6 @@ export default function Home() {
                 return <CharacterCertificateForm onSubmit={handleFormSubmit('character')} />;
             case 'nationality':
                  return <NationalityCertificateForm onSubmit={handleFormSubmit('nationality')} />;
-            case 'inheritance':
-                return <ApplicationForm onSubmit={handleFormSubmit('inheritance')} onAddressChange={setSelectedAddress} />;
             case 'landless':
                  return <CharacterCertificateForm onSubmit={handleFormSubmit('landless')} />;
             case 'remarriage':

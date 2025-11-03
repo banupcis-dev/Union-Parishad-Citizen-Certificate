@@ -6,11 +6,10 @@ import { Button } from "@/components/ui/button";
 import { FileText, Users, UserCheck, Milestone, FileBadge, FileHeart, BadgeHelp, HeartHandshake, UserX, Accessibility, HeartPulse, Copy, Briefcase } from "lucide-react";
 
 interface HomePageOptionsProps {
-  onStartApplication: (type: "warish" | "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license" | "family") => void;
+  onStartApplication: (type: "unmarried" | "character" | "nationality" | "inheritance" | "landless" | "remarriage" | "married" | "widow" | "disability" | "medical" | "single-married" | "same-name" | "trade-license" | "family") => void;
 }
 
 const certificateOptions = [
-    { type: "warish", icon: Users, title: "ওয়ারিশ সনদ", description: "উত্তরাধিকার সনদের জন্য এখানে আবেদন করুন।" },
     { type: "family", icon: Users, title: "পারিবারিক সনদ", description: "পারিবারিক সনদের জন্য এখানে আবেদন করুন।" },
     { type: "unmarried", icon: FileText, title: "অবিবাহিত সনদ", description: "অবিবাহিত olduğunu প্রমাণ করতে এখানে আবেদন করুন।" },
     { type: "character", icon: UserCheck, title: "চারিত্রিক সনদ", description: "চারিত্রিক সনদপত্রের জন্য এখানে আবেদন করুন।" },
