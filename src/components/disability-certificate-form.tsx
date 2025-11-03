@@ -550,19 +550,6 @@ export default function DisabilityCertificateForm({ onSubmit }: DisabilityCertif
                     </FormItem>
                 )}
                 />
-                 <FormField
-                    control={form.control}
-                    name="applicant_phone"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
-                        <FormControl>
-                        <Input placeholder="মোবাইল নম্বর" maxLength={11} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
            </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <FormField
@@ -849,6 +836,20 @@ export default function DisabilityCertificateForm({ onSubmit }: DisabilityCertif
           />
            <FormField
             control={form.control}
+            name="applicant_phone"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
+                <FormControl>
+                  <Input placeholder="মোবাইল নম্বর" maxLength={11} {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+         <FormField
+            control={form.control}
             name="date"
             render={({ field }) => (
               <FormItem>
@@ -860,7 +861,6 @@ export default function DisabilityCertificateForm({ onSubmit }: DisabilityCertif
               </FormItem>
             )}
           />
-        </div>
 
         <div className="flex justify-end">
           <Button type="submit" disabled={isSubmitting}>
@@ -883,3 +883,4 @@ export default function DisabilityCertificateForm({ onSubmit }: DisabilityCertif
 }
 
     
+
