@@ -511,6 +511,11 @@ export default function WidowCertificateForm({ onSubmit }: WidowCertificateFormP
               )}
             />
         </div>
+        
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="জন্ম স্থানের ঠিকানা" />
+            <AddressFields form={form} fieldName="birth_address" />
+        </div>
 
         <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="পিতা, মাতা ও স্বামীর তথ্য" />
@@ -542,7 +547,7 @@ export default function WidowCertificateForm({ onSubmit }: WidowCertificateFormP
                 )}
               />
             </div>
-            <FormField control={form.control} name="father_nationality" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা / Father's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+             <FormField control={form.control} name="father_nationality" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা / Father's Nationality</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
             <Separator className="my-6" />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <FormField
@@ -644,11 +649,6 @@ export default function WidowCertificateForm({ onSubmit }: WidowCertificateFormP
                     )}
                 />
             </div>
-        </div>
-
-        <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="জন্ম স্থানের ঠিকানা" />
-            <AddressFields form={form} fieldName="birth_address" />
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">
