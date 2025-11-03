@@ -1,16 +1,9 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { getAllSubmittedApplications } from "@/app/actions";
 import type { ApplicationData } from "@/lib/types";
@@ -29,49 +22,39 @@ export default function AllApplicationsPage() {
 
   return (
     <div className="container mx-auto py-10">
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-center font-headline text-2xl md:text-3xl">
-            সকল আবেদন
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="rounded-lg border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>আবেদনকারীর নাম</TableHead>
-                  <TableHead>পিতার নাম</TableHead>
-                  <TableHead>গ্রাম</TableHead>
-                  <TableHead className="text-right">কার্যকলাপ</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {applications.map((app) => (
-                  <TableRow key={app.id}>
-                    <TableCell>{app.name_bn}</TableCell>
-                    <TableCell>{app.father_name_bn}</TableCell>
-                    <TableCell>{app.permanent_address.village}</TableCell>
-                    <TableCell className="text-right">
-                      <Button asChild variant="outline" size="sm">
-                        <Link href={`/application/${app.id}`}>
-                          <Eye className="mr-2 h-4 w-4" />
-                          আবেদন দেখুন
-                        </Link>
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-           <div className="text-center mt-6">
-                <Button asChild variant="outline">
-                    <Link href="/">মূল পাতায় ফিরুন</Link>
-                </Button>
-            </div>
-        </CardContent>
-      </Card>
+       <div className="text-center mb-10">
+        <h1 className="font-headline text-3xl md:text-4xl font-bold">জমাকৃত সকল আবেদন</h1>
+        <p className="text-muted-foreground mt-2">এখানে সকল জমাকৃত আবেদনের তালিকা দেখতে পাবেন।</p>
+      </div>
+      
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {applications.map((app) => (
+          <Card key={app.id} className="flex flex-col">
+            <CardHeader>
+              <CardTitle>{app.name_bn}</CardTitle>
+              <CardDescription>পিতার নাম: {app.father_name_bn}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-grow space-y-2">
+               <p className="text-sm text-muted-foreground">গ্রাম: {app.permanent_address.village}</p>
+               <p className="text-sm text-muted-foreground">আবেদনের তারিখ: {new Date(app.submissionDate).toLocaleDateString('bn-BD')}</p>
+            </CardContent>
+            <CardFooter>
+              <Button asChild variant="outline" className="w-full">
+                <Link href={`/application/${app.id}`}>
+                  <Eye className="mr-2 h-4 w-4" />
+                  আবেদন দেখুন
+                </Link>
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+      
+       <div className="text-center mt-12">
+            <Button asChild variant="outline">
+                <Link href="/">মূল পাতায় ফিরুন</Link>
+            </Button>
+        </div>
     </div>
   );
 }
