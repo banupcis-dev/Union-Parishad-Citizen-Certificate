@@ -329,6 +329,8 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
       photo: "",
       name_bn: "",
       name_en: "",
+      aka_name_bn: "",
+      aka_name_en: "",
       gender: "",
       resident_type: "",
       applicant_phone: "",
@@ -498,6 +500,34 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
                   <FormLabel>Applicant's Name (in English)</FormLabel>
                   <FormControl>
                     <Input placeholder="Applicant's full name in English" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+             <FormField
+              control={form.control}
+              name="aka_name_bn"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>ওরফে/প্রকাশে নাম (বাংলায়)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="প্রকাশিত বা পরিচিত নাম বাংলায়" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="aka_name_en"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Aka/Published Name (in English)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Aka or published name in English" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
