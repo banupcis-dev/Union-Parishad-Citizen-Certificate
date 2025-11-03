@@ -413,7 +413,13 @@ export const SameNameCertificateSchema = CharacterCertificateSchema.extend({
     aka_name_bn: z.string().min(1, "ওরফে/প্রকাশে নাম (বাংলায়) আবশ্যক"),
     aka_name_en: z.string().min(1, "Aka/Published Name (in English) is required"),
 });
-export const TradeLicenseSchema = CharacterCertificateSchema.extend({});
+export const TradeLicenseSchema = CharacterCertificateSchema.extend({
+    business_name: z.string().min(1, "ব্যবসার নাম আবশ্যক"),
+    business_type: z.string().min(1, "ব্যবসার ধরণ আবশ্যক"),
+    capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক"),
+});
+
+    
 
     
 

@@ -335,6 +335,9 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
       education: "",
       religion: "",
       profession: "",
+      business_name: "",
+      business_type: "",
+      capital_amount: "",
       father_nid: "",
       father_dob: "",
       father_name_bn: "",
@@ -656,6 +659,47 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
                 )}
               />
           </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <FormField
+                    control={form.control}
+                    name="business_name"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>ব্যবসার নাম</FormLabel>
+                        <FormControl>
+                            <Input placeholder="আপনার ব্যবসার নাম লিখুন" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="business_type"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>ব্যবসার ধরণ</FormLabel>
+                        <FormControl>
+                            <Input placeholder="যেমন: মুদি দোকান, ফার্মেসি" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            </div>
+             <FormField
+                control={form.control}
+                name="capital_amount"
+                render={({ field }) => (
+                    <FormItem>
+                    <FormLabel>মূলধনের পরিমাণ (টাকায়)</FormLabel>
+                    <FormControl>
+                        <Input type="number" placeholder="যেমন: ১০০০০০" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+            />
         </div>
         
         <div className="space-y-4 rounded-lg border p-6">
@@ -940,6 +984,8 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
     </Form>
   );
 }
+
+    
 
     
 
