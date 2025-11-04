@@ -195,9 +195,9 @@
 
 /* Style 6 - Based on user-provided image */
 .border-style-6 {
-  border: 20px solid transparent;
-  padding: 15px;
-  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23228B22' d='M0 0 H 40 V 40 H 0 Z'/%3E%3Cpath fill='none' stroke='%23FFD700' stroke-width='1' d='M2 15 L20 2 L 38 15'/%3E%3Cpath fill='none' stroke='%23FFD700' stroke-width='1' d='M2 25 L20 38 L 38 25'/%3E%3Cpath fill='%23B22222' d='M 18 18 H 22 V 22 H 18 Z'/%3E%3C/svg%3E") 20 round;
+  border: 25px solid transparent;
+  padding: 20px;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3ClinearGradient id='gold_grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23E3C887;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%23C9A65D;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%23006A4E' d='M0 0 H 100 V 100 H 0 Z'/%3E%3Cpath stroke='url(%23gold_grad)' stroke-width='2' fill='none' d='M10 10 H 90 V 90 H 10 Z'/%3E%3Cpath stroke='%23C42A36' stroke-width='1' fill='none' d='M13 13 H 87 V 87 H 13 Z'/%3E%3Cpath stroke='url(%23gold_grad)' stroke-width='1.5' fill='none' d='M15 15 H 85 V 85 H 15 Z'/%3E%3Cg transform='translate(50,50)'%3E%3Cpath fill='url(%23gold_grad)' d='M-3, -48 A50,50 0 0 1 3,-48 L3,-45 A45,45 0 0 0 -3,-45 Z' /%3E%3Cg transform='rotate(90)'%3E%3Cpath fill='url(%23gold_grad)' d='M-3, -48 A50,50 0 0 1 3,-48 L3,-45 A45,45 0 0 0 -3,-45 Z' /%3E%3C/g%3E%3Cg transform='rotate(180)'%3E%3Cpath fill='url(%23gold_grad)' d='M-3, -48 A50,50 0 0 1 3,-48 L3,-45 A45,45 0 0 0 -3,-45 Z' /%3E%3C/g%3E%3Cg transform='rotate(270)'%3E%3Cpath fill='url(%23gold_grad)' d='M-3, -48 A50,50 0 0 1 3,-48 L3,-45 A45,45 0 0 0 -3,-45 Z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 30 stretch;
 }
 .border-style-6-inner {
   background: hsl(var(--card));
