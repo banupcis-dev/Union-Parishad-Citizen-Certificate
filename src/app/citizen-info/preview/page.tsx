@@ -89,7 +89,7 @@ export default function PreviewPage() {
             প্রিন্ট করুন
           </Button>
         </div>
-        <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8 print-card">
+        <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8 print-card" id="certificate-wrapper">
           {renderContent()}
         </div>
       </div>
