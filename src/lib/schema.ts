@@ -474,24 +474,3 @@ export const ApplicationSchema = CitizenInfoSchema.extend({
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
 });
-
-export const VoterIdCorrectionSchema = z.object({
-  photo: z.string().min(1, 'ছবি আবশ্যক'),
-  name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
-  name_en: z.string().min(1, "Name (in English) is required"),
-  father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
-  father_name_en: z.string().min(1, "Father's Name (in English) is required"),
-  mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
-  mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
-  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
-  current_voter_id: z.string().min(1, "বর্তমান ভোটার আইডি নম্বর আবশ্যক"),
-  correction_details: z.string().min(1, "সংশোধনের বিবরণ আবশ্যক"),
-  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  current_address: AddressSchema,
-  signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
-  date: z.string().min(1, "তারিখ আবশ্যক"),
-  declaration: z.literal(true, {
-    errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
-  }),
-});
-    

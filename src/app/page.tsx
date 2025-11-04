@@ -22,9 +22,6 @@ export default function Home() {
            <Button asChild>
             <Link href="/application/heir-certificate">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
           </Button>
-          <Button asChild>
-            <Link href="/voter-id-correction">ভোটার আইডি কার্ড সংশোধন</Link>
-          </Button>
            <Button asChild variant="outline">
             <Link href="/border-styles">বর্ডারের নমুনা দেখুন</Link>
           </Button>
