@@ -7,6 +7,7 @@ import { useState } from "react";
 import type { z } from "zod";
 import { CitizenInfoSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 type CitizenInfoFormValues = z.infer<typeof CitizenInfoSchema>;
 
@@ -54,6 +55,13 @@ export default function CitizenInfoPage() {
           </h1>
           <p className="mt-2 text-muted-foreground">
             অনুগ্রহ করে নিচের ফরমটি পূরণ করুন।
+          </p>
+           <p className="mt-4 text-sm text-primary">
+            সার্টিফিকেটের জন্য বর্ডারের নমুনা দেখতে{' '}
+            <Link href="/border-styles" className="font-bold underline hover:text-primary/80">
+              এখানে ক্লিক করুন
+            </Link>
+            ।
           </p>
         </div>
         <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8">
