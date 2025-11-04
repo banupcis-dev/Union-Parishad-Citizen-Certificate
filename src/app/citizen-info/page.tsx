@@ -29,10 +29,10 @@ export default function CitizenInfoPage() {
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: "আপনাকে প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
+        description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
       });
 
-      router.push(`/citizen-info/preview`);
+      router.push(`/citizen-info/application-preview`);
 
     } catch (error) {
       console.error("Submission error:", error);

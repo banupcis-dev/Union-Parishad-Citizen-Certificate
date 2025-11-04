@@ -321,6 +321,7 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
     resolver: zodResolver(CitizenInfoSchema),
     defaultValues: {
       photo: "",
+      border_style: '1',
       name_bn: "",
       name_en: "",
       dob: "",

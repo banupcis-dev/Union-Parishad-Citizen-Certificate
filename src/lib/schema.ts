@@ -20,6 +20,7 @@ export const AddressSchema = z.object({
 
 export const CitizenInfoSchema = z.object({
   photo: z.string().min(1, 'ছবি আবশ্যক'),
+  border_style: z.string().optional(),
   name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
   name_en: z.string().min(1, "Name (in English) is required").regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
