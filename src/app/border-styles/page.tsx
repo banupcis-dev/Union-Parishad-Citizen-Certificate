@@ -66,6 +66,38 @@ export default function BorderStylesPage() {
              </div>
            </div>
         </div>
+        
+        {/* Style 7 */}
+        <div className="flex flex-col items-center">
+          <h2 className="text-xl font-bold mb-4">নকশা ৭</h2>
+          <div className="w-full max-w-md h-64 border-style-7 flex items-center justify-center">
+            <span className="text-muted-foreground">ডটেড বর্ডার</span>
+          </div>
+        </div>
+
+        {/* Style 8 */}
+        <div className="flex flex-col items-center">
+          <h2 className="text-xl font-bold mb-4">নকশা ৮</h2>
+          <div className="w-full max-w-md h-64 border-style-8 flex items-center justify-center">
+            <span className="text-muted-foreground">গ্রুভ বর্ডার</span>
+          </div>
+        </div>
+        
+        {/* Style 9 */}
+        <div className="flex flex-col items-center">
+          <h2 className="text-xl font-bold mb-4">নকশা ৯</h2>
+          <div className="w-full max-w-md h-64 border-style-9 flex items-center justify-center">
+            <span className="text-muted-foreground">কালো আলংকারিক বর্ডার</span>
+          </div>
+        </div>
+
+        {/* Style 10 */}
+        <div className="flex flex-col items-center">
+          <h2 className="text-xl font-bold mb-4">নকশা ১০</h2>
+          <div className="w-full max-w-md h-64 border-style-10 flex items-center justify-center">
+            <span className="text-muted-foreground">ঐতিহ্যবাহী লাল-সোনালী বর্ডার</span>
+          </div>
+        </div>
 
       </div>
     </main>
