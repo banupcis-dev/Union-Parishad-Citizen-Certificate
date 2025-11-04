@@ -41,11 +41,10 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
   const certificateNumber = `${issueYear}4195450200001`;
 
   return (
-    <div id="certificate-wrapper" className="bg-card font-sans p-8">
-      <div className="relative border-4 border-primary/50 p-4">
-         <div className="absolute inset-0 border-2 border-dashed border-primary/30 m-2"></div>
-        <div className="relative z-10">
-          <header className="mb-8 border-b-2 border-primary pb-4 text-center">
+    <div className={`border-container border-style-${data.border_style || '1'}`}>
+      <div className={`border-style-${data.border_style || '1'}-inner h-full w-full`}>
+        <div className="relative z-10 p-6">
+          <header className="mb-8 text-center">
             <div className="flex items-center justify-center gap-4">
               <Image
                   src={PlaceHolderImages.find(p => p.id === 'govt-logo')?.imageUrl as string}
@@ -92,8 +91,8 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
               </div>
             </div>
             
-            <div className="mt-24 pt-16 text-center">
-                <p className="border-t-2 border-dashed border-primary/50 pt-4 font-bold text-primary">
+            <div className="mt-24 pt-16 text-right">
+                <p className="inline-block border-t-2 border-dashed border-primary/50 px-8 pt-2 font-bold text-primary">
                     চেয়ারম্যান
                 </p>
                 <p className="text-sm">{unionBn} ইউনিয়ন পরিষদ</p>
