@@ -54,6 +54,10 @@ export const CitizenInfoSchema = z.object({
 
   is_current_same_as_permanent: z.boolean().default(false),
   current_address: AddressSchema,
+
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
+  }),
 });
 
 export const HeirSchema = z.object({
@@ -458,3 +462,6 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
 });
 
 
+
+
+    

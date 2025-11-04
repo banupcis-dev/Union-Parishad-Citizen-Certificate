@@ -341,6 +341,7 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_current_same_as_permanent: false,
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
+      declaration: false,
     },
   });
   
@@ -701,6 +702,25 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
             {!form.watch('is_current_same_as_permanent') && <AddressFields form={form} fieldName="current_address" />}
         </div>
 
+        <FormField
+          control={form.control}
+          name="declaration"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
+              <FormControl>
+                <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <FormLabel>আবেদনকারীর প্রত্যয়ন</FormLabel>
+                <FormDescription>
+                  আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক ও নির্ভুল। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব।
+                </FormDescription>
+                <FormMessage />
+              </div>
+            </FormItem>
+          )}
+        />
+
 
         <div className="flex justify-between gap-4">
           <Button type="button" variant="outline" onClick={handleCopy}>
@@ -727,3 +747,6 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
 }
 
 
+
+
+    
