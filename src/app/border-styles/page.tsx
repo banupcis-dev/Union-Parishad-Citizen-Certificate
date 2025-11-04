@@ -49,6 +49,14 @@ export default function BorderStylesPage() {
            </div>
         </div>
 
+        {/* Style 5 */}
+        <div className="flex flex-col items-center">
+          <h2 className="text-xl font-bold mb-4">নকশা ৫</h2>
+          <div className="w-full max-w-md h-64 border-style-5 flex items-center justify-center">
+            <span className="text-muted-foreground">আলংকারিক ইমেজ বর্ডার</span>
+          </div>
+        </div>
+
       </div>
     </main>
   );
