@@ -5,12 +5,12 @@ import ApplicationForm from "@/components/application-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import type { z } from "zod";
-import { ApplicationSchema } from "@/lib/schema";
+import { CitizenInfoSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AddressInfo } from "@/lib/types";
 
-type ApplicationFormValues = z.infer<typeof ApplicationSchema>;
+type ApplicationFormValues = z.infer<typeof CitizenInfoSchema>;
 
 export default function CitizenInfoPage() {
   const { toast } = useToast();
@@ -40,7 +40,7 @@ export default function CitizenInfoPage() {
         description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
       });
 
-      router.push(`/citizen-info/application-preview`);
+      router.push(`/citizen-info/preview`);
 
     } catch (error) {
       console.error("Submission error:", error);
@@ -59,7 +59,7 @@ export default function CitizenInfoPage() {
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 text-center">
           <h1 className="font-headline text-4xl font-bold text-primary">
-            ওয়ারিশ সনদের জন্য আবেদন করুন
+            নাগরিক সনদের জন্য আবেদন করুন
           </h1>
           <p className="mt-2 text-muted-foreground">
             অনুগ্রহ করে নিচের ফরমটি পূরণ করুন।
