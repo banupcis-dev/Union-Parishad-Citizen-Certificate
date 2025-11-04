@@ -67,11 +67,7 @@ export default function PreviewPage() {
     }
 
     if (data) {
-      return (
-        <div id="printable-area">
-          <CitizenInfoCertificate data={data} />
-        </div>
-      );
+      return <CitizenInfoCertificate data={data} />;
     }
 
     return null;
