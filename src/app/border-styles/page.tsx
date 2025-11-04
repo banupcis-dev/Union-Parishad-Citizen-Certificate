@@ -56,6 +56,16 @@ export default function BorderStylesPage() {
             <span className="text-muted-foreground">আলংকারিক ইমেজ বর্ডার</span>
           </div>
         </div>
+        
+        {/* Style 6 */}
+        <div className="flex flex-col items-center">
+          <h2 className="text-xl font-bold mb-4">নকশা ৬</h2>
+          <div className="w-full max-w-md h-64 border-style-6 flex items-center justify-center">
+             <div className="border-style-6-inner w-full h-full flex items-center justify-center">
+                <span className="text-muted-foreground">ঐতিহ্যবাহী সনদ বর্ডার</span>
+             </div>
+           </div>
+        </div>
 
       </div>
     </main>

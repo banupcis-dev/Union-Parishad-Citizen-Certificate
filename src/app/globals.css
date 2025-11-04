@@ -192,3 +192,14 @@
   background: hsl(var(--card));
   padding: 15px;
 }
+
+/* Style 6 - Based on user-provided image */
+.border-style-6 {
+  border: 20px solid transparent;
+  padding: 15px;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23228B22' d='M0 0 H 40 V 40 H 0 Z'/%3E%3Cpath fill='none' stroke='%23FFD700' stroke-width='1' d='M2 15 L20 2 L 38 15'/%3E%3Cpath fill='none' stroke='%23FFD700' stroke-width='1' d='M2 25 L20 38 L 38 25'/%3E%3Cpath fill='%23B22222' d='M 18 18 H 22 V 22 H 18 Z'/%3E%3C/svg%3E") 20 round;
+}
+.border-style-6-inner {
+  background: hsl(var(--card));
+  padding: 15px;
+}
