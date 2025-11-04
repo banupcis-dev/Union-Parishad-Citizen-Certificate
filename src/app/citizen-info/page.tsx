@@ -23,13 +23,15 @@ export default function CitizenInfoPage() {
       
       console.log("Form Data:", data);
 
+      // Save data to sessionStorage
+      sessionStorage.setItem('citizenInfoData', JSON.stringify(data));
+
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
         description: "আপনাকে প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
       });
 
-      const queryString = new URLSearchParams({ data: JSON.stringify(data) }).toString();
-      router.push(`/citizen-info/preview?${queryString}`);
+      router.push(`/citizen-info/preview`);
 
     } catch (error) {
       console.error("Submission error:", error);
