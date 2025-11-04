@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { z } from 'zod';
@@ -121,7 +122,7 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
           </div>
         </div>
         <div className="mt-4 rounded-full bg-primary/10 px-6 py-1 text-lg font-bold text-primary inline-block">
-          নাগরিকত্ব সনদের জন্য আবেদন
+          ওয়ারিশ সনদের জন্য আবেদন
         </div>
       </header>
       
@@ -163,6 +164,34 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
              <AddressDetails title="জন্মস্থান" address={data.birth_address} />
              <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} isSameAs={data.is_permanent_same_as_birth ? 'জন্মস্থানের ঠিকানার অনুরুপ' : undefined} />
              <AddressDetails title="বর্তমান ঠিকানা" address={data.current_address} isSameAs={data.is_current_same_as_permanent ? 'স্থায়ী ঠিকানার অনুরুপ' : undefined} />
+        </div>
+
+        <div className="mt-8">
+          <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">ওয়ারিশগণের তালিকা</h2>
+          <table className="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr className="bg-primary/10">
+                <th className="p-2 border">ক্রমিক নং</th>
+                <th className="p-2 border">ওয়ারিশের নাম (বাংলা ও ইংরেজি)</th>
+                <th className="p-2 border">জন্ম নিবন্ধন নম্বর</th>
+                <th className="p-2 border">বয়স</th>
+                <th className="p-2 border">সম্পর্ক</th>
+                <th className="p-2 border">মন্তব্য</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.heirs.map((heir, index) => (
+                <tr key={index} className="border-b">
+                  <td className="p-2 border text-center">{heir.serial_no}</td>
+                  <td className="p-2 border">{heir.name}{heir.name_en && ` (${heir.name_en})`}</td>
+                  <td className="p-2 border">{heir.nid}</td>
+                  <td className="p-2 border text-center">{heir.age}</td>
+                  <td className="p-2 border">{heir.relation}</td>
+                  <td className="p-2 border">{heir.comment}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
 
         <div className="mt-12 space-y-2">

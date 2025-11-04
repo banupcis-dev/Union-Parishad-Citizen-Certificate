@@ -374,7 +374,7 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_current_same_as_permanent: false,
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
-      heirs: [{ serial_no: "১", name: "", nid: "", age: "", relation: "", comment: "" }],
+      heirs: [{ serial_no: "১", name: "", name_en: "", nid: "", age: "", relation: "", comment: "" }],
       certificate_comment: "",
       declaration: false,
       applicant_relation: "",
@@ -627,7 +627,7 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
                 <TableHeader>
                 <TableRow>
                     <TableHead className="w-[10%]">ক্রমিক নং</TableHead>
-                    <TableHead className="w-[25%]">ওয়ারিশগনের নাম</TableHead>
+                    <TableHead className="w-[25%]">ওয়ারিশগনের নাম (বাংলা ও ইংরেজি)</TableHead>
                     <TableHead className="w-[20%]">১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</TableHead>
                     <TableHead className="w-[10%]">বয়স</TableHead>
                     <TableHead className="w-[15%]">সম্পর্ক</TableHead>
@@ -659,7 +659,19 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
                         render={({ field }) => (
                             <FormItem>
                             <FormControl>
-                                <Input placeholder="ওয়ারিশের নাম" {...field} />
+                                <Input placeholder="বাংলায় নাম" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                        />
+                        <FormField
+                        control={form.control}
+                        name={`heirs.${index}.name_en`}
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormControl>
+                                <Input placeholder="in English" {...field} className="mt-2"/>
                             </FormControl>
                             <FormMessage />
                             </FormItem>
@@ -760,7 +772,7 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
                 onClick={() => {
                   const nextSerial = fields.length + 1;
                   const bengaliSerial = new Intl.NumberFormat('bn-BD').format(nextSerial);
-                  append({ serial_no: bengaliSerial, name: "", nid: "", age: "", relation: "", comment: "" });
+                  append({ serial_no: bengaliSerial, name: "", name_en: "", nid: "", age: "", relation: "", comment: "" });
                 }}
             >
                 <PlusCircle className="mr-2 h-4 w-4" />

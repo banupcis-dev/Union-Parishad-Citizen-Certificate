@@ -68,6 +68,7 @@ export const CitizenInfoSchema = z.object({
 export const HeirSchema = z.object({
   serial_no: z.string().min(1, "ক্রমিক নং আবশ্যক"),
   name: z.string().min(1, "ওয়ারিশের নাম আবশ্যক"),
+  name_en: z.string().optional(),
   nid: z.string().length(17, 'জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   age: z.string().min(1, "বয়স আবশ্যক"),
   relation: z.string().min(1, "সম্পর্ক আবশ্যক"),
