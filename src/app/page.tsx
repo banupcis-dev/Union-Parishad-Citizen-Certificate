@@ -12,7 +12,7 @@ export default function Home() {
         <p className="mt-4 text-lg text-muted-foreground">
           আসুন আমরা একসাথে নতুন করে অ্যাপ্লিকেশনটি তৈরি করি।
         </p>
-        <div className="mt-8 flex flex-col sm:flex-row gap-4">
+        <div className="mt-8 flex flex-col gap-4">
           <Button asChild>
             <Link href="/citizen-info">নাগরিক সনদের জন্য আবেদন করুন</Link>
           </Button>
