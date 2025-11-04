@@ -1,0 +1,335 @@
+
+"use client";
+
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useState, useRef } from "react";
+import { Send, Loader2, User, Upload, Copy } from "lucide-react";
+import Image from "next/image";
+
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { CitizenInfoSchema } from "@/lib/schema";
+import { useToast } from "@/hooks/use-toast";
+
+type FormValues = z.infer<typeof CitizenInfoSchema>;
+
+interface CitizenInfoFormProps {
+  onSubmit: (data: FormValues) => Promise<void>;
+  isSubmitting: boolean;
+}
+
+const SectionTitle = ({ title }: { title: string }) => (
+  <h2 className="font-headline text-xl font-semibold text-primary">{title}</h2>
+);
+
+export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoFormProps) {
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const photoInputRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
+
+  const form = useForm<FormValues>({
+    resolver: zodResolver(CitizenInfoSchema),
+    defaultValues: {
+      photo: "",
+      name_bn: "",
+      name_en: "",
+      dob: "",
+      profession: "",
+      education: "",
+      nid: "",
+      resident_type: "",
+      nationality_bn: "বাংলাদেশী",
+      nationality_en: "Bangladeshi",
+    },
+  });
+
+  const handleFormSubmit = async (values: FormValues) => {
+    await onSubmit(values);
+  };
+  
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUri = reader.result as string;
+        setPhotoPreview(dataUri);
+        form.setValue("photo", dataUri, { shouldValidate: true });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleCopy = () => {
+    const values = form.getValues();
+    const formattedData = JSON.stringify(values, null, 2);
+    navigator.clipboard.writeText(formattedData).then(() => {
+      toast({
+        title: "সফল!",
+        description: "ফরমের তথ্য ক্লিপবোর্ডে কপি করা হয়েছে।",
+      });
+    }).catch(err => {
+      console.error('Failed to copy: ', err);
+      toast({
+        variant: "destructive",
+        title: "ব্যর্থ!",
+        description: "কপি করতে সমস্যা হয়েছে।",
+      });
+    });
+  };
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
+        
+        <div className="space-y-4 rounded-lg border p-6">
+          <SectionTitle title="নাগরিকের পরিচিতি" />
+          <FormField
+            control={form.control}
+            name="photo"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>নাগরিকের ছবি</FormLabel>
+                <FormControl>
+                  <div className="flex items-center gap-4">
+                    <div className="relative h-24 w-24 rounded-md border bg-muted">
+                      {photoPreview ? (
+                        <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <User className="h-8 w-8 text-muted-foreground" />
+                        </div>
+                      )}
+                    </div>
+                    <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
+                      <Upload className="mr-2 h-4 w-4" />
+                      ছবি আপলোড করুন
+                    </Button>
+                    <Input 
+                      type="file" 
+                      className="hidden" 
+                      ref={photoInputRef}
+                      onChange={handlePhotoChange}
+                      accept="image/png, image/jpeg, image/jpg" 
+                    />
+                  </div>
+                </FormControl>
+                <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="name_bn"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>নাম (বাংলায়)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="সম্পূর্ণ নাম বাংলায় লিখুন" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="name_en"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Name (in English)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Full name in English" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField
+                control={form.control}
+                name="nid"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
+                    <FormControl>
+                      <Input placeholder="জন্ম নিবন্ধন নম্বর লিখুন" maxLength={17} {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="dob"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>জন্ম তারিখ</FormLabel>
+                    <FormControl>
+                      <Input type="date" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+             <FormField
+              control={form.control}
+              name="resident_type"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>বাসিন্দা</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="বাসিন্দা নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="স্থায়ী">স্থায়ী</SelectItem>
+                      <SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name="nationality_bn"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>জাতীয়তা (বাংলায়)</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="nationality_en"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Nationality (in English)</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+               <FormField
+                control={form.control}
+                name="profession"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>পেশা</FormLabel>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                            <SelectTrigger>
+                            <SelectValue placeholder="পেশা নির্বাচন করুন" />
+                            </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
+                            <SelectItem value="শিক্ষক">শিক্ষক</SelectItem>
+                            <SelectItem value="ডাক্তার">ডাক্তার</SelectItem>
+                            <SelectItem value="প্রকৌশলী">প্রকৌশলী</SelectItem>
+                            <SelectItem value="আইনজীবী">আইনজীবী</SelectItem>
+                            <SelectItem value="সাংবাদিক">সাংবাদিক</SelectItem>
+                            <SelectItem value="চালক">চালক</SelectItem>
+                            <SelectItem value="গৃহিণী">গৃহিণী</SelectItem>
+                            <SelectItem value="কৃষক">কৃষক</SelectItem>
+                            <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
+                            <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
+                            <SelectItem value="দিনমজুর">দিনমজুর</SelectItem>
+                            <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
+                            <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                        </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="education"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                          <SelectTrigger>
+                          <SelectValue placeholder="শিক্ষাগত যোগ্যতা নির্বাচন করুন" />
+                          </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                          <SelectItem value="নিরক্ষর">নিরক্ষর</SelectItem>
+                          <SelectItem value="স্বাক্ষরজ্ঞান সম্পন্ন">স্বাক্ষরজ্ঞান সম্পন্ন</SelectItem>
+                          <SelectItem value="প্রাথমিক">প্রাথমিক</SelectItem>
+                          <SelectItem value="মাধ্যমিক">মাধ্যমিক</SelectItem>
+                          <SelectItem value="উচ্চ মাধ্যমিক">উচ্চ মাধ্যমিক</SelectItem>
+                          <SelectItem value="স্নাতক">স্নাতক</SelectItem>
+                          <SelectItem value="স্নাতকোত্তর">স্নাতকোত্তর</SelectItem>
+                          <SelectItem value="ডক্টরেট">ডক্টরেট</SelectItem>
+                          <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+          </div>
+        </div>
+        
+        <div className="flex justify-between gap-4">
+          <Button type="button" variant="outline" onClick={handleCopy}>
+            <Copy className="mr-2 h-4 w-4" />
+            তথ্য কপি করুন
+          </Button>
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                জমা হচ্ছে...
+              </>
+            ) : (
+              <>
+                ফরম জমা দিন
+                <Send className="ml-2 h-4 w-4" />
+              </>
+            )}
+          </Button>
+        </div>
+      </form>
+    </Form>
+  );
+}

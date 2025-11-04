@@ -18,6 +18,19 @@ export const AddressSchema = z.object({
   holding_no_en: z.string().min(1, 'Holding No. (in English) is required').regex(/^[a-zA-Z0-9\s/.,'-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
 });
 
+export const CitizenInfoSchema = z.object({
+  photo: z.string().min(1, 'ছবি আবশ্যক'),
+  name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
+  name_en: z.string().min(1, "Name (in English) is required").regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
+  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
+  profession: z.string().min(1, 'পেশা আবশ্যক'),
+  education: z.string().min(1, 'শিক্ষাগত যোগ্যতা আবশ্যক'),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
+  nationality_bn: z.string().min(1, 'জাতীয়তা (বাংলায়) আবশ্যক'),
+  nationality_en: z.string().min(1, 'Nationality (in English) is required').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
+});
+
 export const HeirSchema = z.object({
   serial_no: z.string().min(1, "ক্রমিক নং আবশ্যক"),
   name: z.string().min(1, "ওয়ারিশের নাম আবশ্যক"),

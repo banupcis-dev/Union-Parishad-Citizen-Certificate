@@ -1,5 +1,6 @@
 
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -11,6 +12,11 @@ export default function Home() {
         <p className="mt-4 text-lg text-muted-foreground">
           আসুন আমরা একসাথে নতুন করে অ্যাপ্লিকেশনটি তৈরি করি।
         </p>
+        <div className="mt-8">
+          <Button asChild>
+            <Link href="/citizen-info">নাগরিক তথ্য ফরম পূরণ করুন</Link>
+          </Button>
+        </div>
       </div>
     </main>
   );
