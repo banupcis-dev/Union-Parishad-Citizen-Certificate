@@ -375,7 +375,6 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
       is_current_same_as_permanent: false,
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       heirs: [{ serial_no: "১", name: "", name_en: "", nid: "", dob: "", relation: "", relation_en: "", comment: "" }],
-      certificate_comment: "",
       declaration: false,
       applicant_relation: "",
       applicant_nid: "",
@@ -689,31 +688,6 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
                 আরও ওয়ারিশ যোগ করুন
             </Button>
         </div>
-        
-         <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="সনদের জন্য মন্তব্য (ঐচ্ছিক)" />
-            <FormField
-              control={form.control}
-              name="certificate_comment"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>মন্তব্য</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="এখানে সনদের জন্য প্রয়োজনীয় অতিরিক্ত তথ্য বা মন্তব্য লিখুন..."
-                      className="resize-y"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormDescription>
-                    এখানে যা লিখবেন, তা সনদের মূল বিবরণের সাথে যুক্ত হবে।
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-        </div>
-
 
         <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="আবেদনকারীর তথ্য ও প্রত্যয়ন / Applicant's Information & Declaration" />

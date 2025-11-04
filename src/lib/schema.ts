@@ -118,8 +118,6 @@ export const ApplicationSchema = z.object({
   
   heirs: z.array(HeirSchema).min(1, "অন্তত একজন ওয়ারিশের তথ্য দিন"),
   
-  certificate_comment: z.string().optional(),
-
   declaration: z.literal(true, {
     errorMap: () => ({ message: 'প্রত্যয়নে অবশ্যই সম্মতি দিতে হবে' }),
   }),
