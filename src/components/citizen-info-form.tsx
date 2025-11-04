@@ -342,6 +342,8 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
       is_current_same_as_permanent: false,
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       declaration: false,
+      applicant_signature_name: "",
+      date: new Date().toISOString().split("T")[0],
     },
   });
   
@@ -720,6 +722,26 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
             </FormItem>
           )}
         />
+        
+        <div className="space-y-4 rounded-lg border p-6 text-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField control={form.control} name="verifier_name" render={({ field }) => (<FormItem><FormLabel>যাচাইকারীর নাম (ওয়ার্ড মেম্বার)</FormLabel><FormControl><Input placeholder="যাচাইকারী কর্মকর্তার জন্য" disabled {...field} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="applicant_signature_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম ও স্বাক্ষর</FormLabel><FormControl><Input placeholder="আপনার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
+            </div>
+             <FormField
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>তারিখ</FormLabel>
+                    <FormControl>
+                    <Input type="date" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+        </div>
 
 
         <div className="flex justify-between gap-4">
