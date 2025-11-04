@@ -43,7 +43,7 @@ const SectionTitle = ({ title }: { title: string }) => (
   <h2 className="font-headline text-xl font-semibold text-primary">{title}</h2>
 );
 
-const AddressFields = ({ form, fieldName }: { form: any; fieldName: "birth_address" | "permanent_address" }) => {
+const AddressFields = ({ form, fieldName }: { form: any; fieldName: "birth_address" | "permanent_address" | "current_address" }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
   const selectedUpazila = form.watch(`${fieldName}.upazila`);
@@ -339,17 +339,28 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
       mother_nationality: "বাংলাদেশী",
       is_permanent_same_as_birth: false,
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
+      is_current_same_as_permanent: false,
+      current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
     },
   });
   
   const watchBirthAddress = form.watch("birth_address");
+  const watchPermanentAddress = form.watch("permanent_address");
   const watchIsPermanentSame = form.watch("is_permanent_same_as_birth");
+  const watchIsCurrentSame = form.watch("is_current_same_as_permanent");
+
 
   useEffect(() => {
     if (watchIsPermanentSame) {
       form.setValue("permanent_address", watchBirthAddress, { shouldValidate: true });
     }
   }, [watchIsPermanentSame, watchBirthAddress, form]);
+
+  useEffect(() => {
+    if (watchIsCurrentSame) {
+      form.setValue("current_address", watchPermanentAddress, { shouldValidate: true });
+    }
+  }, [watchIsCurrentSame, watchPermanentAddress, form]);
 
 
   const handleFormSubmit = async (values: FormValues) => {
@@ -668,6 +679,27 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
             </div>
             {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" />}
         </div>
+        
+        <div className="space-y-4 rounded-lg border p-6">
+             <div className="flex items-center justify-between">
+                <SectionTitle title="বর্তমান ঠিকানা" />
+                <FormField
+                    control={form.control}
+                    name="is_current_same_as_permanent"
+                    render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                            <FormLabel>স্থায়ী ঠিকানা ও বর্তমান ঠিকানা একই</FormLabel>
+                        </div>
+                        </FormItem>
+                    )}
+                />
+            </div>
+            {!form.watch('is_current_same_as_permanent') && <AddressFields form={form} fieldName="current_address" />}
+        </div>
 
 
         <div className="flex justify-between gap-4">
@@ -693,4 +725,5 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
     </Form>
   );
 }
+
 

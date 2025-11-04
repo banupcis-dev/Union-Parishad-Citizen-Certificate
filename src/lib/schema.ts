@@ -51,6 +51,9 @@ export const CitizenInfoSchema = z.object({
 
   is_permanent_same_as_birth: z.boolean().default(false),
   permanent_address: AddressSchema,
+
+  is_current_same_as_permanent: z.boolean().default(false),
+  current_address: AddressSchema,
 });
 
 export const HeirSchema = z.object({
@@ -453,4 +456,5 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
     business_type: z.string().min(1, "ব্যবসার ধরণ আবশ্যক"),
     capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক"),
 });
+
 
