@@ -30,6 +30,21 @@ export const CitizenInfoSchema = z.object({
   nationality_bn: z.string().min(1, 'জাতীয়তা (বাংলায়) আবশ্যক'),
   nationality_en: z.string().min(1, 'Nationality (in English) is required').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
   birth_address: AddressSchema,
+  father_nid: z.string().optional(),
+  father_dob: z.string().optional(),
+  father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
+  father_name_en: z.string().min(1, "Father's Name (in English) is required"),
+  father_nationality: z.string().min(1, 'পিতার জাতীয়তা আবশ্যক'),
+  mother_nid: z.string().optional(),
+  mother_dob: z.string().optional(),
+  mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
+  mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
+  mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
+  spouse_nid: z.string().optional(),
+  spouse_dob: z.string().optional(),
+  spouse_name_bn: z.string().optional(),
+  spouse_name_en: z.string().optional(),
+  spouse_nationality: z.string().optional(),
 });
 
 export const HeirSchema = z.object({

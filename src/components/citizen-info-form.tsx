@@ -29,6 +29,7 @@ import {
 import { CitizenInfoSchema } from "@/lib/schema";
 import { useToast } from "@/hooks/use-toast";
 import { divisions } from "@/lib/address-data";
+import { Separator } from "./ui/separator";
 
 type FormValues = z.infer<typeof CitizenInfoSchema>;
 
@@ -329,6 +330,12 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
       nationality_bn: "বাংলাদেশী",
       nationality_en: "Bangladeshi",
       birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
+      father_name_bn: "",
+      father_name_en: "",
+      father_nationality: "বাংলাদেশী",
+      mother_name_bn: "",
+      mother_name_en: "",
+      mother_nationality: "বাংলাদেশী",
     },
   });
 
@@ -584,6 +591,48 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
         <div className="space-y-4 rounded-lg border p-6">
           <SectionTitle title="জন্ম স্থানের ঠিকানা" />
           <AddressFields form={form} fieldName="birth_address" />
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="পিতা, মাতা ও স্বামী/স্ত্রীর তথ্য" />
+            <div className="space-y-2">
+                <FormLabel>পিতার তথ্য</FormLabel>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="father_nid" render={({ field }) => (<FormItem><FormLabel>জন্ম নিবন্ধন নম্বর (ঐচ্ছিক)</FormLabel><FormControl><Input placeholder="১৭ ডিজিটের নম্বর" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="father_dob" render={({ field }) => (<FormItem><FormLabel>জন্ম তারিখ (ঐচ্ছিক)</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="father_name_bn" render={({ field }) => (<FormItem><FormLabel>নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="পিতার নাম বাংলায়" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="father_name_en" render={({ field }) => (<FormItem><FormLabel>Name (in English)</FormLabel><FormControl><Input placeholder="Father's name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                 <FormField control={form.control} name="father_nationality" render={({ field }) => (<FormItem><FormLabel>জাতীয়তা</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+            </div>
+            <Separator className="my-6" />
+            <div className="space-y-2">
+                <FormLabel>মাতার তথ্য</FormLabel>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="mother_nid" render={({ field }) => (<FormItem><FormLabel>জন্ম নিবন্ধন নম্বর (ঐচ্ছিক)</FormLabel><FormControl><Input placeholder="১৭ ডিজিটের নম্বর" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="mother_dob" render={({ field }) => (<FormItem><FormLabel>জন্ম তারিখ (ঐচ্ছিক)</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="mother_name_bn" render={({ field }) => (<FormItem><FormLabel>নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="মাতার নাম বাংলায়" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="mother_name_en" render={({ field }) => (<FormItem><FormLabel>Name (in English)</FormLabel><FormControl><Input placeholder="Mother's name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <FormField control={form.control} name="mother_nationality" render={({ field }) => (<FormItem><FormLabel>জাতীয়তা</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+            </div>
+            <Separator className="my-6" />
+            <div className="space-y-2">
+                <FormLabel>স্বামী/স্ত্রীর তথ্য (ঐচ্ছিক)</FormLabel>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="spouse_nid" render={({ field }) => (<FormItem><FormLabel>জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="১৭ ডিজিটের নম্বর" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="spouse_dob" render={({ field }) => (<FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="spouse_name_bn" render={({ field }) => (<FormItem><FormLabel>নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="স্বামী/স্ত্রীর নাম বাংলায়" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    <FormField control={form.control} name="spouse_name_en" render={({ field }) => (<FormItem><FormLabel>Name (in English)</FormLabel><FormControl><Input placeholder="Spouse's name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                <FormField control={form.control} name="spouse_nationality" render={({ field }) => (<FormItem><FormLabel>জাতীয়তা</FormLabel><FormControl><Input placeholder="যেমন: বাংলাদেশী" {...field} /></FormControl><FormMessage /></FormItem>)} />
+            </div>
         </div>
 
         <div className="flex justify-between gap-4">
