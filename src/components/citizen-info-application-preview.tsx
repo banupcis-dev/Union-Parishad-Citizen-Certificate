@@ -40,14 +40,61 @@ const InfoRow = ({ label, value }: { label: string; value?: string | null }) => 
   </div>
 );
 
-const AddressDetails = ({ title, address }: { title: string; address: z.infer<typeof AddressSchemaType> }) => {
-  const { union, upazila, district } = getBanglaNames(address);
-  return (
-    <div className="mt-4">
-      <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
-      <div className="text-sm text-gray-800">
-        <span className="font-semibold">জেলা:</span> {district}, <span className="font-semibold">উপজেলা:</span> {upazila}, <span className="font-semibold">ইউনিয়ন:</span> {union}, <span className="font-semibold">ওয়ার্ড নং:</span> {address.ward}, <span className="font-semibold">গ্রাম:</span> {address.village}, <span className="font-semibold">বাড়ীর নাম:</span> {address.house_name}, <span className="font-semibold">হোল্ডিং নং:</span> {address.holding_no}
+const AddressDetails = ({ title, address, isSameAs }: { title: string; address: z.infer<typeof AddressSchemaType>; isSameAs?: string }) => {
+  if (isSameAs) {
+    return (
+      <div className="mt-6">
+        <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
+        <p className="italic text-gray-600 text-sm">{isSameAs}</p>
       </div>
+    );
+  }
+
+  const { union, upazila, district, division } = getBanglaNames(address);
+  
+  return (
+    <div className="mt-6">
+      <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
+      <table className="w-full text-sm text-left">
+        <tbody>
+          <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">বিভাগ / Division</td>
+            <td className="py-2 text-gray-800">{division} / {address.division}</td>
+          </tr>
+          <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">জেলা / District</td>
+            <td className="py-2 text-gray-800">{district} / {address.district}</td>
+          </tr>
+          <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">উপজেলা / Upazila</td>
+            <td className="py-2 text-gray-800">{upazila} / {address.upazila}</td>
+          </tr>
+           <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">ইউনিয়ন / Union</td>
+            <td className="py-2 text-gray-800">{union} / {address.union}</td>
+          </tr>
+           <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">ওয়ার্ড নং / Ward No.</td>
+            <td className="py-2 text-gray-800">{address.ward}</td>
+          </tr>
+           <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">পোষ্ট অফিস / Post Office</td>
+            <td className="py-2 text-gray-800">{address.post_office} / {address.post_office_en}</td>
+          </tr>
+           <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">গ্রাম / Village</td>
+            <td className="py-2 text-gray-800">{address.village} / {address.village_en}</td>
+          </tr>
+           <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">বাড়ীর নাম / House Name</td>
+            <td className="py-2 text-gray-800">{address.house_name} / {address.house_name_en}</td>
+          </tr>
+           <tr>
+            <td className="py-2 font-medium text-gray-600 pr-4">হোল্ডিং নং / Holding No.</td>
+            <td className="py-2 text-gray-800">{address.holding_no} / {address.holding_no_en}</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   );
 };
@@ -78,7 +125,7 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
           </div>
         </div>
         <div className="mt-4 rounded-full bg-primary/10 px-6 py-1 text-lg font-bold text-primary inline-block">
-          নাগরিকত্ব সনদের জন্য আবেদন
+          ওয়ারিশ সনদের জন্য আবেদন
         </div>
       </header>
       
@@ -118,8 +165,8 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
          <div className="mt-6">
              <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">ঠিকানা</h2>
              <AddressDetails title="জন্মস্থান" address={data.birth_address} />
-             {!data.is_permanent_same_as_birth && <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} />}
-             {(!data.is_current_same_as_permanent && !data.is_permanent_same_as_birth) && <AddressDetails title="বর্তমান ঠিকানা" address={data.current_address} />}
+             <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} isSameAs={data.is_permanent_same_as_birth ? 'জন্মস্থানের ঠিকানার অনুরুপ' : undefined} />
+             <AddressDetails title="বর্তমান ঠিকানা" address={data.current_address} isSameAs={data.is_current_same_as_permanent ? 'স্থায়ী ঠিকানার অনুরুপ' : undefined} />
         </div>
 
         <div className="mt-12 space-y-2">
