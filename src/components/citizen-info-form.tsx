@@ -30,6 +30,7 @@ import { CitizenInfoSchema } from "@/lib/schema";
 import { useToast } from "@/hooks/use-toast";
 import { divisions } from "@/lib/address-data";
 import { Separator } from "./ui/separator";
+import { Checkbox } from "./ui/checkbox";
 
 type FormValues = z.infer<typeof CitizenInfoSchema>;
 
@@ -42,7 +43,7 @@ const SectionTitle = ({ title }: { title: string }) => (
   <h2 className="font-headline text-xl font-semibold text-primary">{title}</h2>
 );
 
-const AddressFields = ({ form, fieldName }: { form: any; fieldName: "birth_address" }) => {
+const AddressFields = ({ form, fieldName }: { form: any; fieldName: "birth_address" | "permanent_address" }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
   const selectedUpazila = form.watch(`${fieldName}.upazila`);
@@ -336,8 +337,20 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
       mother_name_bn: "",
       mother_name_en: "",
       mother_nationality: "বাংলাদেশী",
+      is_permanent_same_as_birth: false,
+      permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
     },
   });
+  
+  const watchBirthAddress = form.watch("birth_address");
+  const watchIsPermanentSame = form.watch("is_permanent_same_as_birth");
+
+  useEffect(() => {
+    if (watchIsPermanentSame) {
+      form.setValue("permanent_address", watchBirthAddress, { shouldValidate: true });
+    }
+  }, [watchIsPermanentSame, watchBirthAddress, form]);
+
 
   const handleFormSubmit = async (values: FormValues) => {
     await onSubmit(values);
@@ -635,6 +648,28 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
             </div>
         </div>
 
+        <div className="space-y-4 rounded-lg border p-6">
+            <div className="flex items-center justify-between">
+                <SectionTitle title="স্থায়ী ঠিকানা" />
+                <FormField
+                    control={form.control}
+                    name="is_permanent_same_as_birth"
+                    render={({ field }) => (
+                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                            <FormLabel>জন্ম স্থানের ঠিকানা ও স্থায়ী ঠিকানা একই</FormLabel>
+                        </div>
+                        </FormItem>
+                    )}
+                />
+            </div>
+            {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" />}
+        </div>
+
+
         <div className="flex justify-between gap-4">
           <Button type="button" variant="outline" onClick={handleCopy}>
             <Copy className="mr-2 h-4 w-4" />
@@ -658,3 +693,4 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
     </Form>
   );
 }
+
