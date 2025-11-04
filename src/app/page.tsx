@@ -12,9 +12,12 @@ export default function Home() {
         <p className="mt-4 text-lg text-muted-foreground">
           আসুন আমরা একসাথে নতুন করে অ্যাপ্লিকেশনটি তৈরি করি।
         </p>
-        <div className="mt-8">
+        <div className="mt-8 flex gap-4">
           <Button asChild>
             <Link href="/citizen-info">নাগরিক তথ্য ফরম পূরণ করুন</Link>
+          </Button>
+           <Button asChild variant="outline">
+            <Link href="/border-styles">বর্ডারের নমুনা দেখুন</Link>
           </Button>
         </div>
       </div>

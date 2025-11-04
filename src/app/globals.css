@@ -108,3 +108,76 @@
     display: none !important;
   }
 }
+
+/* Border Styles */
+.border-container {
+  padding: 20px;
+  position: relative;
+  background: hsl(var(--card));
+}
+
+/* Style 1 */
+.border-style-1 {
+  border: 1px solid hsl(var(--primary));
+  padding: 15px;
+}
+.border-style-1-inner {
+  border: 4px solid hsl(var(--primary));
+}
+
+/* Style 2 */
+.border-style-2 {
+  padding: 20px;
+  position: relative;
+  border: 2px solid hsl(var(--primary) / 0.5);
+}
+.border-style-2::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  border: 1px solid hsl(var(--primary) / 0.7);
+  pointer-events: none;
+}
+.border-style-2::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  border: 1px dashed hsl(var(--primary) / 0.3);
+  pointer-events: none;
+}
+
+/* Style 3 */
+.border-style-3 {
+  border: 10px solid transparent;
+  padding: 15px;
+  border-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cstyle%3Epath %7B fill: %233A3F7A; %7D%3C/style%3E%3Cpath d='M25,0 L75,0 L100,25 L100,75 L75,100 L25,100 L0,75 L0,25 Z' /%3E%3C/svg%3E") 30 stretch;
+}
+
+
+/* Style 4 */
+.border-style-4 {
+  background: hsl(var(--card));
+  position: relative;
+  padding: 2px;
+}
+.border-style-4::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  background: linear-gradient(45deg, hsl(var(--primary)), hsl(var(--accent)));
+  z-index: -1;
+  filter: blur(8px);
+}
+.border-style-4-inner {
+  background: hsl(var(--card));
+  padding: 15px;
+}
