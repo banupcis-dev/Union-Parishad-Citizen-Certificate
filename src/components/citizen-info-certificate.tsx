@@ -50,9 +50,10 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
               width={80}
               height={80}
             />
-          <div>
-             <p className="text-xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার / স্থানীয় সরকার</p>
-            <h1 className="font-headline text-3xl font-bold text-primary">
+          <div className='flex flex-col items-center'>
+             <p className="text-xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+             <p className="text-lg">স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়</p>
+            <h1 className="font-headline text-3xl font-bold text-primary mt-2">
               {unionBn} ইউনিয়ন পরিষদ
             </h1>
             <p className="text-base text-muted-foreground">উপজেলা: {upazilaBn}, জেলা: {districtBn}</p>
@@ -65,7 +66,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
 
       <main className="space-y-6">
         <div className="flex justify-between items-start">
-            <p className="text-sm">স্মারক নং: {certificateNumber}</p>
+            <p className="text-sm">সিসিএন: {certificateNumber}</p>
             <p className="text-sm">তারিখ: {new Date(data.date).toLocaleDateString('bn-BD')}</p>
         </div>
 
