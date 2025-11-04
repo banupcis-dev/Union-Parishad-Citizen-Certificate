@@ -5,6 +5,7 @@ import type { z } from 'zod';
 import Image from 'next/image';
 import { CitizenInfoSchema } from '@/lib/schema';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { divisions } from '@/lib/address-data';
 
 type CitizenInfo = z.infer<typeof CitizenInfoSchema>;
 
@@ -19,10 +20,38 @@ const DetailRow = ({ label, value }: { label: string; value: string | undefined 
   </div>
 );
 
+const getBanglaName = (divisionEn: string, districtEn: string, upazilaEn: string, unionEn: string) => {
+  const division = divisions.find(d => d.name_en === divisionEn);
+  if (!division) return { union: unionEn, upazila: upazilaEn, district: districtEn };
+
+  const district = division.districts.find(d => d.name_en === districtEn);
+  if (!district) return { union: unionEn, upazila: upazilaEn, district: district.name_bn };
+
+  const upazila = district.upazilas.find(u => u.name_en === upazilaEn);
+  if (!upazila) return { union: unionEn, upazila: upazila.name_bn, district: district.name_bn };
+  
+  const union = upazila.unions.find(u => u.name_en === unionEn);
+
+  return {
+    union: union ? union.name_bn : unionEn,
+    upazila: upazila ? upazila.name_bn : upazilaEn,
+    district: district ? district.name_bn : districtEn,
+  };
+};
+
+
 export default function CitizenInfoCertificate({ data }: CertificateProps) {
-  const unionAddress = data.permanent_address.union ? ` ${data.permanent_address.union}` : '';
-  const upazilaAddress = data.permanent_address.upazila ? ` ${data.permanent_address.upazila}` : '';
-  const districtAddress = data.permanent_address.district ? ` ${data.permanent_address.district}` : '';
+  
+  const { 
+    union: unionBn, 
+    upazila: upazilaBn, 
+    district: districtBn 
+  } = getBanglaName(data.permanent_address.division, data.permanent_address.district, data.permanent_address.upazila, data.permanent_address.union);
+  
+  const { 
+    upazila: permanentUpazilaBn,
+    district: permanentDistrictBn 
+  } = getBanglaName(data.permanent_address.division, data.permanent_address.district, data.permanent_address.upazila, data.permanent_address.union);
 
   return (
     <div id="certificate-wrapper" className="bg-card p-8 font-sans">
@@ -37,9 +66,9 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
           <div>
             <h2 className="text-xl font-bold text-primary">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</h2>
             <h1 className="font-headline text-3xl font-bold text-primary">
-              {unionAddress} ইউনিয়ন পরিষদ
+              {unionBn} ইউনিয়ন পরিষদ
             </h1>
-            <p className="text-sm text-muted-foreground">উপজেলা:{upazilaAddress}, জেলা:{districtAddress}</p>
+            <p className="text-sm text-muted-foreground">উপজেলা: {upazilaBn}, জেলা: {districtBn}</p>
           </div>
         </div>
         <div className="mt-4 rounded-full bg-primary/10 px-6 py-1 text-lg font-bold text-primary inline-block">
@@ -56,7 +85,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
         <div className="flex gap-8">
           <div className="flex-grow space-y-2">
             <p className="text-justify leading-relaxed">
-              এই মর্মে প্রত্যয়ন করা যাইতেছে যে, {data.name_bn}, পিতা/স্বামী: {data.father_name_bn}, মাতা: {data.mother_name_bn}, গ্রাম: {data.permanent_address.village}, ডাকঘর: {data.permanent_address.post_office}, উপজেলা: {data.permanent_address.upazila}, জেলা: {data.permanent_address.district}, তিনি {data.permanent_address.ward} নং ওয়ার্ডের একজন {data.resident_type} বাসিন্দা এবং আমার পরিচিত। তিনি জন্মসূত্রে বাংলাদেশের নাগরিক।
+              এই মর্মে প্রত্যয়ন করা যাইতেছে যে, {data.name_bn}, পিতা/স্বামী: {data.father_name_bn}, মাতা: {data.mother_name_bn}, গ্রাম: {data.permanent_address.village}, ডাকঘর: {data.permanent_address.post_office}, উপজেলা: {permanentUpazilaBn}, জেলা: {permanentDistrictBn}, তিনি {data.permanent_address.ward} নং ওয়ার্ডের একজন {data.resident_type} বাসিন্দা এবং আমার পরিচিত। তিনি জন্মসূত্রে বাংলাদেশের নাগরিক।
             </p>
             <p className="text-justify leading-relaxed">
               আমি তাহার জীবনের সর্বাঙ্গীন উন্নতি ও মঙ্গল কামনা করি।
@@ -87,7 +116,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
              <p className="border-t-2 border-dashed border-primary/50 pt-4 font-bold text-primary">
                 চেয়ারম্যান
             </p>
-            <p className="text-sm">{unionAddress} ইউনিয়ন পরিষদ</p>
+            <p className="text-sm">{unionBn} ইউনিয়ন পরিষদ</p>
         </div>
       </main>
 
