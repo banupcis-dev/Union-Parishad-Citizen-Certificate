@@ -18,7 +18,7 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
   if (!division) return { union: address.union, upazila: address.upazila, district: address.district, division: address.division };
 
   const district = division.districts.find(d => d.name_en === address.district);
-  if (!district) return { union: address.union, upazila: address.upazila, district: address.district, division: division.name_bn };
+  if (!district) return { union: address.union, upazila: address.upazila, district: district.name_bn, division: division.name_bn };
   
   const upazila = district.upazilas.find(u => u.name_en === address.upazila);
   if (!upazila) return { union: address.union, upazila: address.upazila, district: district.name_bn, division: division.name_bn };
@@ -125,7 +125,7 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
           </div>
         </div>
         <div className="mt-4 rounded-full bg-primary/10 px-6 py-1 text-lg font-bold text-primary inline-block">
-          ওয়ারিশ সনদের জন্য আবেদন
+          নাগরিকত্ব সনদের জন্য আবেদন
         </div>
       </header>
       
