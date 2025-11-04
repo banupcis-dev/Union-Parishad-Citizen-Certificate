@@ -6,26 +6,41 @@ import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import type { z } from "zod";
 import { CitizenInfoSchema } from "@/lib/schema";
+import { useRouter } from "next/navigation";
 
 type CitizenInfoFormValues = z.infer<typeof CitizenInfoSchema>;
 
 export default function CitizenInfoPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (data: CitizenInfoFormValues) => {
     setIsSubmitting(true);
-    console.log("Form Data:", data);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      console.log("Form Data:", data);
 
-    toast({
-      title: "ফরম সফলভাবে জমা হয়েছে",
-      description: "আপনার দেওয়া তথ্য কনসোলে দেখানো হয়েছে।",
-    });
+      toast({
+        title: "ফরম সফলভাবে জমা হয়েছে",
+        description: "আপনাকে প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
+      });
 
-    setIsSubmitting(false);
+      const queryString = new URLSearchParams({ data: JSON.stringify(data) }).toString();
+      router.push(`/citizen-info/preview?${queryString}`);
+
+    } catch (error) {
+      console.error("Submission error:", error);
+      toast({
+        variant: "destructive",
+        title: "একটি সমস্যা হয়েছে",
+        description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
