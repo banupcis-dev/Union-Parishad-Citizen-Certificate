@@ -51,7 +51,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
               height={80}
             />
           <div className='flex flex-col items-center'>
-             <p className="text-xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
+             <p className="text-xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ স্থানীয় সরকার</p>
             <h1 className="font-headline text-3xl font-bold text-primary mt-2">
               {unionBn} ইউনিয়ন পরিষদ
             </h1>
@@ -104,3 +104,4 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
     </div>
   );
 }
+
