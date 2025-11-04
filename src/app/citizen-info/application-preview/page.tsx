@@ -80,19 +80,19 @@ export default function ApplicationPreviewPage() {
   return (
     <main className="container mx-auto px-4 py-12">
       <div className="mx-auto max-w-4xl">
-        <div className="mb-8 flex items-center justify-between">
+        <div className="mb-8 flex items-center justify-between no-print">
           <div className='flex flex-col'>
             <h1 className="font-headline text-3xl font-bold text-primary">
               আবেদনপত্র প্রিভিউ
             </h1>
             {data?.application_id && <p className="text-sm text-muted-foreground">আবেদন আইডি: <span className="font-bold text-primary">{data.application_id}</span></p>}
           </div>
-          <Button onClick={handlePrint} disabled={!data || isLoading} className="no-print">
+          <Button onClick={handlePrint} disabled={!data || isLoading}>
             <Printer className="mr-2 h-4 w-4" />
             আবেদনপত্র প্রিন্ট করুন
           </Button>
         </div>
-        <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8">
+        <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8 print-card">
           {renderContent()}
         </div>
       </div>
