@@ -36,6 +36,9 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
 export default function CitizenInfoCertificate({ data }: CertificateProps) {
   
   const { union: unionBn, upazila: upazilaBn, district: districtBn } = getBanglaNames(data.permanent_address);
+  
+  const issueYear = new Date().getFullYear();
+  const certificateNumber = `${issueYear}4195450200001`;
 
   return (
     <div id="certificate-wrapper" className="bg-card p-8 font-sans">
@@ -48,12 +51,11 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
               height={80}
             />
           <div>
-            <p className="text-lg font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
-            <h2 className="text-xl font-bold text-primary">স্থানীয় সরকার</h2>
+             <p className="text-xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ সরকার / স্থানীয় সরকার</p>
             <h1 className="font-headline text-3xl font-bold text-primary">
               {unionBn} ইউনিয়ন পরিষদ
             </h1>
-            <p className="text-sm text-muted-foreground">উপজেলা: {upazilaBn}, জেলা: {districtBn}</p>
+            <p className="text-base text-muted-foreground">উপজেলা: {upazilaBn}, জেলা: {districtBn}</p>
           </div>
         </div>
         <div className="mt-4 rounded-full bg-primary/10 px-6 py-1 text-lg font-bold text-primary inline-block">
@@ -63,12 +65,12 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
 
       <main className="space-y-6">
         <div className="flex justify-between items-start">
-            <p className="text-sm">স্মারক নং: {`ইউপি/${new Date().getFullYear()}/${Math.floor(1000 + Math.random() * 9000)}`}</p>
+            <p className="text-sm">স্মারক নং: {certificateNumber}</p>
             <p className="text-sm">তারিখ: {new Date(data.date).toLocaleDateString('bn-BD')}</p>
         </div>
 
         <div className="flex gap-8">
-          <div className="flex-grow space-y-2">
+          <div className="flex-grow space-y-4">
             <p className="text-justify leading-relaxed">
               এই মর্মে প্রত্যয়ন করা যাইতেছে যে, {data.name_bn}, পিতা/স্বামী: {data.father_name_bn}, মাতা: {data.mother_name_bn}, গ্রাম: {data.permanent_address.village}, ডাকঘর: {data.permanent_address.post_office}, উপজেলা: {upazilaBn}, জেলা: {districtBn}, তিনি {data.permanent_address.ward} নং ওয়ার্ডের একজন {data.resident_type} বাসিন্দা এবং আমার পরিচিত। তিনি জন্মসূত্রে বাংলাদেশের নাগরিক।
             </p>
