@@ -115,7 +115,7 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
         </div>
         
         <div className="mt-6">
-             <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">পারিবারিক তথ্য</h2>
+             <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">পিতা, মাতা ও বিবাহিত হলে স্বামীর/স্ত্রীর তথ্য</h2>
              <InfoRow label="পিতার নাম" value={`${data.father_name_bn} (${data.father_name_en})`} />
              <InfoRow label="মাতার নাম" value={`${data.mother_name_bn} (${data.mother_name_en})`} />
              {data.spouse_name_bn && <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.spouse_name_bn} (${data.spouse_name_en})`} />}
