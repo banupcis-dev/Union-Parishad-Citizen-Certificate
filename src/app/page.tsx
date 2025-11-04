@@ -14,13 +14,16 @@ export default function Home() {
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-4">
           <Button asChild>
-            <Link href="/citizen-info">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
+            <Link href="/citizen-info">নাগরিক সনদের জন্য আবেদন করুন</Link>
           </Button>
            <Button asChild>
             <Link href="/character-certificate">নাগরিক সনদ আবেদন</Link>
           </Button>
            <Button asChild variant="outline">
             <Link href="/border-styles">বর্ডারের নমুনা দেখুন</Link>
+          </Button>
+           <Button asChild variant="secondary">
+            <Link href="/dashboard">ড্যাশবোর্ড দেখুন</Link>
           </Button>
         </div>
       </div>
