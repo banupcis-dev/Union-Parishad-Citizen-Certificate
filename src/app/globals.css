@@ -195,9 +195,9 @@
 
 /* Style 6 - Based on user-provided image */
 .border-style-6 {
-    border: 30px solid transparent;
-    padding: 20px;
-    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23E6C619;stop-opacity:1'/%3E%3Cstop offset='100%25' style='stop-color:%23B68A14;stop-opacity:1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='%23006A4E'/%3E%3Crect x='5' y='5' width='90' height='90' stroke='url(%23gold)' stroke-width='2' fill='none'/%3E%3Crect x='8' y='8' width='84' height='84' stroke='%23C42A36' stroke-width='1' fill='none'/%3E%3Crect x='10' y='10' width='80' height='80' stroke='url(%23gold)' stroke-width='0.5' fill='none'/%3E%3Cpath d='M20,2 L2,2 L2,20' fill='none' stroke='url(%23gold)' stroke-width='1.5'/%3E%3Cpath d='M80,2 L98,2 L98,20' fill='none' stroke='url(%23gold)' stroke-width='1.5'/%3E%3Cpath d='M20,98 L2,98 L2,80' fill='none' stroke='url(%23gold)' stroke-width='1.5'/%3E%3Cpath d='M80,98 L98,98 L98,80' fill='none' stroke='url(%23gold)' stroke-width='1.5'/%3E%3C/svg%3E") 30 stretch;
+  border: 30px solid transparent;
+  padding: 20px;
+  border-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpath id='leaf' d='M 50 40 C 55 30, 60 30, 60 40 C 60 30, 65 30, 70 40 C 65 40, 60 50, 50 70 C 40 50, 35 40, 30 40 C 35 30, 40 30, 40 40 C 40 30, 45 30, 50 40 Z'/%3E%3C/defs%3E%3Crect width='100' height='100' fill='%23006A4E'/%3E%3Crect x='10' y='10' width='80' height='80' fill='%23FEFDEB' stroke='%23C42A36' stroke-width='2'/%3E%3Cg transform='translate(50,50) scale(0.4)'%3E%3Cuse href='%23leaf' fill='%23FF6B6B' transform='rotate(0)'/%3E%3Cuse href='%23leaf' fill='%234ECDC4' transform='rotate(90)'/%3E%3Cuse href='%23leaf' fill='%2345B7D1' transform='rotate(180)'/%3E%3Cuse href='%23leaf' fill='%23FED766' transform='rotate(270)'/%3E%3C/g%3E%3Cpath d='M20,50 C 30,40 30,60 20,50 M80,50 C 70,40 70,60 80,50 M50,20 C 40,30 60,30 50,20 M50,80 C 40,70 60,70 50,80' fill='none' stroke='%23008000' stroke-width='2'/%3E%3C/svg%3E") 30 stretch;
 }
 .border-style-6-inner {
   background: hsl(var(--card));
