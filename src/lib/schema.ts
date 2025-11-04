@@ -73,7 +73,7 @@ export const HeirSchema = z.object({
   dob: z.string().min(1, "জন্ম তারিখ আবশ্যক"),
   relation: z.string().min(1, "সম্পর্ক আবশ্যক"),
   relation_en: z.string().min(1, "Relation in English is required"),
-  comment: z.string().optional(),
+  comment: z.string().min(1, " মন্তব্য আবশ্যক"),
 });
 
 export const FamilyMemberSchema = z.object({
@@ -85,8 +85,7 @@ export const FamilyMemberSchema = z.object({
   comment: z.string().optional(),
 });
 
-
-export const ApplicationSchema = z.object({
+export const HeirCertificateSchema = z.object({
   application_id: z.string().optional(),
   photo: z.string().min(1, 'ছবি আবশ্যক'),
   name_bn: z.string().min(1, 'মৃত ব্যক্তির নাম (বাংলায়) আবশ্যক'),
@@ -467,4 +466,12 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
     capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক"),
 });
 
+export const ApplicationSchema = CitizenInfoSchema.extend({
+  heirs: z.array(HeirSchema).min(1, "অন্তত একজন ওয়ারিশের তথ্য দিন"),
+  applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
+  applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
+  applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+});
     
