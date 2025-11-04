@@ -1,0 +1,10 @@
+{
+  "placeholderImages": [
+    {
+      "id": "govt-logo",
+      "description": "Government of Bangladesh logo",
+      "imageUrl": "https://images.unsplash.com/photo-1676970122843-8176b4075004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxnb3Zlcm5tZW50JTIwbG9nb3xlbnwwfHx8fDE3NjIxOTQ2OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "government logo"
+    }
+  ]
+}
