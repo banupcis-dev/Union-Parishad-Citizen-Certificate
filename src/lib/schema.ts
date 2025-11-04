@@ -29,6 +29,7 @@ export const CitizenInfoSchema = z.object({
   resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
   nationality_bn: z.string().min(1, 'জাতীয়তা (বাংলায়) আবশ্যক'),
   nationality_en: z.string().min(1, 'Nationality (in English) is required').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
+  birth_address: AddressSchema,
 });
 
 export const HeirSchema = z.object({
