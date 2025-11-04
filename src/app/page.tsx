@@ -17,7 +17,7 @@ export default function Home() {
             <Link href="/citizen-info">নাগরিক সনদের জন্য আবেদন করুন</Link>
           </Button>
            <Button asChild>
-            <Link href="/character-certificate">নাগরিক সনদ আবেদন</Link>
+            <Link href="/character-certificate">চারিত্রিক সনদের জন্য আবেদন করুন</Link>
           </Button>
            <Button asChild>
             <Link href="/application/heir-certificate">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
