@@ -4,7 +4,6 @@
 import CitizenInfoForm from "@/components/citizen-info-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import type { z } from "zod";
 import { CitizenInfoSchema } from "@/lib/schema";
 
@@ -13,33 +12,20 @@ type CitizenInfoFormValues = z.infer<typeof CitizenInfoSchema>;
 export default function CitizenInfoPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const router = useRouter();
 
   const handleSubmit = async (data: CitizenInfoFormValues) => {
     setIsSubmitting(true);
-    console.log(data);
+    console.log("Form Data:", data);
     
-    try {
-      const queryString = new URLSearchParams({
-        data: JSON.stringify(data),
-      }).toString();
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-      router.push(`/citizen-info/preview?${queryString}`);
+    toast({
+      title: "ফরম সফলভাবে জমা হয়েছে",
+      description: "আপনার দেওয়া তথ্য কনসোলে দেখানো হয়েছে।",
+    });
 
-      toast({
-        title: "ফরম সফলভাবে প্রস্তুত",
-        description: "আপনার নাগরিক তথ্য প্রিভিউর জন্য প্রস্তুত।",
-      });
-    } catch (error) {
-      console.error("Failed to process form:", error);
-      toast({
-        variant: "destructive",
-        title: "ত্রুটি হয়েছে",
-        description: "ফরম প্রক্রিয়াকরণে একটি সমস্যা হয়েছে।",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
+    setIsSubmitting(false);
   };
 
   return (
