@@ -59,7 +59,7 @@ export default function CitizenInfoPage() {
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 text-center">
           <h1 className="font-headline text-4xl font-bold text-primary">
-            নাগরিক তথ্য ফরম
+            ওয়ারিশ সনদের জন্য আবেদন করুন
           </h1>
           <p className="mt-2 text-muted-foreground">
             অনুগ্রহ করে নিচের ফরমটি পূরণ করুন।
