@@ -1,7 +1,7 @@
 
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Printer, TriangleAlert } from "lucide-react";
 import CitizenInfoCertificate from "@/components/citizen-info-certificate";
@@ -10,18 +10,18 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { z } from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-
 type CitizenInfo = z.infer<typeof CitizenInfoSchema>;
 
-function CertificateContent() {
+export default function PreviewPage() {
   const [data, setData] = useState<CitizenInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     try {
       const dataString = sessionStorage.getItem("citizenInfoData");
       if (!dataString) {
-        throw new Error("আবেদনপত্র পাওয়া যায়নি।");
+        throw new Error("আবেদনপত্র পাওয়া যায়নি। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
       }
       const parsedData = JSON.parse(dataString);
       const validatedData = CitizenInfoSchema.parse(parsedData);
@@ -33,42 +33,48 @@ function CertificateContent() {
       } else {
         setError(e.message || "তথ্য প্রক্রিয়াকরণে একটি সমস্যা হয়েছে।");
       }
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
-  if (error) {
-    return (
-       <Alert variant="destructive">
-          <TriangleAlert className="h-4 w-4" />
-          <AlertTitle>একটি সমস্যা হয়েছে!</AlertTitle>
-          <AlertDescription>{error}</AlertDescription>
-        </Alert>
-    );
-  }
-  
-  if (!data) {
-     return (
+  const handlePrint = () => {
+    window.print();
+  };
+
+  const renderContent = () => {
+    if (isLoading) {
+      return (
         <div className="space-y-4">
           <Skeleton className="h-10 w-full" />
           <Skeleton className="h-20 w-full" />
           <div className="flex justify-between">
-             <Skeleton className="h-40 w-1/2" />
-             <Skeleton className="h-40 w-32" />
+            <Skeleton className="h-40 w-1/2" />
+            <Skeleton className="h-40 w-32" />
           </div>
         </div>
-    );
-  }
+      );
+    }
 
-  return (
-    <div id="printable-area">
-      <CitizenInfoCertificate data={data} />
-    </div>
-  );
-}
+    if (error) {
+      return (
+        <Alert variant="destructive">
+          <TriangleAlert className="h-4 w-4" />
+          <AlertTitle>একটি সমস্যা হয়েছে!</AlertTitle>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      );
+    }
 
-export default function PreviewPage() {
-  const handlePrint = () => {
-    window.print();
+    if (data) {
+      return (
+        <div id="printable-area">
+          <CitizenInfoCertificate data={data} />
+        </div>
+      );
+    }
+
+    return null;
   };
 
   return (
@@ -78,15 +84,13 @@ export default function PreviewPage() {
           <h1 className="font-headline text-3xl font-bold text-primary">
             নাগরিক সনদ প্রিভিউ
           </h1>
-          <Button onClick={handlePrint} className="no-print">
+          <Button onClick={handlePrint} disabled={!data || isLoading} className="no-print">
             <Printer className="mr-2 h-4 w-4" />
             প্রিন্ট করুন
           </Button>
         </div>
         <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8">
-          <Suspense fallback={<div className="text-center">লোড হচ্ছে...</div>}>
-            <CertificateContent />
-          </Suspense>
+          {renderContent()}
         </div>
       </div>
     </main>
