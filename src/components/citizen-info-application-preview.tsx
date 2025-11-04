@@ -1,4 +1,3 @@
-
 'use client';
 
 import type { z } from 'zod';
@@ -18,7 +17,7 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
   if (!division) return { union: address.union, upazila: address.upazila, district: address.district, division: address.division };
 
   const district = division.districts.find(d => d.name_en === address.district);
-  if (!district) return { union: address.union, upazila: address.upazila, district: district.name_bn, division: division.name_bn };
+  if (!district) return { union: address.union, upazila: address.upazila, district: address.district, division: division.name_bn };
   
   const upazila = district.upazilas.find(u => u.name_en === address.upazila);
   if (!upazila) return { union: address.union, upazila: address.upazila, district: district.name_bn, division: division.name_bn };
@@ -103,9 +102,6 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address: 
 export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
   
   const { union: unionBn, upazila: upazilaBn, district: districtBn } = getBanglaNames(data.permanent_address);
-  
-  const issueYear = new Date().getFullYear();
-  const certificateNumber = `${issueYear}4195450200001`;
 
   return (
     <div className="bg-white p-8 font-sans">
