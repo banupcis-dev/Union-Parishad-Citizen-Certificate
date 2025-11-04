@@ -41,8 +41,8 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
   const certificateNumber = `${issueYear}4195450200001`;
 
   return (
-    <div className={`border-container border-style-${data.border_style || '1'}`}>
-      <div className={`border-style-${data.border_style || '1'}-inner h-full w-full`}>
+    <div className={`border-container border-style-${data.border_style || '10'}`}>
+      <div className={`border-style-${data.border_style || '10'}-inner h-full w-full`}>
         <div className="relative z-10 p-6">
           <header className="mb-8 text-center">
             <div className="flex items-center justify-center gap-4">
