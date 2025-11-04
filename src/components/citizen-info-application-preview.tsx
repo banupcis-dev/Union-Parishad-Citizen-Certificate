@@ -171,12 +171,12 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
           <table className="w-full text-sm text-left border-collapse">
             <thead>
               <tr className="bg-primary/10">
-                <th className="p-2 border">ক্রমিক নং</th>
+                <th className="p-2 border">ক্রমিক নং / Serial No.</th>
                 <th className="p-2 border">ওয়ারিশের নাম (বাংলা ও ইংরেজি)</th>
-                <th className="p-2 border">জন্ম নিবন্ধন নম্বর</th>
-                <th className="p-2 border">বয়স</th>
-                <th className="p-2 border">সম্পর্ক</th>
-                <th className="p-2 border">মন্তব্য</th>
+                <th className="p-2 border">জন্ম নিবন্ধন নম্বর / Birth Reg. No.</th>
+                <th className="p-2 border">বয়স / Age</th>
+                <th className="p-2 border">সম্পর্ক / Relation</th>
+                <th className="p-2 border">মন্তব্য / Comment</th>
               </tr>
             </thead>
             <tbody>
@@ -220,3 +220,4 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
     </div>
   );
 }
+
