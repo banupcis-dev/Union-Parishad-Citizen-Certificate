@@ -19,6 +19,7 @@ export const AddressSchema = z.object({
 });
 
 export const CitizenInfoSchema = z.object({
+  application_id: z.string().optional(),
   photo: z.string().min(1, 'ছবি আবশ্যক'),
   border_style: z.string().optional(),
   name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
@@ -467,5 +468,7 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
 
 
 
+
+    
 
     

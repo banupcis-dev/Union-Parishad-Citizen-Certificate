@@ -22,10 +22,13 @@ export default function CitizenInfoPage() {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      console.log("Form Data:", data);
+      const application_id = Math.floor(100000 + Math.random() * 900000).toString();
+      const dataWithId = { ...data, application_id };
+
+      console.log("Form Data:", dataWithId);
 
       // Save data to sessionStorage
-      sessionStorage.setItem('citizenInfoData', JSON.stringify(data));
+      sessionStorage.setItem('citizenInfoData', JSON.stringify(dataWithId));
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
@@ -71,3 +74,5 @@ export default function CitizenInfoPage() {
     </main>
   );
 }
+
+    

@@ -89,7 +89,7 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
       
       <main>
         <div className="flex justify-between items-start mb-6">
-            <p className="text-sm">আবেদন নং: {certificateNumber}</p>
+            <p className="text-sm">আবেদন আইডি: <span className="font-bold">{data.application_id}</span></p>
             <p className="text-sm">তারিখ: {new Date(data.date).toLocaleDateString('bn-BD')}</p>
         </div>
 
@@ -155,3 +155,5 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
     </div>
   );
 }
+
+    
