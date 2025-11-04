@@ -68,10 +68,11 @@ export const CitizenInfoSchema = z.object({
 export const HeirSchema = z.object({
   serial_no: z.string().min(1, "ক্রমিক নং আবশ্যক"),
   name: z.string().min(1, "ওয়ারিশের নাম আবশ্যক"),
-  name_en: z.string().optional(),
+  name_en: z.string().min(1, "Name in English is required"),
   nid: z.string().length(17, 'জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  age: z.string().min(1, "বয়স আবশ্যক"),
+  dob: z.string().min(1, "জন্ম তারিখ আবশ্যক"),
   relation: z.string().min(1, "সম্পর্ক আবশ্যক"),
+  relation_en: z.string().min(1, "Relation in English is required"),
   comment: z.string().optional(),
 });
 
@@ -467,3 +468,5 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
     business_type: z.string().min(1, "ব্যবসার ধরণ আবশ্যক"),
     capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক"),
 });
+
+    

@@ -374,7 +374,7 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_current_same_as_permanent: false,
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
-      heirs: [{ serial_no: "১", name: "", name_en: "", nid: "", age: "", relation: "", comment: "" }],
+      heirs: [{ serial_no: "১", name: "", name_en: "", nid: "", dob: "", relation: "", relation_en: "", comment: "" }],
       certificate_comment: "",
       declaration: false,
       applicant_relation: "",
@@ -622,141 +622,51 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
 
         <div className="space-y-4 rounded-lg border p-6">
           <SectionTitle title="ওয়ারিশগণের তালিকা" />
-            <div className="rounded-md border">
+            <div className="overflow-x-auto rounded-md border">
             <Table>
                 <TableHeader>
                 <TableRow>
-                    <TableHead className="w-[10%]">ক্রমিক নং</TableHead>
-                    <TableHead className="w-[25%]">ওয়ারিশগনের নাম (বাংলা ও ইংরেজি)</TableHead>
-                    <TableHead className="w-[20%]">১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</TableHead>
-                    <TableHead className="w-[10%]">বয়স</TableHead>
-                    <TableHead className="w-[15%]">সম্পর্ক</TableHead>
-                    <TableHead className="w-[15%]">মন্তব্য</TableHead>
-                    <TableHead className="w-[5%]"></TableHead>
+                    <TableHead>ক্রমিক নং</TableHead>
+                    <TableHead>ওয়ারিশের নাম (বাংলায়)</TableHead>
+                    <TableHead>ওয়ারিশের নাম (ইংরেজিতে)</TableHead>
+                    <TableHead>জন্ম তারিখ</TableHead>
+                    <TableHead>১৭ ডিজিটের জন্ম নিবন্ধন</TableHead>
+                    <TableHead>সম্পর্ক (বাংলায়)</TableHead>
+                    <TableHead>সম্পর্ক (ইংরেজিতে)</TableHead>
+                    <TableHead>মন্তব্য (জীবিত/মৃত)</TableHead>
+                    <TableHead></TableHead>
                 </TableRow>
                 </TableHeader>
                 <TableBody>
                 {fields.map((item, index) => (
                     <TableRow key={item.id}>
                      <TableCell>
-                        <FormField
-                        control={form.control}
-                        name={`heirs.${index}.serial_no`}
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormControl>
-                                <Input placeholder="নং" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                        <FormField control={form.control} name={`heirs.${index}.serial_no`} render={({ field }) => (<FormItem><FormControl><Input placeholder="নং" {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                        <FormField
-                        control={form.control}
-                        name={`heirs.${index}.name`}
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormControl>
-                                <Input placeholder="বাংলায় নাম" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                        <FormField
-                        control={form.control}
-                        name={`heirs.${index}.name_en`}
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormControl>
-                                <Input placeholder="in English" {...field} className="mt-2"/>
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                        <FormField control={form.control} name={`heirs.${index}.name`} render={({ field }) => (<FormItem><FormControl><Input placeholder="বাংলায় নাম" {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                        <FormField
-                        control={form.control}
-                        name={`heirs.${index}.nid`}
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormControl>
-                                <Input placeholder="জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                         <FormField control={form.control} name={`heirs.${index}.name_en`} render={({ field }) => (<FormItem><FormControl><Input placeholder="in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    </TableCell>
+                     <TableCell>
+                        <FormField control={form.control} name={`heirs.${index}.dob`} render={({ field }) => (<FormItem><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                        <FormField
-                        control={form.control}
-                        name={`heirs.${index}.age`}
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormControl>
-                                <Input placeholder="বয়স" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                        <FormField control={form.control} name={`heirs.${index}.nid`} render={({ field }) => (<FormItem><FormControl><Input placeholder="জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                         <FormField
-                            control={form.control}
-                            name={`heirs.${index}.relation`}
-                            render={({ field }) => (
-                                <FormItem>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                    <FormControl>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder="সম্পর্ক নির্বাচন করুন" />
-                                    </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent>
-                                        <SelectItem value="স্বামী">স্বামী</SelectItem>
-                                        <SelectItem value="স্ত্রী">স্ত্রী</SelectItem>
-                                        <SelectItem value="পুত্র">পুত্র</SelectItem>
-                                        <SelectItem value="কন্যা">কন্যা</SelectItem>
-                                        <SelectItem value="পিতা">পিতা</SelectItem>
-                                        <SelectItem value="মাতা">মাতা</SelectItem>
-                                        <SelectItem value="ভাই">ভাই</SelectItem>
-                                        <SelectItem value="বোন">বোন</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                        />
+                         <FormField control={form.control} name={`heirs.${index}.relation`} render={({ field }) => (<FormItem><FormControl><Input placeholder="সম্পর্ক" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                    </TableCell>
+                     <TableCell>
+                         <FormField control={form.control} name={`heirs.${index}.relation_en`} render={({ field }) => (<FormItem><FormControl><Input placeholder="Relation" {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                        <FormField
-                        control={form.control}
-                        name={`heirs.${index}.comment`}
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormControl>
-                                <Input placeholder="মৃত হলে 'মৃত' লিখুন" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                        <FormField control={form.control} name={`heirs.${index}.comment`} render={({ field }) => (<FormItem><FormControl><Input placeholder="জীবিত/মৃত" {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                        <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => remove(index)}
-                        disabled={fields.length <= 1}
-                        >
-                        <Trash2 className="h-4 w-4 text-destructive" />
+                        <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length <= 1} >
+                            <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                     </TableCell>
                     </TableRow>
@@ -772,7 +682,7 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
                 onClick={() => {
                   const nextSerial = fields.length + 1;
                   const bengaliSerial = new Intl.NumberFormat('bn-BD').format(nextSerial);
-                  append({ serial_no: bengaliSerial, name: "", name_en: "", nid: "", age: "", relation: "", comment: "" });
+                  append({ serial_no: bengaliSerial, name: "", name_en: "", nid: "", dob: "", relation: "", relation_en: "", comment: "" });
                 }}
             >
                 <PlusCircle className="mr-2 h-4 w-4" />
@@ -885,3 +795,5 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
     </Form>
   );
 }
+
+    

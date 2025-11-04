@@ -58,6 +58,10 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address: 
       <table className="w-full text-sm text-left">
         <tbody>
           <tr className="border-b">
+            <td className="py-2 font-medium text-gray-600 pr-4">দেশ / Country</td>
+            <td className="py-2 text-gray-800">বাংলাদেশ / Bangladesh</td>
+          </tr>
+          <tr className="border-b">
             <td className="py-2 font-medium text-gray-600 pr-4">বিভাগ / Division</td>
             <td className="py-2 text-gray-800">{division} / {address.division}</td>
           </tr>
@@ -172,21 +176,25 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
             <thead>
               <tr className="bg-primary/10">
                 <th className="p-2 border">ক্রমিক নং / Serial No.</th>
-                <th className="p-2 border">ওয়ারিশের নাম (বাংলা ও ইংরেজি)</th>
-                <th className="p-2 border">জন্ম নিবন্ধন নম্বর / Birth Reg. No.</th>
-                <th className="p-2 border">বয়স / Age</th>
-                <th className="p-2 border">সম্পর্ক / Relation</th>
-                <th className="p-2 border">মন্তব্য / Comment</th>
+                <th className="p-2 border">ওয়ারিশের নাম (বাংলায়)</th>
+                <th className="p-2 border">ওয়ারিশের নাম (ইংরেজিতে)</th>
+                <th className="p-2 border">জন্ম তারিখ</th>
+                <th className="p-2 border">জন্ম নিবন্ধন নম্বর</th>
+                <th className="p-2 border">সম্পর্ক (বাংলায়)</th>
+                <th className="p-2 border">সম্পর্ক (ইংরেজিতে)</th>
+                <th className="p-2 border">মন্তব্য (জীবিত/মৃত)</th>
               </tr>
             </thead>
             <tbody>
               {data.heirs.map((heir, index) => (
                 <tr key={index} className="border-b">
                   <td className="p-2 border text-center">{heir.serial_no}</td>
-                  <td className="p-2 border">{heir.name}{heir.name_en && ` (${heir.name_en})`}</td>
+                  <td className="p-2 border">{heir.name}</td>
+                  <td className="p-2 border">{heir.name_en}</td>
+                  <td className="p-2 border">{new Date(heir.dob).toLocaleDateString('en-GB')}</td>
                   <td className="p-2 border">{heir.nid}</td>
-                  <td className="p-2 border text-center">{heir.age}</td>
                   <td className="p-2 border">{heir.relation}</td>
+                  <td className="p-2 border">{heir.relation_en}</td>
                   <td className="p-2 border">{heir.comment}</td>
                 </tr>
               ))}
@@ -221,3 +229,4 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
   );
 }
 
+    
