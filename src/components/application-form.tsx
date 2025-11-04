@@ -76,7 +76,7 @@ const AddressFields = ({
       if (unionData && upazilaData && districtData && divisionData && selectedWard) {
          onAddressChange({
             ward: selectedWard,
-            union: unionData.name_bn,
+            union: unionData.name_en,
             upazila: upazilaData.name_bn,
             district: districtData.name_bn,
          });
@@ -873,5 +873,3 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
     </Form>
   );
 }
-
-    

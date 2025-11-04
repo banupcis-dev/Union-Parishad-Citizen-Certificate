@@ -1,28 +1,33 @@
 
 "use client";
 
-import CitizenInfoForm from "@/components/citizen-info-form";
+import ApplicationForm from "@/components/application-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
 import type { z } from "zod";
-import { CitizenInfoSchema } from "@/lib/schema";
+import { ApplicationSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { AddressInfo } from "@/lib/types";
 
-type CitizenInfoFormValues = z.infer<typeof CitizenInfoSchema>;
+type ApplicationFormValues = z.infer<typeof ApplicationSchema>;
 
 export default function CitizenInfoPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
 
-  const handleSubmit = async (data: CitizenInfoFormValues) => {
+  const handleSubmit = async (data: ApplicationFormValues) => {
     setIsSubmitting(true);
     try {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      const application_id = Math.floor(100000 + Math.random() * 900000).toString();
+      const unionPrefix = unionInfo?.union.substring(0, 2).toUpperCase() || 'XX';
+      const randomNumber = Math.floor(100000 + Math.random() * 900000).toString();
+      const application_id = `${unionPrefix}${randomNumber}`;
+
       const dataWithId = { ...data, application_id };
 
       console.log("Form Data:", dataWithId);
@@ -68,11 +73,9 @@ export default function CitizenInfoPage() {
           </p>
         </div>
         <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8">
-          <CitizenInfoForm onSubmit={handleSubmit} isSubmitting={isSubmitting} />
+          <ApplicationForm onSubmit={handleSubmit} onAddressChange={setUnionInfo} />
         </div>
       </div>
     </main>
   );
 }
-
-    

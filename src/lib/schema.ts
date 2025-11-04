@@ -85,6 +85,7 @@ export const FamilyMemberSchema = z.object({
 
 
 export const ApplicationSchema = z.object({
+  application_id: z.string().optional(),
   photo: z.string().min(1, 'ছবি আবশ্যক'),
   name_bn: z.string().min(1, 'মৃত ব্যক্তির নাম (বাংলায়) আবশ্যক'),
   name_en: z.string().min(1, 'মৃত ব্যক্তির নাম (ইংরেজিতে) আবশ্যক').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
@@ -465,10 +466,3 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
     business_type: z.string().min(1, "ব্যবসার ধরণ আবশ্যক"),
     capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক"),
 });
-
-
-
-
-    
-
-    
