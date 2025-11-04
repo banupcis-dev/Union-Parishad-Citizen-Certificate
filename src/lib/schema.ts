@@ -418,13 +418,3 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
     business_type: z.string().min(1, "ব্যবসার ধরণ আবশ্যক"),
     capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক"),
 });
-
-    
-
-    
-
-    
-
-    
-
-    
