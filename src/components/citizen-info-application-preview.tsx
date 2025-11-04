@@ -45,14 +45,8 @@ const AddressDetails = ({ title, address }: { title: string; address: z.infer<ty
   return (
     <div className="mt-4">
       <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
-      <div className="space-y-1">
-        <InfoRow label="গ্রাম/বাড়ি" value={`${address.house_name}, ${address.village}`} />
-        <InfoRow label="হোল্ডিং নং" value={address.holding_no} />
-        <InfoRow label="ওয়ার্ড নং" value={address.ward} />
-        <InfoRow label="ডাকঘর" value={address.post_office} />
-        <InfoRow label="ইউনিয়ন" value={union} />
-        <InfoRow label="উপজেলা" value={upazila} />
-        <InfoRow label="জেলা" value={district} />
+      <div className="text-sm text-gray-800">
+        <span className="font-semibold">জেলা:</span> {district}, <span className="font-semibold">উপজেলা:</span> {upazila}, <span className="font-semibold">ইউনিয়ন:</span> {union}, <span className="font-semibold">ওয়ার্ড নং:</span> {address.ward}, <span className="font-semibold">গ্রাম:</span> {address.village}, <span className="font-semibold">বাড়ীর নাম:</span> {address.house_name}, <span className="font-semibold">হোল্ডিং নং:</span> {address.holding_no}
       </div>
     </div>
   );
