@@ -767,8 +767,3 @@ export default function CitizenInfoForm({ onSubmit, isSubmitting }: CitizenInfoF
     </Form>
   );
 }
-
-
-
-
-    
