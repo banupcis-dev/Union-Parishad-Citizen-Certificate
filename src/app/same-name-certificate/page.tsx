@@ -32,9 +32,7 @@ export default function SameNameCertificatePage() {
         description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
       });
 
-      // Redirect to a preview page if it exists
-      // router.push(`/same-name-certificate/preview`);
-      router.push(`/`); 
+      router.push(`/same-name-certificate/application-preview`);
 
     } catch (error) {
       console.error("Submission error:", error);
