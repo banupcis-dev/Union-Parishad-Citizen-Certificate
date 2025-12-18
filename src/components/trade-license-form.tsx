@@ -442,13 +442,13 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
         <div className="space-y-4 rounded-lg border p-6">
-          <SectionTitle title="আবেদনকারীর পরিচিতি" />
+          <SectionTitle title="প্রোপ্রাইটরের পরিচিতি" />
           <FormField
             control={form.control}
             name="photo"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>আবেদনকারীর ছবি</FormLabel>
+                <FormLabel>প্রোপ্রাইটরের ছবি</FormLabel>
                 <FormControl>
                   <div className="flex items-center gap-4">
                     <div className="relative h-24 w-24 rounded-md border bg-muted">
@@ -485,9 +485,9 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
               name="name_bn"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>আবেদনকারীর নাম (বাংলায়)</FormLabel>
+                  <FormLabel>প্রোপ্রাইটরের নাম (বাংলায়)</FormLabel>
                   <FormControl>
-                    <Input placeholder="আবেদনকারীর সম্পূর্ণ নাম বাংলায় লিখুন" {...field} />
+                    <Input placeholder="প্রোপ্রাইটরের সম্পূর্ণ নাম বাংলায় লিখুন" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -498,9 +498,9 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
               name="name_en"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Applicant's Name (in English)</FormLabel>
+                  <FormLabel>Proprietor's Name (in English)</FormLabel>
                   <FormControl>
-                    <Input placeholder="Applicant's full name in English" {...field} />
+                    <Input placeholder="Proprietor's full name in English" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -515,7 +515,7 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
                   <FormItem>
                     <FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel>
                     <FormControl>
-                      <Input placeholder="আবেদনকারীর জন্ম নিবন্ধন নম্বর" maxLength={17} {...field} />
+                      <Input placeholder="প্রোপ্রাইটরের জন্ম নিবন্ধন নম্বর" maxLength={17} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -1011,5 +1011,7 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
     </Form>
   );
 }
+
+    
 
     
