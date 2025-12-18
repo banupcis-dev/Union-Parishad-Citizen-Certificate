@@ -575,76 +575,28 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                 {fields.map((item, index) => (
                   <TableRow key={item.id}>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.serial_no`}
-                        render={({ field }) => (
-                          <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                      <FormField control={form.control} name={`heirs.${index}.serial_no`} render={({ field }) => (<FormItem><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.name`}
-                        render={({ field }) => (
-                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                       <FormField control={form.control} name={`heirs.${index}.name`} render={({ field }) => (<FormItem><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.name_en`}
-                        render={({ field }) => (
-                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                       <FormField control={form.control} name={`heirs.${index}.name_en`} render={({ field }) => (<FormItem><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.dob`}
-                        render={({ field }) => (
-                           <FormItem><FormControl><Input type="date" {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                       <FormField control={form.control} name={`heirs.${index}.dob`} render={({ field }) => (<FormItem><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.nid`}
-                        render={({ field }) => (
-                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                       <FormField control={form.control} name={`heirs.${index}.nid`} render={({ field }) => (<FormItem><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.relation`}
-                        render={({ field }) => (
-                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                       <FormField control={form.control} name={`heirs.${index}.relation`} render={({ field }) => (<FormItem><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.relation_en`}
-                        render={({ field }) => (
-                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                       <FormField control={form.control} name={`heirs.${index}.relation_en`} render={({ field }) => (<FormItem><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
-                      <FormField
-                        control={form.control}
-                        name={`heirs.${index}.comment`}
-                        render={({ field }) => (
-                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
-                        )}
-                      />
+                       <FormField control={form.control} name={`heirs.${index}.comment`} render={({ field }) => (<FormItem><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                     </TableCell>
                     <TableCell>
                       <Button
