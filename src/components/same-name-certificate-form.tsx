@@ -908,40 +908,23 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
             </FormItem>
           )}
         />
-        <div className="space-y-4 rounded-lg border p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <FormField control={form.control} name="verifier_name" render={({ field }) => (<FormItem><FormLabel>যাচাইকারীর স্বাক্ষর (মেম্বার/চেয়ারম্যান)</FormLabel><FormControl><Input placeholder="যাচাইকারী কর্মকর্তার জন্য" disabled {...field} /></FormControl></FormItem>)} />
-                <FormField control={form.control} name="signature" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম ও স্বাক্ষর</FormLabel><FormControl><Input placeholder="আপনার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
+        
+        <div className="space-y-4 rounded-lg border p-6 text-center">
+            <p className="text-sm text-muted-foreground">
+                আবেদনপত্রটি প্রিন্ট করে স্বাক্ষর সহ চেয়ারম্যানের অনুমোদনের জন্য জমা দিন।
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+                <div>
+                    <div className="border-t-2 border-dashed w-1/2 mx-auto pt-2"></div>
+                    <FormLabel>আবেদনকারী</FormLabel>
+                </div>
+                 <div>
+                    <div className="border-t-2 border-dashed w-1/2 mx-auto pt-2"></div>
+                    <FormLabel>তারিখ</FormLabel>
+                </div>
             </div>
         </div>
-         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-           <FormField
-            control={form.control}
-            name="applicant_phone"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>আবেদনকারীর মোবাইল নম্বর</FormLabel>
-                <FormControl>
-                  <Input placeholder="মোবাইল নম্বর" maxLength={11} {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-         <FormField
-            control={form.control}
-            name="date"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>তারিখ</FormLabel>
-                <FormControl>
-                  <Input type="date" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
+
 
         <div className="flex justify-end">
           <Button type="submit" disabled={isSubmitting}>
@@ -962,5 +945,3 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
     </Form>
   );
 }
-
-    
