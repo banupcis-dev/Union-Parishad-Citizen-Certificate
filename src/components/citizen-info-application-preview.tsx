@@ -209,12 +209,11 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
            </div>
         </div>
 
-        <div className="mt-24 grid grid-cols-2 gap-8 pt-16">
+        <div className="mt-24 grid grid-cols-2 gap-8">
             <div className="text-center">
                 <p className="border-t-2 border-dashed border-primary/50 px-8 pt-2 font-semibold text-primary">
-                    যাচাইকারী
+                    ওয়ার্ড মেম্বারের স্বাক্ষর
                 </p>
-                 <p className="text-sm">ওয়ার্ড মেম্বার</p>
             </div>
             <div className="text-center">
                  <p className="border-t-2 border-dashed border-primary/50 px-8 pt-2 font-semibold text-primary">
@@ -223,10 +222,17 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
                  <p className="text-sm">আবেদনকারীর স্বাক্ষর</p>
             </div>
         </div>
+        
+         <div className="mt-20 flex justify-center text-center">
+          <div>
+            <p className="border-t-2 border-dashed border-primary/50 px-8 pt-2 font-bold text-primary">
+              ইউপি চেয়ারম্যান কর্তৃক অনুমোদিত
+            </p>
+            <p className="text-sm">(স্বাক্ষর ও সীল)</p>
+          </div>
+        </div>
 
       </main>
     </div>
   );
 }
-
-    
