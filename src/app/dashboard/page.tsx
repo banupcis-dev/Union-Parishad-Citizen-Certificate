@@ -1,68 +1,173 @@
 
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
-import DashboardStats from "@/components/dashboard-stats";
-import RecentApplications from "@/components/recent-applications";
-import ApplicationChart from "@/components/application-chart";
+'use client';
 
+import { useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import './dashboard.css';
 
 export default function DashboardPage() {
+  useEffect(() => {
+    function animateValue(id: string, start: number, end: number, duration: number) {
+      let obj = document.getElementById(id);
+      if (!obj) return;
+      let range = end - start;
+      if (range === 0) {
+        obj.innerHTML = end.toString();
+        return;
+      }
+      let min_step_time = 10;
+      let step_count = Math.min(Math.floor(duration / min_step_time), Math.abs(range));
+      if (step_count === 0) step_count = 1;
+      let step_time = duration / step_count;
+      let increment = range / step_count;
+      let current = start;
+
+      let timer = setInterval(function () {
+        current += increment;
+        if ((increment > 0 && current >= end) || (increment < 0 && current <= end)) {
+          current = end;
+          obj.innerHTML = Math.floor(current).toString();
+          clearInterval(timer);
+        } else {
+            obj.innerHTML = Math.floor(current).toString();
+        }
+      }, step_time);
+    }
+
+    animateValue('count1', 0, 12540, 1500);
+    animateValue('count2', 0, 320, 1500);
+    animateValue('count3', 0, 89, 1500);
+    animateValue('count4', 0, 54, 1500);
+    
+    const toggleSidebar = () => {
+        document.getElementById('sidebar')?.classList.toggle('collapsed');
+    };
+
+    const toggleCitizen = () => {
+        const menu = document.getElementById('citizenMenu');
+        if (menu) {
+            menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+        }
+    };
+    
+    const toggleProfileMenu = () => {
+        const dropdown = document.getElementById('profileDropdown');
+        if(dropdown) {
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+    };
+
+    const toggleDarkMode = () => {
+        document.body.classList.toggle('dark');
+    };
+
+    const handleWindowClick = (event: MouseEvent) => {
+        const target = event.target as HTMLElement;
+        if (!target.matches('.profile-photo')) {
+            const dropdown = document.getElementById('profileDropdown');
+            if (dropdown && dropdown.style.display === 'block') {
+                dropdown.style.display = 'none';
+            }
+        }
+    };
+
+    // Attach event listeners
+    const toggleBtn = document.querySelector('.toggle-btn');
+    if (toggleBtn) (toggleBtn as HTMLElement).onclick = toggleSidebar;
+
+    const citizenMenuToggle = document.querySelector('[onclick="toggleCitizen()"]');
+    if(citizenMenuToggle) (citizenMenuToggle as HTMLElement).onclick = toggleCitizen;
+    
+    const profilePhoto = document.querySelector('.profile-photo');
+    if (profilePhoto) (profilePhoto as HTMLElement).onclick = toggleProfileMenu;
+    
+    const darkModeBtn = document.querySelector('.dark-mode-btn');
+    if (darkModeBtn) (darkModeBtn as HTMLElement).onclick = toggleDarkMode;
+
+    window.addEventListener('click', handleWindowClick);
+
+    // Cleanup
+    return () => {
+        window.removeEventListener('click', handleWindowClick);
+    };
+
+  }, []);
+
   return (
-    <div className="flex min-h-screen w-full flex-col bg-muted/40">
-      <div className="flex flex-col sm:gap-4 sm:py-4">
-        <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
-          <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
-            <DashboardStats />
+    <div>
+      <div className="full-header" style={{ background: 'green', color: 'black' }}>
+        <div className="topbar">
+          <span className="system-name">Welcome to Banupcis</span>
+          <button className="toggle-btn">☰</button>
+          <span className="info-text">
+            তথ্য দেখতে সমস্যা হলে কী বোর্ডের Ctrl + Shift + R চাপুন
+            <br /> অথবা ব্রাউজারের হিস্ট্রি এবং ক্যাশ সম্পূর্ণরূপে ক্লিয়ার করুন
+          </span>
+          <div className="logout-box">
+            <span className="logout-icon">🔒</span>
+            <a href="#" className="logout-text">Logout</a>
           </div>
-          <div className="grid gap-4 md:gap-8 lg:grid-cols-2 xl:grid-cols-3">
-            <Card className="xl:col-span-2">
-              <CardHeader className="flex flex-row items-center">
-                <div className="grid gap-2">
-                  <CardTitle>সাম্প্রতিক আবেদনসমূহ</CardTitle>
-                  <CardDescription>
-                    আপনার ইউনিয়ন পরিষদে সম্প্রতি জমা হওয়া আবেদনসমূহ।
-                  </CardDescription>
-                </div>
-                <Button asChild size="sm" className="ml-auto gap-1">
-                  <Link href="#">
-                    সব দেখুন
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardHeader>
-              <CardContent>
-                <RecentApplications />
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>আবেদনপত্র বিশ্লেষণ</CardTitle>
-                <CardDescription>
-                  গত ৬ মাসের আবেদনপত্রের পরিসংখ্যান নিচে দেখানো হলো।
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <ApplicationChart />
-              </CardContent>
-            </Card>
+          <div className="user-info">
+            <span className="user-name">ব্যবহারকারী</span>
+            <span className="user-role">ইউপি প্রশাসনিক কর্মকর্তা</span>
+            <span className="office-name">ঘারমোড়া ইউনিয়ন পরিষদ</span>
           </div>
-        </main>
+          <div className="profile-menu">
+            <Image src="/profile.jpg" alt="Profile" width={40} height={40} className="profile-photo" />
+            <div className="profile-dropdown" id="profileDropdown">
+              <label className="upload-photo-btn">
+                প্রোফাইল ছবি আপলোড করুন
+                <input type="file" style={{ display: 'none' }} />
+              </label>
+              <a href="#">পাসওয়ার্ড পরিবর্তন</a>
+              <a href="#">টাইম লাইন</a>
+              <a href="#">নতুন নটিফিকেশন</a>
+              <a href="#">লগ আউট</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="wrapper">
+        <div className="sidebar" id="sidebar">
+          <Link href="/dashboard">ড্যাশবোর্ড</Link>
+          <a href="javascript:void(0)">নাগরিক সেবা</a>
+          <div id="citizenMenu" style={{ display: 'none', marginLeft: '15px' }}>
+            <Link href="/citizen-info">নাগরিক সনদ</Link>
+            <Link href="#">নাগরিক তথ্য</Link>
+          </div>
+          <Link href="#">রেজিষ্টার</Link>
+          <Link href="#">প্রতিবেদন</Link>
+          <Link href="#">Settings</Link>
+          <Link href="#">Logout</Link>
+        </div>
+
+        <div className="main">
+          <div className="topbar" style={{color: 'initial'}}>
+            <span>Welcome to Banupcis Dashboard</span>
+            <button className="dark-mode-btn">🌙</button>
+          </div>
+
+          <div className="cards">
+            <div className="card">
+              <h3>Total Citizens</h3>
+              <p id="count1">0</p>
+            </div>
+            <div className="card">
+              <h3>New Applications</h3>
+              <p id="count2">0</p>
+            </div>
+            <div className="card">
+              <h3>Approved Today</h3>
+              <p id="count3">0</p>
+            </div>
+            <div className="card">
+              <h3>Pending Requests</h3>
+              <p id="count4">0</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
