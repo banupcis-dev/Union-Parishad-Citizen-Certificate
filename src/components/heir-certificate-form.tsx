@@ -574,15 +574,121 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
               <TableBody>
                 {fields.map((item, index) => (
                   <TableRow key={item.id}>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.serial_no`} render={({ field }) => ( <FormItem><FormControl><Input {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.name`} render={({ field }) => ( <FormItem><FormControl><Input {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.name_en`} render={({ field }) => ( <FormItem><FormControl><Input {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.dob`} render={({ field }) => ( <FormItem><FormControl><Input type="date" {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.nid`} render={({ field }) => ( <FormItem><FormControl><Input {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.relation`} render={({ field }) => ( <FormItem><FormControl><Input {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.relation_en`} render={({ field }) => ( <FormItem><FormControl><Input {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <FormField control={form.control} name={`heirs.${index}.comment`} render={({ field }) => ( <FormItem><FormControl><Input {...field} /></FormControl></FormItem> )}/> </TableCell>
-                    <TableCell> <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} disabled={fields.length <= 1}> <Trash2 className="h-4 w-4 text-destructive" /> </Button> </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.serial_no`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.name`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.name_en`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.dob`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input type="date" {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.nid`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.relation`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.relation_en`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <FormField
+                        control={form.control}
+                        name={`heirs.${index}.comment`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <Input {...field} />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => remove(index)}
+                        disabled={fields.length <= 1}
+                      >
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
