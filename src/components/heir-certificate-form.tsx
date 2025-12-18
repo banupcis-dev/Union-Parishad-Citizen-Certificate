@@ -579,11 +579,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.serial_no`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
+                          <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
@@ -592,11 +588,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.name`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
+                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
@@ -605,11 +597,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.name_en`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
+                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
@@ -618,11 +606,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.dob`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input type="date" {...field} />
-                            </FormControl>
-                          </FormItem>
+                           <FormItem><FormControl><Input type="date" {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
@@ -631,11 +615,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.nid`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
+                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
@@ -644,11 +624,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.relation`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
+                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
@@ -657,11 +633,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.relation_en`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
+                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
@@ -670,11 +642,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
                         control={form.control}
                         name={`heirs.${index}.comment`}
                         render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Input {...field} />
-                            </FormControl>
-                          </FormItem>
+                           <FormItem><FormControl><Input {...field} /></FormControl></FormItem>
                         )}
                       />
                     </TableCell>
