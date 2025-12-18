@@ -909,19 +909,34 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
           )}
         />
         
-        <div className="space-y-4 rounded-lg border p-6 text-center">
-            <p className="text-sm text-muted-foreground">
-                আবেদনপত্রটি প্রিন্ট করে স্বাক্ষর সহ চেয়ারম্যানের অনুমোদনের জন্য জমা দিন।
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
-                <div>
-                    <div className="border-t-2 border-dashed w-1/2 mx-auto pt-2"></div>
-                    <FormLabel>আবেদনকারী</FormLabel>
-                </div>
-                 <div>
-                    <div className="border-t-2 border-dashed w-1/2 mx-auto pt-2"></div>
+        <div className="space-y-4 rounded-lg border p-6">
+           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+                control={form.control}
+                name="signature"
+                render={({ field }) => (
+                <FormItem>
+                    <FormLabel>আবেদনকারীর স্বাক্ষর</FormLabel>
+                    <FormControl>
+                    <Input placeholder="এখানে আপনার নাম টাইপ করুন" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
+            <FormField
+                control={form.control}
+                name="date"
+                render={({ field }) => (
+                <FormItem>
                     <FormLabel>তারিখ</FormLabel>
-                </div>
+                    <FormControl>
+                    <Input type="date" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                </FormItem>
+                )}
+            />
             </div>
         </div>
 
