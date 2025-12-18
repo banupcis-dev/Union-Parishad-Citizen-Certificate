@@ -76,8 +76,11 @@ export default function DashboardPage() {
     const toggleBtn = document.querySelector('.toggle-btn');
     if (toggleBtn) (toggleBtn as HTMLElement).onclick = toggleSidebar;
 
-    const citizenMenuToggle = document.querySelector('[onclick="toggleCitizen()"]');
-    if(citizenMenuToggle) (citizenMenuToggle as HTMLElement).onclick = toggleCitizen;
+    const citizenMenuToggle = document.querySelector('[data-citizen-toggle]');
+    if(citizenMenuToggle) (citizenMenuToggle as HTMLElement).onclick = (e) => {
+        e.preventDefault();
+        toggleCitizen();
+    };
     
     const profilePhoto = document.querySelector('.profile-photo');
     if (profilePhoto) (profilePhoto as HTMLElement).onclick = toggleProfileMenu;
@@ -89,6 +92,10 @@ export default function DashboardPage() {
 
     // Cleanup
     return () => {
+        if (toggleBtn) (toggleBtn as HTMLElement).onclick = null;
+        if (citizenMenuToggle) (citizenMenuToggle as HTMLElement).onclick = null;
+        if (profilePhoto) (profilePhoto as HTMLElement).onclick = null;
+        if (darkModeBtn) (darkModeBtn as HTMLElement).onclick = null;
         window.removeEventListener('click', handleWindowClick);
     };
 
@@ -132,7 +139,7 @@ export default function DashboardPage() {
       <div className="wrapper">
         <div className="sidebar" id="sidebar">
           <Link href="/dashboard">ড্যাশবোর্ড</Link>
-          <a href="javascript:void(0)">নাগরিক সেবা</a>
+          <a href="#" data-citizen-toggle>নাগরিক সেবা</a>
           <div id="citizenMenu" style={{ display: 'none', marginLeft: '15px' }}>
             <Link href="/citizen-info">নাগরিক সনদ</Link>
             <Link href="#">নাগরিক তথ্য</Link>

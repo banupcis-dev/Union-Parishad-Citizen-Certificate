@@ -1,11 +1,24 @@
 
 "use client";
 
-import React from 'react';
+import React, { useState } from 'react';
 import styles from './login.module.css';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
+  const router = useRouter();
+  const [userId, setUserId] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    // In a real application, you'd validate credentials against a backend.
+    // For now, we'll just redirect to the dashboard on any submission.
+    console.log('Logging in with:', { userId, password });
+    router.push('/dashboard');
+  };
+
   return (
     <div className={styles.loginBody}>
       <div className={styles.container}>
@@ -19,15 +32,29 @@ export default function LoginPage() {
         {/* Right Login Form */}
         <div className={styles.right}>
           <h2>Login to Banupcis</h2>
-          <form>
+          <form onSubmit={handleSubmit}>
             <div className={styles.inputGroup}>
               <label htmlFor="userid">User ID</label>
-              <input type="text" id="userid" name="userid" required />
+              <input 
+                type="text" 
+                id="userid" 
+                name="userid" 
+                required 
+                value={userId}
+                onChange={(e) => setUserId(e.target.value)}
+              />
             </div>
 
             <div className={styles.inputGroup}>
               <label htmlFor="password">Password</label>
-              <input type="password" id="password" name="password" required />
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                required 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
             </div>
 
             <button type="submit">Login</button>
