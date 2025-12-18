@@ -909,35 +909,49 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
           )}
         />
         
-        <div className="space-y-4 rounded-lg border p-6">
-           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
-                control={form.control}
-                name="signature"
-                render={({ field }) => (
-                <FormItem>
-                    <FormLabel>আবেদনকারীর স্বাক্ষর</FormLabel>
-                    <FormControl>
-                    <Input placeholder="এখানে আপনার নাম টাইপ করুন" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                </FormItem>
-                )}
-            />
-            <FormField
-                control={form.control}
-                name="date"
-                render={({ field }) => (
-                <FormItem>
-                    <FormLabel>তারিখ</FormLabel>
-                    <FormControl>
-                    <Input type="date" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                </FormItem>
-                )}
-            />
+        <div className="space-y-6 rounded-lg border p-6">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+                <FormField
+                    control={form.control}
+                    name="signature"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>আবেদনকারীর স্বাক্ষর</FormLabel>
+                        <FormControl>
+                        <Input placeholder="এখানে আপনার নাম টাইপ করুন" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="date"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>তারিখ</FormLabel>
+                        <FormControl>
+                        <Input type="date" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
             </div>
+            <div className="mt-12 space-y-10 border-t pt-10">
+              <div className="text-center">
+                  <p className="border-t-2 border-dashed border-primary/50 pt-2 font-semibold text-primary">
+                      যাচাইকারী (ওয়ার্ড মেম্বার)
+                  </p>
+                  <p className="text-sm">(স্বাক্ষর ও সীল)</p>
+              </div>
+              <div className="text-center">
+                  <p className="border-t-2 border-dashed border-primary/50 pt-2 font-semibold text-primary">
+                      ইউপি চেয়ারম্যান
+                  </p>
+                  <p className="text-sm">(স্বাক্ষর ও সীল)</p>
+              </div>
+          </div>
         </div>
 
 
