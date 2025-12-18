@@ -659,6 +659,10 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
                 )}
               />
           </div>
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="ব্যবসার তথ্য" />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <FormField
                     control={form.control}
@@ -1007,11 +1011,5 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
     </Form>
   );
 }
-
-    
-
-    
-
-    
 
     
