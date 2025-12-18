@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -441,7 +440,7 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
         <div className="space-y-4 rounded-lg border p-6">
-          <SectionTitle title="আবেদনকারীর পরিচিতি" />
+          <SectionTitle title="ব্যক্তির পরিচিতি" />
           <FormField
             control={form.control}
             name="photo"
@@ -910,33 +909,9 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
           )}
         />
         <div className="space-y-4 rounded-lg border p-6">
-            <div className="mt-12 grid grid-cols-2 gap-8">
-                <div className="text-center">
-                    <p className="border-t-2 border-dashed border-primary/50 pt-2 font-semibold text-primary">
-                        ওয়ার্ড মেম্বারের স্বাক্ষর
-                    </p>
-                </div>
-                <div className="text-center">
-                    <FormField
-                        control={form.control}
-                        name="signature"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormControl>
-                                    <Input className="border-t-2 border-dashed border-primary/50 text-center" placeholder="আবেদনকারীর স্বাক্ষর" {...field} />
-                                </FormControl>
-                            </FormItem>
-                        )}
-                        />
-                </div>
-            </div>
-            <div className="mt-20 flex justify-center text-center">
-              <div>
-                <p className="border-t-2 border-dashed border-primary/50 px-8 pt-2 font-bold text-primary">
-                  ইউপি চেয়ারম্যান কর্তৃক অনুমোদিত
-                </p>
-                <p className="text-sm">(স্বাক্ষর ও সীল)</p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField control={form.control} name="verifier_name" render={({ field }) => (<FormItem><FormLabel>যাচাইকারীর স্বাক্ষর (মেম্বার/চেয়ারম্যান)</FormLabel><FormControl><Input placeholder="যাচাইকারী কর্মকর্তার জন্য" disabled {...field} /></FormControl></FormItem>)} />
+                <FormField control={form.control} name="signature" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম ও স্বাক্ষর</FormLabel><FormControl><Input placeholder="আপনার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
             </div>
         </div>
          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -987,3 +962,5 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
     </Form>
   );
 }
+
+    
