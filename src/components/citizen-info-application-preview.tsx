@@ -211,12 +211,12 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
 
         <div className="mt-24 grid grid-cols-2 gap-8">
             <div className="text-center">
-                <p className="border-t-2 border-dashed border-primary/50 px-8 pt-2 font-semibold text-primary">
+                <p className="border-t-2 border-dashed border-primary/50 pt-2 font-semibold text-primary">
                     ওয়ার্ড মেম্বারের স্বাক্ষর
                 </p>
             </div>
             <div className="text-center">
-                 <p className="border-t-2 border-dashed border-primary/50 px-8 pt-2 font-semibold text-primary">
+                 <p className="border-t-2 border-dashed border-primary/50 pt-2 font-semibold text-primary">
                     {data.applicant_signature_name}
                 </p>
                  <p className="text-sm">আবেদনকারীর স্বাক্ষর</p>
@@ -236,3 +236,5 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
     </div>
   );
 }
+
+    
