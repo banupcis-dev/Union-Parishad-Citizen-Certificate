@@ -142,6 +142,8 @@ export default function DashboardPage() {
           <a href="#" data-citizen-toggle>নাগরিক সেবা</a>
           <div id="citizenMenu" style={{ display: 'none', marginLeft: '15px' }}>
             <Link href="/citizen-info">নাগরিক সনদ</Link>
+            <Link href="/character-certificate">চারিত্রিক সনদ</Link>
+            <Link href="/application/heir-certificate">ওয়ারিশ সনদ</Link>
             <Link href="#">নাগরিক তথ্য</Link>
           </div>
           <Link href="#">রেজিষ্টার</Link>
