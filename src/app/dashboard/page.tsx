@@ -145,6 +145,7 @@ export default function DashboardPage() {
             <Link href="/character-certificate">চারিত্রিক সনদ</Link>
             <Link href="/application/heir-certificate">ওয়ারিশ সনদ</Link>
             <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
+            <Link href="/same-name-certificate">একই নামের সনদ</Link>
             <Link href="#">নাগরিক তথ্য</Link>
           </div>
           <Link href="#">রেজিষ্টার</Link>

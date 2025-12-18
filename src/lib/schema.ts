@@ -474,4 +474,3 @@ export const ApplicationSchema = CitizenInfoSchema.extend({
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
 });
-
