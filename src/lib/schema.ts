@@ -410,51 +410,49 @@ export const SingleMarriedCertificateSchema = z.object({
     }),
   });
   
-
 export const FamilyCertificateSchema = z.object({
-    photo: z.string().min(1, 'ছবি আবশ্যক'),
-    name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
-    name_en: z.string().min(1, "Name (in English) is required"),
-    gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
-    resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
-    applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-    education: z.string().optional(),
-    religion: z.string().optional(),
-    profession: z.string().optional(),
-    
-    father_nid: z.string().optional(),
-    father_dob: z.string().optional(),
-    father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
-    father_name_en: z.string().min(1, "Father's Name (in English) is required"),
-    father_nationality: z.string().min(1, 'পিতার জাতীয়তা আবশ্যক'),
-    
-    mother_nid: z.string().optional(),
-    mother_dob: z.string().optional(),
-    mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
-    mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
-    mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
+  photo: z.string().min(1, 'ছবি আবশ্যক'),
+  name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
+  name_en: z.string().min(1, "Name (in English) is required"),
+  gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  education: z.string().optional(),
+  religion: z.string().optional(),
+  profession: z.string().optional(),
   
-    nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-    dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
-    nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
-    
-    birth_address: AddressSchema,
-    
-    is_permanent_same_as_birth: z.boolean().default(false),
-    permanent_address: AddressSchema,
+  father_nid: z.string().optional(),
+  father_dob: z.string().optional(),
+  father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
+  father_name_en: z.string().min(1, "Father's Name (in English) is required"),
+  father_nationality: z.string().min(1, 'পিতার জাতীয়তা আবশ্যক'),
   
-    is_current_same_as_permanent: z.boolean().default(false),
-    current_address: AddressSchema,
-    
-    family_members: z.array(FamilyMemberSchema).min(1, "অন্তত একজন সদস্যের তথ্য দিন"),
-  
-    signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
-    date: z.string().min(1, "তারিখ আবশ্যক"),
-    declaration: z.literal(true, {
-      errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
-    }),
-  });
+  mother_nid: z.string().optional(),
+  mother_dob: z.string().optional(),
+  mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
+  mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
+  mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
 
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
+  nationality: z.string().min(1, 'জাতীয়তা আবশ্যক'),
+  
+  birth_address: AddressSchema,
+  
+  is_permanent_same_as_birth: z.boolean().default(false),
+  permanent_address: AddressSchema,
+
+  is_current_same_as_permanent: z.boolean().default(false),
+  current_address: AddressSchema,
+  
+  family_members: z.array(FamilyMemberSchema).min(1, "অন্তত একজন সদস্যের তথ্য দিন"),
+
+  signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
+  date: z.string().min(1, "তারিখ আবশ্যক"),
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
+  }),
+});
 
 export const SameNameCertificateSchema = CharacterCertificateSchema.extend({
     aka_name_bn: z.string().min(1, "ওরফে/প্রকাশে নাম (বাংলায়) আবশ্যক"),
@@ -474,3 +472,5 @@ export const ApplicationSchema = CitizenInfoSchema.extend({
   applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
 });
+
+    
