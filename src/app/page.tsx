@@ -28,6 +28,9 @@ export default function Home() {
            <Button asChild variant="secondary">
             <Link href="/dashboard">ড্যাশবোর্ড দেখুন</Link>
           </Button>
+           <Button asChild variant="default">
+            <Link href="/banupcis">Banupcis লগইন করুন</Link>
+          </Button>
         </div>
       </div>
     </main>
