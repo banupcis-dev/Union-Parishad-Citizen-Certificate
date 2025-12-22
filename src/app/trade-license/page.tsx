@@ -7,7 +7,7 @@ import { useState } from "react";
 import type { z } from "zod";
 import { TradeLicenseSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { AddressInfo } from "@/lib/types";
 
 type TradeLicenseFormValues = z.infer<typeof TradeLicenseSchema>;
 
@@ -15,6 +15,7 @@ export default function TradeLicensePage() {
   const { toast } = useToast();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
 
   const handleSubmit = async (data: TradeLicenseFormValues) => {
     setIsSubmitting(true);
@@ -22,14 +23,20 @@ export default function TradeLicensePage() {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      console.log("Form Data:", data);
+      const unionPrefix = unionInfo?.union_bn?.substring(0, 2) || 'TL';
+      const randomNumber = Math.floor(100000 + Math.random() * 900000).toString();
+      const application_id = `${unionPrefix}${randomNumber}`;
+
+      const dataWithId = { ...data, application_id };
+
+      console.log("Form Data:", dataWithId);
 
       // Save data to sessionStorage
-      sessionStorage.setItem('tradeLicenseData', JSON.stringify(data));
+      sessionStorage.setItem('tradeLicenseData', JSON.stringify(dataWithId));
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
+        description: `আপনার আবেদন আইডি: ${application_id}। ৭ কর্মদিবসের মধ্যে ইউনিয়ন পরিষদে যোগাযোগ করুন।`,
       });
 
       // Redirect to a preview page if it exists, e.g., /trade-license/preview
@@ -61,7 +68,7 @@ export default function TradeLicensePage() {
           </p>
         </div>
         <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8">
-          <TradeLicenseForm onSubmit={handleSubmit} />
+          <TradeLicenseForm onSubmit={handleSubmit} onAddressChange={setUnionInfo} />
         </div>
       </div>
     </main>

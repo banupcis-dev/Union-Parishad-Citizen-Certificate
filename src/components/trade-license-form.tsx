@@ -32,12 +32,14 @@ import {
 import { Separator } from "./ui/separator";
 import { Progress } from "./ui/progress";
 import { useToast } from "@/hooks/use-toast";
+import { AddressInfo } from "@/lib/types";
 
 
 type FormValues = z.infer<typeof TradeLicenseSchema>;
 
 interface TradeLicenseFormProps {
   onSubmit: (data: FormValues) => Promise<void>;
+  onAddressChange: (address: AddressInfo | null) => void;
 }
 
 const SectionTitle = ({ title }: { title: string }) => (
@@ -48,9 +50,11 @@ const SectionTitle = ({ title }: { title: string }) => (
 const AddressFields = ({
   form,
   fieldName,
+  onAddressChange,
 }: {
   form: any;
   fieldName: "birth_address" | "permanent_address" | "current_address";
+  onAddressChange?: (address: AddressInfo | null) => void;
 }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
@@ -62,6 +66,27 @@ const AddressFields = ({
   const upazilas = districts.find(d => d.name_en === selectedDistrict)?.upazilas || [];
   const unions = upazilas.find(u => u.name_en === selectedUpazila)?.unions || [];
   
+  useEffect(() => {
+    if (fieldName === 'permanent_address' && onAddressChange) {
+      const divisionData = divisions.find(d => d.name_en === selectedDivision);
+      const districtData = districts.find(d => d.name_en === selectedDistrict);
+      const upazilaData = upazilas.find(u => u.name_en === selectedUpazila);
+      const unionData = unions.find(u => u.name_en === selectedUnion);
+
+      if (unionData && upazilaData && districtData && divisionData && selectedWard) {
+         onAddressChange({
+            ward: selectedWard,
+            union: unionData.name_en,
+            union_bn: unionData.name_bn,
+            upazila: upazilaData.name_bn,
+            district: districtData.name_bn,
+         });
+      } else {
+        onAddressChange(null);
+      }
+    }
+  }, [selectedDivision, selectedDistrict, selectedUpazila, selectedUnion, selectedWard, fieldName, onAddressChange, districts, upazilas, unions]);
+
   useEffect(() => {
     if(selectedDivision) form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
     if(selectedDivision) form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
@@ -345,7 +370,7 @@ const AddressFields = ({
 )};
 
 
-export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
+export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLicenseFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -940,7 +965,7 @@ export default function TradeLicenseForm({ onSubmit }: TradeLicenseFormProps) {
                             )}
                         />
                     </div>
-                    {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" />}
+                    {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" onAddressChange={onAddressChange} />}
                 </div>
             </>
         )}
