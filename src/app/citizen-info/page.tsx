@@ -24,9 +24,8 @@ export default function CitizenInfoPage() {
       // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      const unionPrefix = unionInfo?.union.substring(0, 2).toUpperCase() || 'XX';
       const randomNumber = Math.floor(100000 + Math.random() * 900000).toString();
-      const application_id = `${unionPrefix}${randomNumber}`;
+      const application_id = randomNumber;
 
       const dataWithId = { ...data, application_id };
 
@@ -37,10 +36,10 @@ export default function CitizenInfoPage() {
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
+        description: `আপনার আবেদন আইডি: ${application_id}`,
       });
 
-      router.push(`/citizen-info/preview`);
+      router.push(`/citizen-info/application-preview`);
 
     } catch (error) {
       console.error("Submission error:", error);

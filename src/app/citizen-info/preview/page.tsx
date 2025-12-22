@@ -77,9 +77,12 @@ export default function PreviewPage() {
     <main className="container mx-auto px-4 py-12">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 flex items-center justify-between no-print">
-          <h1 className="font-headline text-3xl font-bold text-primary">
-            নাগরিক সনদ প্রিভিউ
-          </h1>
+           <div className='flex flex-col'>
+            <h1 className="font-headline text-3xl font-bold text-primary">
+              নাগরিক সনদ প্রিভিউ
+            </h1>
+            {data?.application_id && <p className="text-sm text-muted-foreground">আবেদন আইডি: <span className="font-bold text-primary">{data.application_id}</span></p>}
+          </div>
           <Button onClick={handlePrint} disabled={!data || isLoading}>
             <Printer className="mr-2 h-4 w-4" />
             প্রিন্ট করুন
