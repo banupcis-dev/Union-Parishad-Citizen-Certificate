@@ -444,13 +444,13 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
   };
 
   const nextStep = async () => {
-    let fieldsToValidate: (keyof ApplicationFormValues)[] = [];
+    let fieldsToValidate: (keyof ApplicationFormValues | 'birth_address')[] = [];
     if (step === 1) {
-      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nid', 'dob', 'gender', 'resident_type', 'nationality_bn', 'nationality_en', 'profession', 'education'];
+      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nid', 'dob', 'gender', 'resident_type', 'nationality_bn', 'nationality_en', 'profession', 'education', 'birth_address'];
     } else if (step === 2) {
       fieldsToValidate = ['father_name_bn', 'father_name_en', 'father_nationality', 'mother_name_bn', 'mother_name_en', 'mother_nationality'];
     } else if (step === 3) {
-      fieldsToValidate = ['birth_address', 'permanent_address', 'current_address'];
+      fieldsToValidate = ['permanent_address', 'current_address'];
     }
 
     const isValid = await form.trigger(fieldsToValidate as any);
@@ -478,81 +478,87 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
         {step === 1 && (
-          <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="নাগরিকের পরিচিতি" />
-            <FormField
-                control={form.control}
-                name="photo"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>আবেদনকারীর ছবি</FormLabel>
-                    <FormControl>
-                      <div className="flex items-center gap-4">
-                        <div className="relative h-24 w-24 rounded-md border bg-muted">
-                          {photoPreview ? (
-                            <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
-                          ) : (
-                            <div className="flex h-full w-full items-center justify-center">
-                              <User className="h-8 w-8 text-muted-foreground" />
+            <>
+                <div className="space-y-4 rounded-lg border p-6">
+                    <SectionTitle title="নাগরিকের পরিচিতি" />
+                    <FormField
+                        control={form.control}
+                        name="photo"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>আবেদনকারীর ছবি</FormLabel>
+                            <FormControl>
+                            <div className="flex items-center gap-4">
+                                <div className="relative h-24 w-24 rounded-md border bg-muted">
+                                {photoPreview ? (
+                                    <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
+                                ) : (
+                                    <div className="flex h-full w-full items-center justify-center">
+                                    <User className="h-8 w-8 text-muted-foreground" />
+                                    </div>
+                                )}
+                                </div>
+                                <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
+                                <Upload className="mr-2 h-4 w-4" />
+                                ছবি আপলোড করুন
+                                </Button>
+                                <Input 
+                                type="file" 
+                                className="hidden" 
+                                ref={photoInputRef}
+                                onChange={handlePhotoChange}
+                                accept="image/png, image/jpeg, image/jpg" 
+                                />
                             </div>
-                          )}
-                        </div>
-                        <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
-                          <Upload className="mr-2 h-4 w-4" />
-                          ছবি আপলোড করুন
-                        </Button>
-                        <Input 
-                          type="file" 
-                          className="hidden" 
-                          ref={photoInputRef}
-                          onChange={handlePhotoChange}
-                          accept="image/png, image/jpeg, image/jpg" 
-                        />
-                      </div>
-                    </FormControl>
-                    <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <FormField
-                control={form.control}
-                name="name_bn"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>নাম (বাংলায়)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="সম্পূর্ণ নাম বাংলায়" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="name_en"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Name (in English)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Full name in English" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <FormField control={form.control} name="nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
-              <FormField control={form.control} name="dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <FormField control={form.control} name="profession" render={({ field }) => ( <FormItem><FormLabel>পেশা</FormLabel><FormControl><Input placeholder="পেশা" {...field} /></FormControl><FormMessage /></FormItem> )} />
-              <FormField control={form.control} name="education" render={({ field }) => ( <FormItem><FormLabel>শিক্ষাগত যোগ্যতা</FormLabel><FormControl><Input placeholder="শিক্ষাগত যোগ্যতা" {...field} /></FormControl><FormMessage /></FormItem> )} />
-            </div>
-            <FormField control={form.control} name="resident_type" render={({ field }) => ( <FormItem><FormLabel>বাসিন্দা</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="বাসিন্দা নির্বাচন করুন" /></SelectTrigger></FormControl><SelectContent><SelectItem value="স্থায়ী">স্থায়ী</SelectItem><SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
-          </div>
+                            </FormControl>
+                            <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField
+                        control={form.control}
+                        name="name_bn"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>নাম (বাংলায়)</FormLabel>
+                            <FormControl>
+                            <Input placeholder="সম্পূর্ণ নাম বাংলায়" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="name_en"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Name (in English)</FormLabel>
+                            <FormControl>
+                            <Input placeholder="Full name in English" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    </div>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
+                    <FormField control={form.control} name="dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                    </div>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="profession" render={({ field }) => ( <FormItem><FormLabel>পেশা</FormLabel><FormControl><Input placeholder="পেশা" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                    <FormField control={form.control} name="education" render={({ field }) => ( <FormItem><FormLabel>শিক্ষাগত যোগ্যতা</FormLabel><FormControl><Input placeholder="শিক্ষাগত যোগ্যতা" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                    </div>
+                    <FormField control={form.control} name="resident_type" render={({ field }) => ( <FormItem><FormLabel>বাসিন্দা</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="বাসিন্দা নির্বাচন করুন" /></SelectTrigger></FormControl><SelectContent><SelectItem value="স্থায়ী">স্থায়ী</SelectItem><SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
+                </div>
+                <div className="space-y-4 rounded-lg border p-6">
+                    <SectionTitle title="জন্ম স্থানের ঠিকানা" />
+                    <AddressFields form={form} fieldName="birth_address" />
+                </div>
+            </>
         )}
 
         {step === 2 && (
@@ -577,10 +583,6 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
 
         {step === 3 && (
           <>
-            <div className="space-y-4 rounded-lg border p-6">
-                <SectionTitle title="জন্ম স্থানের ঠিকানা" />
-                <AddressFields form={form} fieldName="birth_address" />
-            </div>
             <div className="space-y-4 rounded-lg border p-6">
                 <div className="flex items-center justify-between">
                     <SectionTitle title="স্থায়ী ঠিকানা" />
