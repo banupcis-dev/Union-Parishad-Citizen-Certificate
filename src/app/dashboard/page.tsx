@@ -118,7 +118,6 @@ export default function DashboardPage() {
           <div className="user-info">
             <span className="user-name">ব্যবহারকারী</span>
             <span className="user-role">ইউপি প্রশাসনিক কর্মকর্তা</span>
-            <span className="office-name">ঘারমোড়া ইউনিয়ন পরিষদ</span>
           </div>
           <div className="profile-menu">
             <Image src="/profile.jpg" alt="Profile" width={40} height={40} className="profile-photo" />
