@@ -62,7 +62,7 @@ export const CitizenInfoSchema = z.object({
     errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
   }),
   applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম ও স্বাক্ষর আবশ্যক"),
-  date: z.string().min(1, "তারিখ আবশ্যক"),
+  date: z.string().optional(),
   verifier_name: z.string().optional(),
 });
 
