@@ -25,7 +25,7 @@ export type ApplicationData = z.infer<typeof ApplicationSchema> & {
 export type AddressInfo = {
   ward: string;
   union: string;
-  union_bn?: string;
+  union_bn: string;
   upazila: string;
   district: string;
 }

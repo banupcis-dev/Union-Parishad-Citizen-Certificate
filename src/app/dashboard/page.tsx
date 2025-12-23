@@ -1,13 +1,17 @@
 
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import './dashboard.css';
+import { AddressInfo } from '@/lib/types';
 
 export default function DashboardPage() {
+  const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
+
   useEffect(() => {
+    // Animate numbers
     function animateValue(id: string, start: number, end: number, duration: number) {
       let obj = document.getElementById(id);
       if (!obj) return;
@@ -40,6 +44,13 @@ export default function DashboardPage() {
     animateValue('count3', 0, 89, 1500);
     animateValue('count4', 0, 54, 1500);
     
+    // Load union info from localStorage
+    const storedUnionInfo = localStorage.getItem('selectedUnion');
+    if (storedUnionInfo) {
+      setUnionInfo(JSON.parse(storedUnionInfo));
+    }
+
+    // --- Event Listeners and Cleanup ---
     const toggleSidebar = () => {
         document.getElementById('sidebar')?.classList.toggle('collapsed');
     };
@@ -105,7 +116,9 @@ export default function DashboardPage() {
     <div>
       <div className="full-header" style={{ background: 'green', color: 'black' }}>
         <div className="topbar">
-          <span className="system-name">Welcome to Banupcis</span>
+          <span className="system-name">
+            {unionInfo ? `${unionInfo.union_bn}, ${unionInfo.upazila}, ${unionInfo.district}` : 'Welcome to Banupcis'}
+          </span>
           <button className="toggle-btn">☰</button>
           <span className="info-text">
             তথ্য দেখতে সমস্যা হলে কী বোর্ডের Ctrl + Shift + R চাপুন
@@ -137,6 +150,9 @@ export default function DashboardPage() {
 
       <div className="wrapper">
         <div className="sidebar" id="sidebar">
+          <h2>
+             {unionInfo ? `${unionInfo.union_bn}` : 'Banupcis'}
+          </h2>
           <Link href="/dashboard">ড্যাশবোর্ড</Link>
           <a href="#" data-citizen-toggle>নাগরিক সেবা</a>
           <div id="citizenMenu" style={{ display: 'none', marginLeft: '15px' }}>
@@ -155,7 +171,9 @@ export default function DashboardPage() {
 
         <div className="main">
           <div className="topbar" style={{color: 'initial'}}>
-            <span>Welcome to Banupcis Dashboard</span>
+            <span>
+                {unionInfo ? `Welcome to ${unionInfo.union} Dashboard` : 'Welcome to Banupcis Dashboard'}
+            </span>
             <button className="dark-mode-btn">🌙</button>
           </div>
 

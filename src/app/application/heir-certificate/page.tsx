@@ -35,6 +35,11 @@ export default function HeirCertificatePage() {
       // Save data to sessionStorage
       sessionStorage.setItem('heirCertificateData', JSON.stringify(dataWithId));
 
+      // Save union info to localStorage for dashboard
+      if (unionInfo) {
+        localStorage.setItem('selectedUnion', JSON.stringify(unionInfo));
+      }
+
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
         description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",

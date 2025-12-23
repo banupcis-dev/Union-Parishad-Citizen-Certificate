@@ -77,6 +77,7 @@ const AddressFields = ({
          onAddressChange({
             ward: selectedWard,
             union: unionData.name_en,
+            union_bn: unionData.name_bn,
             upazila: upazilaData.name_bn,
             district: districtData.name_bn,
          });

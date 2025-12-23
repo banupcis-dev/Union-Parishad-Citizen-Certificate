@@ -34,6 +34,11 @@ export default function TradeLicensePage() {
       // Save data to sessionStorage
       sessionStorage.setItem('tradeLicenseData', JSON.stringify(dataWithId));
 
+      // Save union info to localStorage for dashboard
+      if (unionInfo) {
+        localStorage.setItem('selectedUnion', JSON.stringify(unionInfo));
+      }
+
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
         description: `আপনার আবেদন আইডি: ${application_id}। ৭ কর্মদিবসের মধ্যে ইউনিয়ন পরিষদে যোগাযোগ করুন।`,

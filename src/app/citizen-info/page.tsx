@@ -31,8 +31,13 @@ export default function CitizenInfoPage() {
 
       console.log("Form Data:", dataWithId);
 
-      // Save data to sessionStorage
+      // Save data to sessionStorage for preview
       sessionStorage.setItem('citizenInfoData', JSON.stringify(dataWithId));
+
+      // Save union info to localStorage for dashboard
+      if (unionInfo) {
+        localStorage.setItem('selectedUnion', JSON.stringify(unionInfo));
+      }
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
@@ -78,5 +83,3 @@ export default function CitizenInfoPage() {
     </main>
   );
 }
-
-    
