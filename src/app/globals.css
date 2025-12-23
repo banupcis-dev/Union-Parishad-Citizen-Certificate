@@ -84,7 +84,16 @@
   }
 }
 
+@page {
+  size: A4;
+  margin: 1in;
+}
+
 @media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
   body * {
     visibility: hidden;
   }
