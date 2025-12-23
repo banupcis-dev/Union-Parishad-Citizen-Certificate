@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
 import { useEffect, useState, useRef } from "react";
-import { Send, Loader2, User, Upload } from "lucide-react";
+import { Send, Loader2, User, Upload, ArrowLeft, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 
@@ -32,6 +32,8 @@ import { Separator } from "@/components/ui/separator";
 import { CitizenInfoSchema } from "@/lib/schema";
 import { divisions } from "@/lib/address-data";
 import { AddressInfo } from "@/lib/types";
+import { Progress } from "./ui/progress";
+import { useToast } from "@/hooks/use-toast";
 
 
 type ApplicationFormValues = z.infer<typeof CitizenInfoSchema>;
@@ -85,19 +87,26 @@ const AddressFields = ({
   }, [selectedDivision, selectedDistrict, selectedUpazila, selectedUnion, selectedWard, fieldName, onAddressChange, districts, upazilas, unions]);
 
   useEffect(() => {
-    form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
-    form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
-    form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+    if(selectedDivision) form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
+    if(selectedDivision) form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
+    if(selectedDivision) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+     if(selectedDivision) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
   }, [selectedDivision, fieldName, form]);
 
   useEffect(() => {
-    form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
-    form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+    if(selectedDistrict) form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
+    if(selectedDistrict) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+    if(selectedDistrict) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
   }, [selectedDistrict, fieldName, form]);
 
   useEffect(() => {
-    form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+    if(selectedUpazila) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+     if(selectedUpazila) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
   }, [selectedUpazila, fieldName, form]);
+  
+  useEffect(() => {
+    if(selectedUnion) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
+  }, [selectedUnion, fieldName, form]);
 
 
   return (
@@ -142,7 +151,8 @@ const AddressFields = ({
         )}
       />
     </div>
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    {selectedDivision && (
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <FormField
         control={form.control}
         name={`${fieldName}.district`}
@@ -163,28 +173,33 @@ const AddressFields = ({
           </FormItem>
         )}
       />
-      <FormField
-        control={form.control}
-        name={`${fieldName}.upazila`}
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>উপজেলা / Upazila</FormLabel>
-            <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDistrict}>
-                <FormControl>
-                    <SelectTrigger><SelectValue placeholder="উপজেলা নির্বাচন করুন" /></SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                     {upazilas.map(upazila => (
-                      <SelectItem key={upazila.name_en} value={upazila.name_en}>{upazila.name_bn} / {upazila.name_en}</SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
+      {selectedDistrict && (
+        <FormField
+          control={form.control}
+          name={`${fieldName}.upazila`}
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>উপজেলা / Upazila</FormLabel>
+              <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDistrict}>
+                  <FormControl>
+                      <SelectTrigger><SelectValue placeholder="উপজেলা নির্বাচন করুন" /></SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                      {upazilas.map(upazila => (
+                        <SelectItem key={upazila.name_en} value={upazila.name_en}>{upazila.name_bn} / {upazila.name_en}</SelectItem>
+                      ))}
+                  </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      )}
     </div>
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    )}
+    
+    {selectedUpazila && (
+       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
        <FormField
         control={form.control}
         name={`${fieldName}.union`}
@@ -205,31 +220,37 @@ const AddressFields = ({
           </FormItem>
         )}
       />
-       <FormField
-        control={form.control}
-        name={`${fieldName}.ward`}
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>ওয়ার্ড নম্বর / Ward No.</FormLabel>
-             <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger><SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" /></SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {[...Array(9)].map((_, i) => {
-                      const wardNumber = (i + 1).toString().padStart(2, '0');
-                      return (
-                        <SelectItem key={wardNumber} value={wardNumber}>{wardNumber}</SelectItem>
-                      );
-                    })}
-                </SelectContent>
-            </Select>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
+      {selectedUnion && (
+        <FormField
+          control={form.control}
+          name={`${fieldName}.ward`}
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>ওয়ার্ড নম্বর / Ward No.</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                      <SelectTrigger><SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" /></SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                      {[...Array(9)].map((_, i) => {
+                        const wardNumber = (i + 1).toString().padStart(2, '0');
+                        return (
+                          <SelectItem key={wardNumber} value={wardNumber}>{wardNumber}</SelectItem>
+                        );
+                      })}
+                  </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      )}
     </div>
-     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    )}
+
+    {selectedWard && (
+      <>
+         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
        <FormField
         control={form.control}
         name={`${fieldName}.post_office`}
@@ -341,6 +362,8 @@ const AddressFields = ({
         )}
       />
     </div>
+      </>
+    )}
   </>
 )};
 
@@ -348,6 +371,8 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
+  const [step, setStep] = useState(1);
+  const { toast } = useToast();
 
   const form = useForm<ApplicationFormValues>({
     resolver: zodResolver(CitizenInfoSchema),
@@ -418,196 +443,254 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
     }
   };
 
+  const nextStep = async () => {
+    let fieldsToValidate: (keyof ApplicationFormValues)[] = [];
+    if (step === 1) {
+      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nid', 'dob', 'gender', 'resident_type', 'nationality_bn', 'nationality_en', 'profession', 'education'];
+    } else if (step === 2) {
+      fieldsToValidate = ['father_name_bn', 'father_name_en', 'father_nationality', 'mother_name_bn', 'mother_name_en', 'mother_nationality'];
+    } else if (step === 3) {
+      fieldsToValidate = ['birth_address', 'permanent_address', 'current_address'];
+    }
+
+    const isValid = await form.trigger(fieldsToValidate as any);
+    if (!isValid) {
+      toast({
+        variant: "destructive",
+        title: "কিছু ফিল্ডে ভুল রয়েছে।",
+        description: "অনুগ্রহ করে লাল চিহ্নিত ফিল্ডগুলো সঠিক তথ্য দিয়ে পূরণ করুন।",
+      });
+      return;
+    }
+    setStep(step + 1);
+  };
+
+  const prevStep = () => {
+    setStep(step - 1);
+  };
+
   return (
     <Form {...form}>
+      <div className="mb-8">
+          <Progress value={(step / 4) * 100} className="w-full" />
+          <p className="text-center text-sm text-muted-foreground mt-2">ধাপ {step} / 4</p>
+      </div>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
-        <div className="space-y-4 rounded-lg border p-6">
-          <SectionTitle title="নাগরিকের পরিচিতি" />
-           <FormField
-              control={form.control}
-              name="photo"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>আবেদনকারীর ছবি</FormLabel>
-                  <FormControl>
-                    <div className="flex items-center gap-4">
-                      <div className="relative h-24 w-24 rounded-md border bg-muted">
-                        {photoPreview ? (
-                          <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center">
-                            <User className="h-8 w-8 text-muted-foreground" />
-                          </div>
-                        )}
+        
+        {step === 1 && (
+          <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="নাগরিকের পরিচিতি" />
+            <FormField
+                control={form.control}
+                name="photo"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>আবেদনকারীর ছবি</FormLabel>
+                    <FormControl>
+                      <div className="flex items-center gap-4">
+                        <div className="relative h-24 w-24 rounded-md border bg-muted">
+                          {photoPreview ? (
+                            <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center">
+                              <User className="h-8 w-8 text-muted-foreground" />
+                            </div>
+                          )}
+                        </div>
+                        <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
+                          <Upload className="mr-2 h-4 w-4" />
+                          ছবি আপলোড করুন
+                        </Button>
+                        <Input 
+                          type="file" 
+                          className="hidden" 
+                          ref={photoInputRef}
+                          onChange={handlePhotoChange}
+                          accept="image/png, image/jpeg, image/jpg" 
+                        />
                       </div>
-                      <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
-                        <Upload className="mr-2 h-4 w-4" />
-                        ছবি আপলোড করুন
-                      </Button>
-                      <Input 
-                        type="file" 
-                        className="hidden" 
-                        ref={photoInputRef}
-                        onChange={handlePhotoChange}
-                        accept="image/png, image/jpeg, image/jpg" 
-                      />
-                    </div>
-                  </FormControl>
-                  <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField
-              control={form.control}
-              name="name_bn"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>নাম (বাংলায়)</FormLabel>
-                  <FormControl>
-                    <Input placeholder="সম্পূর্ণ নাম বাংলায়" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="name_en"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Name (in English)</FormLabel>
-                  <FormControl>
-                    <Input placeholder="Full name in English" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField control={form.control} name="nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
-            <FormField control={form.control} name="dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
-          </div>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <FormField control={form.control} name="profession" render={({ field }) => ( <FormItem><FormLabel>পেশা</FormLabel><FormControl><Input placeholder="পেশা" {...field} /></FormControl><FormMessage /></FormItem> )} />
-            <FormField control={form.control} name="education" render={({ field }) => ( <FormItem><FormLabel>শিক্ষাগত যোগ্যতা</FormLabel><FormControl><Input placeholder="শিক্ষাগত যোগ্যতা" {...field} /></FormControl><FormMessage /></FormItem> )} />
-          </div>
-           <FormField control={form.control} name="resident_type" render={({ field }) => ( <FormItem><FormLabel>বাসিন্দা</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="বাসিন্দা নির্বাচন করুন" /></SelectTrigger></FormControl><SelectContent><SelectItem value="স্থায়ী">স্থায়ী</SelectItem><SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
-        </div>
-
-        <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="জন্ম স্থানের ঠিকানা" />
-            <AddressFields form={form} fieldName="birth_address" />
-        </div>
-
-        <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="পিতা, মাতা ও বিবাহিত হলে স্বামীর/স্ত্রীর তথ্য" />
+                    </FormControl>
+                    <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormField control={form.control} name="father_name_bn" render={({ field }) => (<FormItem><FormLabel>পিতার নাম (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="father_name_en" render={({ field }) => (<FormItem><FormLabel>Father's Name (in English)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              <FormField
+                control={form.control}
+                name="name_bn"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>নাম (বাংলায়)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="সম্পূর্ণ নাম বাংলায়" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="name_en"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Name (in English)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Full name in English" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
             </div>
-            <Separator className="my-6" />
-             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormField control={form.control} name="mother_name_bn" render={({ field }) => (<FormItem><FormLabel>মাতার নাম (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="mother_name_en" render={({ field }) => (<FormItem><FormLabel>Mother's Name (in English)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField control={form.control} name="nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
+              <FormField control={form.control} name="dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
             </div>
-            <Separator className="my-6" />
-             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormField control={form.control} name="spouse_name_bn" render={({ field }) => (<FormItem><FormLabel>স্বামীর/স্ত্রীর নাম (বাংলায়) (ঐচ্ছিক)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="spouse_name_en" render={({ field }) => (<FormItem><FormLabel>Spouse's Name (in English) (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <FormField control={form.control} name="profession" render={({ field }) => ( <FormItem><FormLabel>পেশা</FormLabel><FormControl><Input placeholder="পেশা" {...field} /></FormControl><FormMessage /></FormItem> )} />
+              <FormField control={form.control} name="education" render={({ field }) => ( <FormItem><FormLabel>শিক্ষাগত যোগ্যতা</FormLabel><FormControl><Input placeholder="শিক্ষাগত যোগ্যতা" {...field} /></FormControl><FormMessage /></FormItem> )} />
             </div>
-        </div>
-        
+            <FormField control={form.control} name="resident_type" render={({ field }) => ( <FormItem><FormLabel>বাসিন্দা</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="বাসিন্দা নির্বাচন করুন" /></SelectTrigger></FormControl><SelectContent><SelectItem value="স্থায়ী">স্থায়ী</SelectItem><SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
+          </div>
+        )}
 
-        <div className="space-y-4 rounded-lg border p-6">
-            <div className="flex items-center justify-between">
-                <SectionTitle title="স্থায়ী ঠিকানা" />
+        {step === 2 && (
+          <div className="space-y-4 rounded-lg border p-6">
+              <SectionTitle title="পিতা, মাতা ও বিবাহিত হলে স্বামীর/স্ত্রীর তথ্য" />
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <FormField control={form.control} name="father_name_bn" render={({ field }) => (<FormItem><FormLabel>পিতার নাম (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                  <FormField control={form.control} name="father_name_en" render={({ field }) => (<FormItem><FormLabel>Father's Name (in English)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              </div>
+              <Separator className="my-6" />
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <FormField control={form.control} name="mother_name_bn" render={({ field }) => (<FormItem><FormLabel>মাতার নাম (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                  <FormField control={form.control} name="mother_name_en" render={({ field }) => (<FormItem><FormLabel>Mother's Name (in English)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              </div>
+              <Separator className="my-6" />
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <FormField control={form.control} name="spouse_name_bn" render={({ field }) => (<FormItem><FormLabel>স্বামীর/স্ত্রীর নাম (বাংলায়) (ঐচ্ছিক)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                  <FormField control={form.control} name="spouse_name_en" render={({ field }) => (<FormItem><FormLabel>Spouse's Name (in English) (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+              </div>
+          </div>
+        )}
+
+        {step === 3 && (
+          <>
+            <div className="space-y-4 rounded-lg border p-6">
+                <SectionTitle title="জন্ম স্থানের ঠিকানা" />
+                <AddressFields form={form} fieldName="birth_address" />
+            </div>
+            <div className="space-y-4 rounded-lg border p-6">
+                <div className="flex items-center justify-between">
+                    <SectionTitle title="স্থায়ী ঠিকানা" />
+                    <FormField
+                        control={form.control}
+                        name="is_permanent_same_as_birth"
+                        render={({ field }) => (
+                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                            <FormControl>
+                                <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                            </FormControl>
+                            <div className="space-y-1 leading-none">
+                                <FormLabel>জন্ম স্থানের ঠিকানা ও স্থায়ী ঠিকানা একই</FormLabel>
+                            </div>
+                            </FormItem>
+                        )}
+                    />
+                </div>
+                {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" onAddressChange={onAddressChange} />}
+            </div>
+
+            <div className="space-y-4 rounded-lg border p-6">
+                <div className="flex items-center justify-between">
+                    <SectionTitle title="বর্তমান ঠিকানা" />
+                    <FormField
+                        control={form.control}
+                        name="is_current_same_as_permanent"
+                        render={({ field }) => (
+                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                            <FormControl>
+                                <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                            </FormControl>
+                            <div className="space-y-1 leading-none">
+                                <FormLabel>স্থায়ী ঠিকানা ও বর্তমান ঠিকানা একই</FormLabel>
+                            </div>
+                            </FormItem>
+                        )}
+                    />
+                </div>
+                {!form.watch('is_current_same_as_permanent') && <AddressFields form={form} fieldName="current_address" />}
+            </div>
+          </>
+        )}
+        
+        {step === 4 && (
+          <>
+            <div className="space-y-4 rounded-lg border p-6">
+                <SectionTitle title="প্রত্যয়ন" />
                 <FormField
-                    control={form.control}
-                    name="is_permanent_same_as_birth"
-                    render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                        <FormControl>
-                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                            <FormLabel>জন্ম স্থানের ঠিকানা ও স্থায়ী ঠিকানা একই</FormLabel>
-                        </div>
-                        </FormItem>
-                    )}
+                  control={form.control}
+                  name="declaration"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
+                      <FormControl>
+                        <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>প্রত্যয়ন</FormLabel>
+                        <FormDescription>
+                        আমি এই মর্মে প্রত্যয়ন করিতেছি যে, আমার জ্ঞান ও বিশ্বাস মতে উপরে বর্ণিত সকল তথ্য সঠিক ও নির্ভুল।
+                        </FormDescription>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
                 />
             </div>
-            {!form.watch('is_permanent_same_as_birth') && <AddressFields form={form} fieldName="permanent_address" onAddressChange={onAddressChange} />}
-        </div>
-
-        <div className="space-y-4 rounded-lg border p-6">
-             <div className="flex items-center justify-between">
-                <SectionTitle title="বর্তমান ঠিকানা" />
-                <FormField
-                    control={form.control}
-                    name="is_current_same_as_permanent"
-                    render={({ field }) => (
-                        <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                        <FormControl>
-                            <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                            <FormLabel>স্থায়ী ঠিকানা ও বর্তমান ঠিকানা একই</FormLabel>
-                        </div>
-                        </FormItem>
-                    )}
-                />
+            
+            <div className="space-y-4 rounded-lg border p-6 text-center">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <FormField control={form.control} name="verifier_name" render={({ field }) => (<FormItem><FormLabel>যাচাইকারীর স্বাক্ষর (মেম্বার/চেয়ারম্যান)</FormLabel><FormControl><Input placeholder="যাচাইকারী কর্মকর্তার জন্য" disabled {...field} /></FormControl></FormItem>)} />
+                    <FormField control={form.control} name="applicant_signature_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম ও স্বাক্ষর</FormLabel><FormControl><Input placeholder="আপনার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
             </div>
-            {!form.watch('is_current_same_as_permanent') && <AddressFields form={form} fieldName="current_address" />}
-        </div>
+          </>
+        )}
 
-        <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="প্রত্যয়ন" />
-            <FormField
-              control={form.control}
-              name="declaration"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
-                  <FormControl>
-                    <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                  </FormControl>
-                  <div className="space-y-1 leading-none">
-                    <FormLabel>প্রত্যয়ন</FormLabel>
-                    <FormDescription>
-                     আমি এই মর্মে প্রত্যয়ন করিতেছি যে, আমার জ্ঞান ও বিশ্বাস মতে উপরে বর্ণিত সকল তথ্য সঠিক ও নির্ভুল।
-                    </FormDescription>
-                     <FormMessage />
-                  </div>
-                </FormItem>
-              )}
-            />
-        </div>
-        
-        <div className="space-y-4 rounded-lg border p-6 text-center">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <FormField control={form.control} name="verifier_name" render={({ field }) => (<FormItem><FormLabel>যাচাইকারীর স্বাক্ষর (মেম্বার/চেয়ারম্যান)</FormLabel><FormControl><Input placeholder="যাচাইকারী কর্মকর্তার জন্য" disabled {...field} /></FormControl></FormItem>)} />
-                <FormField control={form.control} name="applicant_signature_name" render={({ field }) => (<FormItem><FormLabel>আবেদনকারীর নাম ও স্বাক্ষর</FormLabel><FormControl><Input placeholder="আপনার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
-            </div>
-        </div>
-
-        <div className="flex justify-end">
-          <Button type="submit" disabled={isSubmitting}>
-             {isSubmitting ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                জমা হচ্ছে...
-              </>
-            ) : (
-              <>
-                আবেদন জমা দিন
-                <Send className="ml-2 h-4 w-4" />
-              </>
+        <div className="flex justify-between">
+            {step > 1 && (
+              <Button type="button" variant="outline" onClick={prevStep}>
+                <ArrowLeft className="mr-2" />
+                পূর্ববর্তী ধাপ
+              </Button>
             )}
-          </Button>
+            <div className="flex-grow" />
+            {step < 4 && (
+              <Button type="button" onClick={nextStep} className="ml-auto">
+                পরবর্তী ধাপ
+                <ArrowRight className="ml-2" />
+              </Button>
+            )}
+            {step === 4 && (
+              <Button type="submit" disabled={isSubmitting} className="ml-auto">
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  জমা হচ্ছে...
+                </>
+              ) : (
+                <>
+                  আবেদন জমা দিন
+                  <Send className="ml-2 h-4 w-4" />
+                </>
+              )}
+            </Button>
+            )}
         </div>
       </form>
     </Form>
   );
 }
+
+    
