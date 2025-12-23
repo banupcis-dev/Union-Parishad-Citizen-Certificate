@@ -3,11 +3,11 @@
 
 import type { z } from 'zod';
 import Image from 'next/image';
-import { ApplicationSchema, type AddressSchema as AddressSchemaType } from '@/lib/schema';
+import { CitizenInfoSchema, type AddressSchema as AddressSchemaType } from '@/lib/schema';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { divisions } from '@/lib/address-data';
 
-type ApplicationData = z.infer<typeof ApplicationSchema>;
+type ApplicationData = z.infer<typeof CitizenInfoSchema>;
 
 interface PreviewProps {
   data: ApplicationData;
@@ -126,7 +126,7 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
           </div>
         </div>
         <div className="mt-4 rounded-full bg-primary/10 px-6 py-1 text-lg font-bold text-primary inline-block">
-          ওয়ারিশ সনদের জন্য আবেদন
+          নাগরিক সনদের জন্য আবেদন
         </div>
       </header>
       
@@ -139,11 +139,14 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
         <div className="grid grid-cols-12 gap-8">
             <div className="col-span-9 space-y-2">
                 <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">আবেদনকারীর তথ্য</h2>
-                <InfoRow label="নাম (বাংলায়)" value={data.applicant_name} />
-                <InfoRow label="জন্ম তারিখ" value={new Date(data.applicant_dob).toLocaleDateString('bn-BD')} />
-                <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.applicant_nid} />
-                 <InfoRow label="মোবাইল নম্বর" value={data.applicant_phone} />
-                <InfoRow label="মৃত ব্যক্তির সহিত সম্পর্ক" value={data.applicant_relation} />
+                <InfoRow label="নাম (বাংলায়)" value={data.name_bn} />
+                <InfoRow label="Name (in English)" value={data.name_en} />
+                <InfoRow label="জন্ম তারিখ" value={new Date(data.dob).toLocaleDateString('bn-BD')} />
+                <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.nid} />
+                 <InfoRow label="লিঙ্গ" value={data.gender} />
+                <InfoRow label="বাসিন্দা" value={data.resident_type} />
+                <InfoRow label="পেশা" value={data.profession} />
+                <InfoRow label="শিক্ষাগত যোগ্যতা" value={data.education} />
             </div>
             <div className="col-span-3 flex justify-center items-start">
                  <Image
@@ -168,38 +171,6 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
              <AddressDetails title="জন্মস্থান" address={data.birth_address} />
              <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} isSameAs={data.is_permanent_same_as_birth ? 'জন্মস্থানের ঠিকানার অনুরুপ' : undefined} />
              <AddressDetails title="বর্তমান ঠিকানা" address={data.current_address} isSameAs={data.is_current_same_as_permanent ? 'স্থায়ী ঠিকানার অনুরুপ' : undefined} />
-        </div>
-
-        <div className="mt-8">
-          <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">ওয়ারিশগণের তালিকা</h2>
-          <table className="w-full text-sm text-left border-collapse">
-            <thead>
-              <tr className="bg-primary/10">
-                <th className="p-2 border">ক্রমিক নং / Serial No.</th>
-                <th className="p-2 border">ওয়ারিশের নাম (বাংলায়)</th>
-                <th className="p-2 border">ওয়ারিশের নাম (ইংরেজিতে)</th>
-                <th className="p-2 border">জন্ম তারিখ</th>
-                <th className="p-2 border">জন্ম নিবন্ধন নম্বর</th>
-                <th className="p-2 border">সম্পর্ক (বাংলায়)</th>
-                <th className="p-2 border">সম্পর্ক (ইংরেজিতে)</th>
-                <th className="p-2 border">মন্তব্য (জীবিত/মৃত)</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.heirs.map((heir, index) => (
-                <tr key={index} className="border-b">
-                  <td className="p-2 border text-center">{heir.serial_no}</td>
-                  <td className="p-2 border">{heir.name}</td>
-                  <td className="p-2 border">{heir.name_en}</td>
-                  <td className="p-2 border">{new Date(heir.dob).toLocaleDateString('en-GB')}</td>
-                  <td className="p-2 border">{heir.nid}</td>
-                  <td className="p-2 border">{heir.relation}</td>
-                  <td className="p-2 border">{heir.relation_en}</td>
-                  <td className="p-2 border">{heir.comment}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
 
         <div className="mt-12 space-y-2">
@@ -236,3 +207,4 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
     </div>
   );
 }
+

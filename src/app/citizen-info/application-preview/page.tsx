@@ -4,16 +4,16 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Printer, TriangleAlert } from "lucide-react";
-import { CitizenInfoSchema } from "@/lib/schema";
+import { HeirCertificateSchema } from "@/lib/schema";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { z } from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import CitizenInfoApplicationPreview from "@/components/citizen-info-application-preview";
+import HeirCertificateApplicationPreview from "@/components/heir-certificate-application-preview";
 
-type CitizenInfo = z.infer<typeof CitizenInfoSchema>;
+type HeirInfo = z.infer<typeof HeirCertificateSchema>;
 
 export default function ApplicationPreviewPage() {
-  const [data, setData] = useState<CitizenInfo | null>(null);
+  const [data, setData] = useState<HeirInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -24,7 +24,7 @@ export default function ApplicationPreviewPage() {
         throw new Error("আবেদনপত্র পাওয়া যায়নি। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
       }
       const parsedData = JSON.parse(dataString);
-      const validatedData = CitizenInfoSchema.parse(parsedData);
+      const validatedData = HeirCertificateSchema.parse(parsedData);
       setData(validatedData);
     } catch (e: any) {
       console.error("Error parsing data from sessionStorage:", e);
@@ -69,7 +69,7 @@ export default function ApplicationPreviewPage() {
     if (data) {
       return (
         <div id="printable-area">
-          <CitizenInfoApplicationPreview data={data} />
+          <HeirCertificateApplicationPreview data={data} />
         </div>
       );
     }
