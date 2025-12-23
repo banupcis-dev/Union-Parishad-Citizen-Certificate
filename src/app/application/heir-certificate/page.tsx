@@ -33,14 +33,14 @@ export default function HeirCertificatePage() {
       console.log("Form Data:", dataWithId);
 
       // Save data to sessionStorage
-      sessionStorage.setItem('citizenInfoData', JSON.stringify(dataWithId));
+      sessionStorage.setItem('heirCertificateData', JSON.stringify(dataWithId));
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
         description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
       });
 
-      router.push(`/citizen-info/application-preview`);
+      router.push(`/application/heir-certificate/application-preview`);
 
     } catch (error) {
       console.error("Submission error:", error);

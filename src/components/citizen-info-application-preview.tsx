@@ -207,4 +207,3 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
     </div>
   );
 }
-

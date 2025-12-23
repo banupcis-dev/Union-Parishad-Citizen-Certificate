@@ -4,16 +4,16 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Printer, TriangleAlert } from "lucide-react";
-import { HeirCertificateSchema } from "@/lib/schema";
+import { CitizenInfoSchema } from "@/lib/schema";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { z } from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import HeirCertificateApplicationPreview from "@/components/heir-certificate-application-preview";
+import CitizenInfoApplicationPreview from "@/components/citizen-info-application-preview";
 
-type HeirInfo = z.infer<typeof HeirCertificateSchema>;
+type CitizenInfo = z.infer<typeof CitizenInfoSchema>;
 
 export default function ApplicationPreviewPage() {
-  const [data, setData] = useState<HeirInfo | null>(null);
+  const [data, setData] = useState<CitizenInfo | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -24,11 +24,12 @@ export default function ApplicationPreviewPage() {
         throw new Error("আবেদনপত্র পাওয়া যায়নি। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
       }
       const parsedData = JSON.parse(dataString);
-      const validatedData = HeirCertificateSchema.parse(parsedData);
+      const validatedData = CitizenInfoSchema.parse(parsedData);
       setData(validatedData);
     } catch (e: any) {
       console.error("Error parsing data from sessionStorage:", e);
       if (e instanceof z.ZodError) {
+        console.error(e.errors);
         setError("তথ্যের বিন্যাস সঠিক নয়। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
       } else {
         setError(e.message || "তথ্য প্রক্রিয়াকরণে একটি সমস্যা হয়েছে।");
@@ -69,7 +70,7 @@ export default function ApplicationPreviewPage() {
     if (data) {
       return (
         <div id="printable-area">
-          <HeirCertificateApplicationPreview data={data} />
+          <CitizenInfoApplicationPreview data={data} />
         </div>
       );
     }
@@ -99,5 +100,3 @@ export default function ApplicationPreviewPage() {
     </main>
   );
 }
-
-    

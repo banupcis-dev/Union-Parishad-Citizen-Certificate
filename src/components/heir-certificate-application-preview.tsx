@@ -3,11 +3,11 @@
 
 import type { z } from 'zod';
 import Image from 'next/image';
-import { ApplicationSchema, type AddressSchema as AddressSchemaType } from '@/lib/schema';
+import { HeirCertificateSchema, type AddressSchema as AddressSchemaType } from '@/lib/schema';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { divisions } from '@/lib/address-data';
 
-type ApplicationData = z.infer<typeof ApplicationSchema>;
+type ApplicationData = z.infer<typeof HeirCertificateSchema>;
 
 interface PreviewProps {
   data: ApplicationData;
