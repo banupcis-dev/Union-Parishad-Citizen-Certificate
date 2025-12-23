@@ -549,8 +549,73 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
                     <FormField control={form.control} name="dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
                     </div>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <FormField control={form.control} name="profession" render={({ field }) => ( <FormItem><FormLabel>পেশা</FormLabel><FormControl><Input placeholder="পেশা" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                    <FormField control={form.control} name="education" render={({ field }) => ( <FormItem><FormLabel>শিক্ষাগত যোগ্যতা</FormLabel><FormControl><Input placeholder="শিক্ষাগত যোগ্যতা" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                    <FormField
+                        control={form.control}
+                        name="profession"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>পেশা</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger>
+                                    <SelectValue placeholder="পেশা নির্বাচন করুন" />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="ছাত্র / ছাত্রী">ছাত্র / ছাত্রী</SelectItem>
+                                    <SelectItem value="শিক্ষক">শিক্ষক</SelectItem>
+                                    <SelectItem value="ডাক্তার">ডাক্তার</SelectItem>
+                                    <SelectItem value="প্রকৌশলী">প্রকৌশলী</SelectItem>
+                                    <SelectItem value="আইনজীবী">আইনজীবী</SelectItem>
+                                    <SelectItem value="সাংবাদিক">সাংবাদিক</SelectItem>
+                                    <SelectItem value="চালক">চালক</SelectItem>
+                                    <SelectItem value="গৃহিণী">গৃহিণী</SelectItem>
+                                    <SelectItem value="কৃষক">কৃষক</SelectItem>
+                                    <SelectItem value="ব্যবসা">ব্যবসা</SelectItem>
+                                    <SelectItem value="চাকুরীজীবী">চাকুরীজীবী</SelectItem>
+                                    <SelectItem value="দিনমজুর">দিনমজুর</SelectItem>
+                                    <SelectItem value="প্রবাসী">প্রবাসী</SelectItem>
+                                    <SelectItem value="কামার">কামার</SelectItem>
+                                    <SelectItem value="কুমার">কুমার</SelectItem>
+                                    <SelectItem value="তাঁতি">তাঁতি</SelectItem>
+                                    <SelectItem value="জেলে">জেলে</SelectItem>
+                                    <SelectItem value="অন্যান্য">অন্যান্য</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                     <FormField
+                        control={form.control}
+                        name="education"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>শিক্ষাগত যোগ্যতা</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                                <SelectTrigger>
+                                <SelectValue placeholder="শিক্ষাগত যোগ্যতা নির্বাচন করুন" />
+                                </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="প্রাথমিক শিক্ষা সমাপনী (PSC)/ইবতেদায়ী">প্রাথমিক শিক্ষা সমাপনী (PSC)/ইবতেদায়ী</SelectItem>
+                                <SelectItem value="জুনিয়র স্কুল সার্টিফিকেট (JSC)/জুনিয়র দাখিল সার্টিফিকেট (JDC)">জুনিয়র স্কুল সার্টিফিকেট (JSC)/জুনিয়র দাখিল সার্টিফিকেট (JDC)</SelectItem>
+                                <SelectItem value="মাধ্যমিক স্কুল সার্টিফিকেট (SSC)/দাখিল">মাধ্যমিক স্কুল সার্টিফিকেট (SSC)/দাখিল</SelectItem>
+                                <SelectItem value="উচ্চ মাধ্যমিক সার্টিফিকেট (HSC)/আলিম">উচ্চ মাধ্যমিক সার্টিফিকেট (HSC)/আলিম</SelectItem>
+                                <SelectItem value="ডিপ্লোমা">ডিপ্লোমা</SelectItem>
+                                <SelectItem value="স্নাতক (পাস)">স্নাতক (পাস)</SelectItem>
+                                <SelectItem value="স্নাতক (সম্মান)">স্নাতক (সম্মান)</SelectItem>
+                                <SelectItem value="ফাজিল">ফাজিল</SelectItem>
+                                <SelectItem value="স্নাতকোত্তর">স্নাতকোত্তর</SelectItem>
+                                <SelectItem value="কামিল">কামিল</SelectItem>
+                                <SelectItem value="ডক্টরেট (PhD)">ডক্টরেট (PhD)</SelectItem>
+                            </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
                     </div>
                     <FormField control={form.control} name="resident_type" render={({ field }) => ( <FormItem><FormLabel>বাসিন্দা</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="বাসিন্দা নির্বাচন করুন" /></SelectTrigger></FormControl><SelectContent><SelectItem value="স্থায়ী">স্থায়ী</SelectItem><SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
                 </div>
@@ -694,5 +759,3 @@ export default function ApplicationForm({ onSubmit, onAddressChange }: Applicati
     </Form>
   );
 }
-
-    
