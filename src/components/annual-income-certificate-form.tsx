@@ -485,7 +485,7 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
         {step === 1 && (
             <>
                 <div className="space-y-4 rounded-lg border p-6">
-                    <SectionTitle title="আবেদনকারীর পরিচিতি ও আয়ের তথ্য" />
+                    <SectionTitle title="আয়কারীর পরিচিতি তথ্য" />
                     <FormField
                         control={form.control}
                         name="photo"
