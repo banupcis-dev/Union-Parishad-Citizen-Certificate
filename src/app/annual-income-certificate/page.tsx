@@ -7,7 +7,6 @@ import { useState } from "react";
 import type { z } from "zod";
 import { AnnualIncomeCertificateSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { AddressInfo } from "@/lib/types";
 
 type ApplicationFormValues = z.infer<typeof AnnualIncomeCertificateSchema>;
