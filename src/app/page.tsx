@@ -28,6 +28,9 @@ export default function Home() {
            <Button asChild>
             <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদের জন্য আবেদন করুন</Link>
           </Button>
+           <Button asChild>
+            <Link href="/married-certificate">বিবাহিত সনদের জন্য আবেদন করুন</Link>
+          </Button>
            <Button asChild variant="outline">
             <Link href="/border-styles">বর্ডারের নমুনা দেখুন</Link>
           </Button>
