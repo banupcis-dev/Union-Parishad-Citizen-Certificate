@@ -67,11 +67,7 @@ export default function ApplicationPreviewPage() {
     }
 
     if (data) {
-      return (
-        <div id="printable-area">
-          <SameNameApplicationPreview data={data} />
-        </div>
-      );
+      return <SameNameApplicationPreview data={data} />;
     }
 
     return null;
@@ -91,10 +87,12 @@ export default function ApplicationPreviewPage() {
             আবেদনপত্র প্রিন্ট করুন
           </Button>
         </div>
-        <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8 print-card">
+        <div className="rounded-xl border bg-card p-4 shadow-lg sm:p-8 print-card" id="printable-area">
           {renderContent()}
         </div>
       </div>
     </main>
   );
 }
+
+    
