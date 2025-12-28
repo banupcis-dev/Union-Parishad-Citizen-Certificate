@@ -163,7 +163,7 @@ export default function MarriedCertificateApplicationPreview({ data }: PreviewPr
              <InfoRow label="পিতার জাতীয়তা" value={`${data.father_nationality_bn} / ${data.father_nationality_en}`} />
              <InfoRow label="মাতার নাম" value={`${data.mother_name_bn} (${data.mother_name_en})`} />
              <InfoRow label="মাতার জাতীয়তা" value={`${data.mother_nationality_bn} / ${data.mother_nationality_en}`} />
-             {data.spouse_name_bn && <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.spouse_name_bn} (${data.spouse_name_en})`} />}
+             <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.spouse_name_bn} (${data.spouse_name_en})`} />
              {data.spouse_nationality && <InfoRow label="স্বামী/স্ত্রীর জাতীয়তা" value={data.spouse_nationality} />}
         </div>
         

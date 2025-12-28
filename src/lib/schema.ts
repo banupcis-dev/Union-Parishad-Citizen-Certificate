@@ -293,8 +293,9 @@ export const MarriedCertificateSchema = z.object({
   mother_nationality_bn: z.string().optional(),
   mother_nationality_en: z.string().optional(),
 
-  spouse_nid: z.string().optional(),
-  spouse_dob: z.string().optional(),
+  is_married: z.boolean().default(true),
+  spouse_nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  spouse_dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
   spouse_name_bn: z.string().min(1, "স্বামী/স্ত্রীর নাম (বাংলায়) আবশ্যক"),
   spouse_name_en: z.string().min(1, "Spouse's Name (in English) is required"),
   spouse_nationality: z.string().optional(),
@@ -390,6 +391,7 @@ export const MedicalCertificateSchema = z.object({
 });
 
 export const SingleMarriedCertificateSchema = z.object({
+    application_id: z.string().optional(),
     photo: z.string().min(1, 'ছবি আবশ্যক'),
     name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
     name_en: z.string().min(1, "Name (in English) is required"),
