@@ -162,9 +162,9 @@ export default function AnnualIncomeCertificateApplicationPreview({ data }: Prev
         <div className="mt-6">
              <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">পিতা ও মাতার তথ্য</h2>
              <InfoRow label="পিতার নাম" value={`${data.father_name_bn} (${data.father_name_en})`} />
-              <InfoRow label="পিতার জাতীয়তা" value={data.father_nationality_bn} />
+             <InfoRow label="পিতার জাতীয়তা" value={`${data.father_nationality_bn} / ${data.father_nationality_en}`} />
              <InfoRow label="মাতার নাম" value={`${data.mother_name_bn} (${data.mother_name_en})`} />
-             <InfoRow label="মাতার জাতীয়তা" value={data.mother_nationality_bn} />
+             <InfoRow label="মাতার জাতীয়তা" value={`${data.mother_nationality_bn} / ${data.mother_nationality_en}`} />
         </div>
         
          <div className="mt-6">

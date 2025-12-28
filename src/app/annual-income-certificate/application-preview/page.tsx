@@ -26,7 +26,8 @@ export default function ApplicationPreviewPage() {
       const parsedData = JSON.parse(dataString);
       const validatedData = AnnualIncomeCertificateSchema.parse(parsedData);
       setData(validatedData);
-    } catch (e: any)      if (e instanceof z.ZodError) {
+    } catch (e: any) {
+      if (e instanceof z.ZodError) {
         console.error("Zod Errors:", e.errors);
         setError("তথ্যের বিন্যাস সঠিক নয়। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
       } else {
