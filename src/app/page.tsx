@@ -19,9 +19,6 @@ export default function Home() {
            <Button asChild>
             <Link href="/character-certificate">চারিত্রিক সনদের জন্য আবেদন করুন</Link>
           </Button>
-           <Button asChild>
-            <Link href="/application/heir-certificate">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
-          </Button>
           <Button asChild>
             <Link href="/family-certificate">পারিবারিক সনদের জন্য আবেদন করুন</Link>
           </Button>
@@ -53,5 +50,6 @@ export default function Home() {
 }
 
     
+
 
 

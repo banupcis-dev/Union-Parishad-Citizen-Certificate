@@ -158,7 +158,6 @@ export default function DashboardPage() {
           <div id="citizenMenu" style={{ display: 'none', marginLeft: '15px' }}>
             <Link href="/citizen-info">নাগরিক সনদ</Link>
             <Link href="/character-certificate">চারিত্রিক সনদ</Link>
-            <Link href="/application/heir-certificate">ওয়ারিশ সনদ</Link>
             <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
             <Link href="/married-certificate">বিবাহিত সনদ</Link>
             <Link href="/unmarried-certificate">অবিবাহিত সনদ</Link>
