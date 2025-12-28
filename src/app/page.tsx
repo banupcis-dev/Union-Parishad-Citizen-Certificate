@@ -32,6 +32,9 @@ export default function Home() {
             <Link href="/married-certificate">বিবাহিত সনদের জন্য আবেদন করুন</Link>
           </Button>
            <Button asChild>
+            <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদের জন্য আবেদন করুন</Link>
+          </Button>
+           <Button asChild>
             <Link href="/unmarried-certificate">অবিবাহিত সনদের জন্য আবেদন করুন</Link>
           </Button>
            <Button asChild variant="outline">
@@ -50,4 +53,5 @@ export default function Home() {
 }
 
     
+
 

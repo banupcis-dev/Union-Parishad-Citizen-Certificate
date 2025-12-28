@@ -52,6 +52,7 @@ const AddressFields = ({
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
   const selectedUpazila = form.watch(`${fieldName}.upazila`);
+  const selectedUnion = form.watch(`${fieldName}.union`);
 
   const districts = divisions.find(d => d.name_en === selectedDivision)?.districts || [];
   const upazilas = districts.find(d => d.name_en === selectedDistrict)?.upazilas || [];
@@ -61,16 +62,23 @@ const AddressFields = ({
     if(selectedDivision) form.setValue(`${fieldName}.district`, '', { shouldValidate: false });
     if(selectedDivision) form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
     if(selectedDivision) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+     if(selectedDivision) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
   }, [selectedDivision, fieldName, form]);
 
   useEffect(() => {
     if(selectedDistrict) form.setValue(`${fieldName}.upazila`, '', { shouldValidate: false });
     if(selectedDistrict) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+    if(selectedDistrict) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
   }, [selectedDistrict, fieldName, form]);
 
   useEffect(() => {
     if(selectedUpazila) form.setValue(`${fieldName}.union`, '', { shouldValidate: false });
+     if(selectedUpazila) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
   }, [selectedUpazila, fieldName, form]);
+  
+  useEffect(() => {
+    if(selectedUnion) form.setValue(`${fieldName}.ward`, '', { shouldValidate: false });
+  }, [selectedUnion, fieldName, form]);
 
 
   return (

@@ -141,9 +141,9 @@ export const UnmarriedCertificateSchema = z.object({
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
   resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  education: z.string().min(1, 'শিক্ষাগত যোগ্যতা আবশ্যক'),
-  religion: z.string().min(1, 'ধর্ম আবশ্যক'),
-  profession: z.string().min(1, 'পেশা আবশ্যক'),
+  education: z.string().min(1, "শিক্ষাগত যোগ্যতা আবশ্যক"),
+  religion: z.string().min(1, "ধর্ম আবশ্যক"),
+  profession: z.string().min(1, "পেশা আবশ্যক"),
   
   father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
   father_name_en: z.string().min(1, "Father's Name (in English) is required"),

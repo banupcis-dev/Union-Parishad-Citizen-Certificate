@@ -162,6 +162,7 @@ export default function DashboardPage() {
             <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
             <Link href="/married-certificate">বিবাহিত সনদ</Link>
             <Link href="/unmarried-certificate">অবিবাহিত সনদ</Link>
+            <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদ</Link>
             <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
             <Link href="/same-name-certificate">একই নামের সনদ</Link>
             <Link href="#">নাগরিক তথ্য</Link>
