@@ -487,3 +487,5 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
 export const ApplicationSchema = CitizenInfoSchema.extend({});
 
     
+
+    
