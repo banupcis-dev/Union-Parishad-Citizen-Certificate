@@ -88,6 +88,10 @@ const AddressFields = ({
                 </FormControl>
                 <SelectContent>
                     <SelectItem value="Bangladesh">বাংলাদেশ / Bangladesh</SelectItem>
+                    <SelectItem value="India">ভারত / India</SelectItem>
+                    <SelectItem value="Pakistan">পাকিস্তান / Pakistan</SelectItem>
+                    <SelectItem value="Nepal">নেপাল / Nepal</SelectItem>
+                    <SelectItem value="Bhutan">ভূটান / Bhutan</SelectItem>
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -808,7 +812,7 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
               <div className="space-y-1 leading-none">
                 <FormLabel>আবেদনকারীর প্রত্যয়ন / Applicant's Declaration</FormLabel>
                  <FormDescription>
-                 আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক। আমার জানামতে তিনি পুনরায় বিবাহ করেন নাই। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব।
+                 আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক এবং আমার জানামতে তিনি পুনরায় বিবাহ করেন নাই। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব।
                 </FormDescription>
                 <FormMessage />
               </div>

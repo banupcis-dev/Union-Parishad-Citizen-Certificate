@@ -125,6 +125,10 @@ const AddressFields = ({
                 </FormControl>
                 <SelectContent>
                     <SelectItem value="Bangladesh">বাংলাদেশ / Bangladesh</SelectItem>
+                    <SelectItem value="India">ভারত / India</SelectItem>
+                    <SelectItem value="Pakistan">পাকিস্তান / Pakistan</SelectItem>
+                    <SelectItem value="Nepal">নেপাল / Nepal</SelectItem>
+                    <SelectItem value="Bhutan">ভূটান / Bhutan</SelectItem>
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -659,7 +663,7 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
                         </FormItem>
                     )}
                     />
-                </div>
+                 </div>
                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                      <FormField
                         control={form.control}

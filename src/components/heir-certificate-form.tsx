@@ -76,6 +76,7 @@ const AddressFields = ({
          onAddressChange({
             ward: selectedWard,
             union: unionData.name_en,
+            union_bn: unionData.name_bn,
             upazila: upazilaData.name_bn,
             district: districtData.name_bn,
          });
@@ -116,6 +117,10 @@ const AddressFields = ({
                 </FormControl>
                 <SelectContent>
                     <SelectItem value="Bangladesh">বাংলাদেশ / Bangladesh</SelectItem>
+                    <SelectItem value="India">ভারত / India</SelectItem>
+                    <SelectItem value="Pakistan">পাকিস্তান / Pakistan</SelectItem>
+                    <SelectItem value="Nepal">নেপাল / Nepal</SelectItem>
+                    <SelectItem value="Bhutan">ভূটান / Bhutan</SelectItem>
                 </SelectContent>
             </Select>
             <FormMessage />
@@ -373,7 +378,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: Appli
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_current_same_as_permanent: false,
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
-      heirs: [{ serial_no: '১', name: '', name_en: '', nid: '', dob: '', relation: '', relation_en: '', comment: 'জীবিত' }],
+      heirs: [{ serial_no: '১', name: "", name_en: '', nid: '', dob: '', relation: '', relation_en: '', comment: 'জীবিত' }],
       declaration: false,
       applicant_relation: '',
       applicant_nid: '',
