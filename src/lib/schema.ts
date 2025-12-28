@@ -251,6 +251,7 @@ export const AnnualIncomeCertificateSchema = z.object({
   }),
   applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম ও স্বাক্ষর আবশ্যক"),
   date: z.string().optional(),
+  verifier_name: z.string().optional(),
 });
 
 export const MarriedCertificateSchema = z.object({
