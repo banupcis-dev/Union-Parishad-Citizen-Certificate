@@ -141,9 +141,9 @@ export const UnmarriedCertificateSchema = z.object({
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
   resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  education: z.string().optional(),
-  religion: z.string().optional(),
-  profession: z.string().optional(),
+  education: z.string().min(1, 'শিক্ষাগত যোগ্যতা আবশ্যক'),
+  religion: z.string().min(1, 'ধর্ম আবশ্যক'),
+  profession: z.string().min(1, 'পেশা আবশ্যক'),
   
   father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
   father_name_en: z.string().min(1, "Father's Name (in English) is required"),
@@ -152,9 +152,6 @@ export const UnmarriedCertificateSchema = z.object({
   mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
   mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
-  
-  spouse_name_bn: z.string().optional(),
-  spouse_name_en: z.string().optional(),
 
   nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
