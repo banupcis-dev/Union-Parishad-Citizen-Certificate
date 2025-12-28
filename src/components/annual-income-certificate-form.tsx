@@ -33,6 +33,7 @@ import { divisions } from "@/lib/address-data";
 import { AddressInfo } from "@/lib/types";
 import { Progress } from "./ui/progress";
 import { useToast } from "@/hooks/use-toast";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 
 type ApplicationFormValues = z.infer<typeof AnnualIncomeCertificateSchema>;
 
@@ -386,12 +387,19 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
       resident_type: "",
       nationality_bn: "বাংলাদেশী",
       nationality_en: "Bangladeshi",
-      annual_income: "",
+      income_amount: "",
+      income_type: "বার্ষিক",
       income_source: "",
       father_name_bn: "",
       father_name_en: "",
+      father_nid: "",
+      father_nationality_bn: "বাংলাদেশী",
+      father_nationality_en: "Bangladeshi",
       mother_name_bn: "",
       mother_name_en: "",
+      mother_nid: "",
+      mother_nationality_bn: "বাংলাদেশী",
+      mother_nationality_en: "Bangladeshi",
       birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_permanent_same_as_birth: false,
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
@@ -442,9 +450,9 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
   const nextStep = async () => {
     let fieldsToValidate: (keyof ApplicationFormValues)[] = [];
     if (step === 1) {
-      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nid', 'dob', 'gender', 'resident_type', 'annual_income', 'income_source', 'birth_address'];
+      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nid', 'dob', 'gender', 'resident_type', 'income_amount', 'income_source', 'birth_address', 'income_type'];
     } else if (step === 2) {
-      fieldsToValidate = ['father_name_bn', 'father_name_en', 'mother_name_bn', 'mother_name_en'];
+      fieldsToValidate = ['father_name_bn', 'father_name_en', 'mother_name_bn', 'mother_name_en', 'father_nationality_bn', 'father_nationality_en', 'mother_nationality_bn', 'mother_nationality_en'];
     } else if (step === 3) {
       fieldsToValidate = ['permanent_address', 'current_address'];
     }
@@ -569,13 +577,13 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
                     />
                     <FormField control={form.control} name="resident_type" render={({ field }) => ( <FormItem><FormLabel>বাসিন্দা</FormLabel><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="বাসিন্দা নির্বাচন করুন" /></SelectTrigger></FormControl><SelectContent><SelectItem value="স্থায়ী">স্থায়ী</SelectItem><SelectItem value="অস্থায়ী">অস্থায়ী</SelectItem></SelectContent></Select><FormMessage /></FormItem>)} />
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <FormField
                         control={form.control}
-                        name="annual_income"
+                        name="income_amount"
                         render={({ field }) => (
                         <FormItem>
-                            <FormLabel>বার্ষিক আয় (টাকায়)</FormLabel>
+                            <FormLabel>আয়ের পরিমাণ (টাকায়)</FormLabel>
                             <FormControl>
                             <Input type="number" placeholder="যেমন: ৩০০০০০" {...field} />
                             </FormControl>
@@ -583,20 +591,50 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
                         </FormItem>
                         )}
                     />
-                    <FormField
+                     <FormField
                         control={form.control}
-                        name="income_source"
+                        name="income_type"
                         render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>আয়ের উৎস</FormLabel>
+                            <FormItem className="space-y-3">
+                            <FormLabel>আয়ের ধরণ</FormLabel>
                             <FormControl>
-                            <Input placeholder="যেমন: কৃষি, ব্যবসা, চাকরি" {...field} />
+                                <RadioGroup
+                                onValueChange={field.onChange}
+                                defaultValue={field.value}
+                                className="flex flex-row space-x-4"
+                                >
+                                <FormItem className="flex items-center space-x-2 space-y-0">
+                                    <FormControl>
+                                    <RadioGroupItem value="বার্ষিক" />
+                                    </FormControl>
+                                    <FormLabel className="font-normal">বার্ষিক</FormLabel>
+                                </FormItem>
+                                <FormItem className="flex items-center space-x-2 space-y-0">
+                                    <FormControl>
+                                    <RadioGroupItem value="মাসিক" />
+                                    </FormControl>
+                                    <FormLabel className="font-normal">মাসিক</FormLabel>
+                                </FormItem>
+                                </RadioGroup>
                             </FormControl>
                             <FormMessage />
-                        </FormItem>
+                            </FormItem>
                         )}
-                    />
+                        />
                 </div>
+                <FormField
+                    control={form.control}
+                    name="income_source"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>আয়ের উৎস</FormLabel>
+                        <FormControl>
+                        <Input placeholder="যেমন: কৃষি, ব্যবসা, চাকরি" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
             </div>
              <div className="space-y-4 rounded-lg border p-6">
                 <SectionTitle title="জন্ম স্থানের ঠিকানা" />
@@ -608,13 +646,21 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
         {step === 2 && (
             <div className="space-y-4 rounded-lg border p-6">
                 <SectionTitle title="পিতা ও মাতার তথ্য" />
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="father_nid" render={({ field }) => (<FormItem><FormLabel>পিতার ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর (ঐচ্ছিক)</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
                     <FormField control={form.control} name="father_name_bn" render={({ field }) => (<FormItem><FormLabel>পিতার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার পিতার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                    <FormField control={form.control} name="father_name_en" render={({ field }) => (<FormItem><FormLabel>Father's Name (in English)</FormLabel><FormControl><Input placeholder="Father's full name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="father_name_en" render={({ field }) => (<FormItem><FormLabel>Father's Name (in English)</FormLabel><FormControl><Input placeholder="Father's full name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                     <FormField control={form.control} name="father_nationality_bn" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <FormField control={form.control} name="mother_nid" render={({ field }) => (<FormItem><FormLabel>মাতার ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর (ঐচ্ছিক)</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
                     <FormField control={form.control} name="mother_name_bn" render={({ field }) => (<FormItem><FormLabel>মাতার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার মাতার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                </div>
+                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <FormField control={form.control} name="mother_name_en" render={({ field }) => (<FormItem><FormLabel>Mother's Name (in English)</FormLabel><FormControl><Input placeholder="Mother's full name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                     <FormField control={form.control} name="mother_nationality_bn" render={({ field }) => (<FormItem><FormLabel>মাতার জাতীয়তা (বাংলায়)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>)} />
                 </div>
             </div>
         )}

@@ -229,16 +229,25 @@ export const AnnualIncomeCertificateSchema = z.object({
   nationality_bn: z.string().min(1, 'জাতীয়তা (বাংলায়) আবশ্যক'),
   nationality_en: z.string().min(1, 'Nationality (in English) is required').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
   
-  annual_income: z.string().min(1, "বার্ষিক আয় আবশ্যক"),
+  income_amount: z.string().min(1, "আয়ের পরিমাণ আবশ্যক"),
+  income_type: z.enum(["মাসিক", "বার্ষিক"], {
+    errorMap: () => ({ message: "আয়ের ধরণ নির্বাচন করুন" }),
+  }),
   income_source: z.string().min(1, "আয়ের উৎস আবশ্যক"),
 
   birth_address: AddressSchema,
   
+  father_nid: z.string().optional(),
   father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
   father_name_en: z.string().min(1, "Father's Name (in English) is required"),
+  father_nationality_bn: z.string().min(1, "পিতার জাতীয়তা (বাংলায়) আবশ্যক"),
+  father_nationality_en: z.string().min(1, "Father's Nationality (in English) is required"),
   
+  mother_nid: z.string().optional(),
   mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
+  mother_nationality_bn: z.string().min(1, "মাতার জাতীয়তা (বাংলায়) আবশ্যক"),
+  mother_nationality_en: z.string().min(1, "Mother's Nationality (in English) is required"),
 
   is_permanent_same_as_birth: z.boolean().default(false),
   permanent_address: AddressSchema,
