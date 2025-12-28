@@ -484,6 +484,12 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
     setStep(step - 1);
   };
 
+  const handleNationalityChange = (value: string, fieldName: "father_nationality" | "mother_nationality") => {
+    const [bn, en] = value.split('/');
+    form.setValue(`${fieldName}_bn`, bn, { shouldValidate: true });
+    form.setValue(`${fieldName}_en`, en, { shouldValidate: true });
+  }
+
   return (
     <Form {...form}>
        <div className="mb-8">
@@ -665,8 +671,29 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
                 <FormField control={form.control} name="father_dob" render={({ field }) => (<FormItem><FormLabel>পিতার জন্ম তারিখ (ঐচ্ছিক)</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="father_name_bn" render={({ field }) => (<FormItem><FormLabel>পিতার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার পিতার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="father_name_en" render={({ field }) => (<FormItem><FormLabel>Father's Name (in English)</FormLabel><FormControl><Input placeholder="Father's full name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="father_nationality_bn" render={({ field }) => (<FormItem><FormLabel>পিতার জাতীয়তা (বাংলায়) (ঐচ্ছিক)</FormLabel><FormControl><Input placeholder="পিতার জাতীয়তা" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="father_nationality_en" render={({ field }) => (<FormItem><FormLabel>Father's Nationality (in English) (Optional)</FormLabel><FormControl><Input placeholder="Father's nationality" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField
+                    control={form.control}
+                    name="father_nationality_bn"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>পিতার জাতীয়তা (ঐচ্ছিক)</FormLabel>
+                        <Select onValueChange={(value) => handleNationalityChange(value, 'father_nationality')} defaultValue={`${field.value}/${form.getValues('father_nationality_en')}`}>
+                            <FormControl>
+                                <SelectTrigger><SelectValue placeholder="জাতীয়তা নির্বাচন করুন" /></SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="বাংলাদেশী/Bangladeshi">বাংলাদেশী/Bangladeshi</SelectItem>
+                                <SelectItem value="ভারতীয়/Indian">ভারতীয়/Indian</SelectItem>
+                                <SelectItem value="পাকিস্তানি/Pakistani">পাকিস্তানি/Pakistani</SelectItem>
+                                <SelectItem value="নেপালি/Nepalese">নেপালি/Nepalese</SelectItem>
+                                <SelectItem value="ভূটানি/Bhutanese">ভূটানি/Bhutanese</SelectItem>
+                                <SelectItem value="অন্যান্য/Other">অন্যান্য/Other</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
               </div>
 
               {/* Mother's Info */}
@@ -676,8 +703,29 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
                 <FormField control={form.control} name="mother_dob" render={({ field }) => (<FormItem><FormLabel>মাতার জন্ম তারিখ (ঐচ্ছিক)</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="mother_name_bn" render={({ field }) => (<FormItem><FormLabel>মাতার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার মাতার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
                 <FormField control={form.control} name="mother_name_en" render={({ field }) => (<FormItem><FormLabel>Mother's Name (in English)</FormLabel><FormControl><Input placeholder="Mother's full name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="mother_nationality_bn" render={({ field }) => (<FormItem><FormLabel>মাতার জাতীয়তা (বাংলায়) (ঐচ্ছিক)</FormLabel><FormControl><Input placeholder="মাতার জাতীয়তা" {...field} /></FormControl><FormMessage /></FormItem>)} />
-                <FormField control={form.control} name="mother_nationality_en" render={({ field }) => (<FormItem><FormLabel>Mother's Nationality (in English) (Optional)</FormLabel><FormControl><Input placeholder="Mother's nationality" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                 <FormField
+                    control={form.control}
+                    name="mother_nationality_bn"
+                    render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>মাতার জাতীয়তা (ঐচ্ছিক)</FormLabel>
+                         <Select onValueChange={(value) => handleNationalityChange(value, 'mother_nationality')} defaultValue={`${field.value}/${form.getValues('mother_nationality_en')}`}>
+                            <FormControl>
+                                <SelectTrigger><SelectValue placeholder="জাতীয়তা নির্বাচন করুন" /></SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                                <SelectItem value="বাংলাদেশী/Bangladeshi">বাংলাদেশী/Bangladeshi</SelectItem>
+                                <SelectItem value="ভারতীয়/Indian">ভারতীয়/Indian</SelectItem>
+                                <SelectItem value="পাকিস্তানি/Pakistani">পাকিস্তানি/Pakistani</SelectItem>
+                                <SelectItem value="নেপালি/Nepalese">নেপালি/Nepalese</SelectItem>
+                                <SelectItem value="ভূটানি/Bhutanese">ভূটানি/Bhutanese</SelectItem>
+                                <SelectItem value="অন্যান্য/Other">অন্যান্য/Other</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <FormMessage />
+                    </FormItem>
+                    )}
+                />
               </div>
             </div>
              <Separator className="my-6" />
