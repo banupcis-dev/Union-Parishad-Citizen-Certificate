@@ -247,6 +247,12 @@ export const AnnualIncomeCertificateSchema = z.object({
   mother_nationality_bn: z.string().min(1, "মাতার জাতীয়তা (বাংলায়) আবশ্যক"),
   mother_nationality_en: z.string().min(1, "Mother's Nationality (in English) is required"),
 
+  spouse_nid: z.string().optional(),
+  spouse_dob: z.string().optional(),
+  spouse_name_bn: z.string().optional(),
+  spouse_name_en: z.string().optional(),
+  spouse_nationality: z.string().optional(),
+  
   birth_address: AddressSchema,
   is_permanent_same_as_birth: z.boolean().default(false),
   permanent_address: AddressSchema,

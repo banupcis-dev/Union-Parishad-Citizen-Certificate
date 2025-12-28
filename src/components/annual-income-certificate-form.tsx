@@ -401,6 +401,11 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
       mother_dob: "",
       mother_nationality_bn: "বাংলাদেশী",
       mother_nationality_en: "Bangladeshi",
+      spouse_nid: "",
+      spouse_dob: "",
+      spouse_name_bn: "",
+      spouse_name_en: "",
+      spouse_nationality: "বাংলাদেশী",
       birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       is_permanent_same_as_birth: false,
       permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
@@ -670,6 +675,19 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
                 <FormField control={form.control} name="mother_nationality_en" render={({ field }) => (<FormItem><FormLabel>Mother's Nationality (in English)</FormLabel><FormControl><Input placeholder="Mother's nationality" {...field} /></FormControl><FormMessage /></FormItem>)} />
               </div>
             </div>
+             <Separator className="my-6" />
+
+              <h3 className="font-medium text-lg">বিবাহিত হলে স্বামী/স্ত্রীর তথ্য (ঐচ্ছিক)</h3>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <FormField control={form.control} name="spouse_nid" render={({ field }) => (<FormItem><FormLabel>স্বামী/স্ত্রীর ১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem>)} />
+                <FormField control={form.control} name="spouse_dob" render={({ field }) => (<FormItem><FormLabel>স্বামী/স্ত্রীর জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem>)} />
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <FormField control={form.control} name="spouse_name_bn" render={({ field }) => (<FormItem><FormLabel>স্বামীর/স্ত্রীর নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার স্বামী/স্ত্রীর নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
+                  <FormField control={form.control} name="spouse_name_en" render={({ field }) => (<FormItem><FormLabel>Spouse's Name (in English)</FormLabel><FormControl><Input placeholder="Spouse's full name in English" {...field} /></FormControl><FormMessage /></FormItem>)} />
+              </div>
+               <FormField control={form.control} name="spouse_nationality" render={({ field }) => (<FormItem><FormLabel>স্বামী/স্ত্রীর জাতীয়তা</FormLabel><FormControl><Input placeholder="স্বামী/স্ত্রীর জাতীয়তা" {...field} /></FormControl><FormMessage /></FormItem>)} />
           </div>
         )}
 
