@@ -180,9 +180,9 @@ export const CharacterCertificateSchema = z.object({
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
   resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  education: z.string().optional(),
-  religion: z.string().optional(),
-  profession: z.string().optional(),
+  education: z.string().min(1, "শিক্ষাগত যোগ্যতা আবশ্যক"),
+  religion: z.string().min(1, "ধর্ম আবশ্যক"),
+  profession: z.string().min(1, "পেশা আবশ্যক"),
   
   father_nid: z.string().optional(),
   father_dob: z.string().optional(),
@@ -437,9 +437,9 @@ export const FamilyCertificateSchema = z.object({
   gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
   resident_type: z.string().min(1, 'বাসিন্দা নির্বাচন করুন'),
   applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  education: z.string().optional(),
-  religion: z.string().optional(),
-  profession: z.string().optional(),
+  education: z.string().min(1, "শিক্ষাগত যোগ্যতা আবশ্যক"),
+  religion: z.string().min(1, "ধর্ম আবশ্যক"),
+  profession: z.string().min(1, "পেশা আবশ্যক"),
   
   father_nid: z.string().optional(),
   father_dob: z.string().optional(),
@@ -486,6 +486,7 @@ export const TradeLicenseSchema = CharacterCertificateSchema.extend({
 
 export const ApplicationSchema = CitizenInfoSchema.extend({});
 
-    
-
-    
+export const DisabilityCertificateSchema = CharacterCertificateSchema.extend({
+    disability_type: z.string().min(1, "প্রতিবন্ধকতার ধরন আবশ্যক"),
+    disability_degree: z.string().min(1, "প্রতিবন্ধকতার মাত্রা আবশ্যক"),
+});
