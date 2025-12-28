@@ -133,17 +133,24 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
       <main>
         <div className="flex justify-between items-start mb-6">
             <p className="text-sm">আবেদন আইডি: <span className="font-bold">{data.application_id}</span></p>
-            <p className="text-sm">তারিখ: {new Date().toLocaleDateString('bn-BD')}</p>
+            <p className="text-sm">তারিখ: {new Date(data.date || new Date()).toLocaleDateString('bn-BD')}</p>
         </div>
 
-        <div className="grid grid-cols-12 gap-8">
+        <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">আবেদনকারীর তথ্য</h2>
+        <InfoRow label="নাম (বাংলায়)" value={data.applicant_name} />
+        <InfoRow label="জন্ম তারিখ" value={new Date(data.applicant_dob).toLocaleDateString('bn-BD')} />
+        <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.applicant_nid} />
+        <InfoRow label="মোবাইল নম্বর" value={data.applicant_phone} />
+        <InfoRow label="মৃত ব্যক্তির সহিত সম্পর্ক" value={data.applicant_relation} />
+
+        <div className="grid grid-cols-12 gap-8 mt-6">
             <div className="col-span-9 space-y-2">
-                <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">আবেদনকারীর তথ্য</h2>
-                <InfoRow label="নাম (বাংলায়)" value={data.applicant_name} />
-                <InfoRow label="জন্ম তারিখ" value={new Date(data.applicant_dob).toLocaleDateString('bn-BD')} />
-                <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.applicant_nid} />
-                 <InfoRow label="মোবাইল নম্বর" value={data.applicant_phone} />
-                <InfoRow label="মৃত ব্যক্তির সহিত সম্পর্ক" value={data.applicant_relation} />
+                <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">মৃত ব্যক্তির তথ্য</h2>
+                <InfoRow label="নাম (বাংলায়)" value={data.name_bn} />
+                <InfoRow label="Name (in English)" value={data.name_en} />
+                <InfoRow label="মৃত্যুর তারিখ" value={new Date(data.dod).toLocaleDateString('bn-BD')} />
+                <InfoRow label="মৃত্যু নিবন্ধন নম্বর" value={data.death_registration_no} />
+                 <InfoRow label="লিঙ্গ" value={data.gender} />
             </div>
             <div className="col-span-3 flex justify-center items-start">
                  <Image
@@ -160,14 +167,13 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
              <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">পিতা, মাতা ও বিবাহিত হলে স্বামীর/স্ত্রীর তথ্য</h2>
              <InfoRow label="পিতার নাম" value={`${data.father_name_bn} (${data.father_name_en})`} />
              <InfoRow label="মাতার নাম" value={`${data.mother_name_bn} (${data.mother_name_en})`} />
-             {data.spouse_name_bn && <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.spouse_name_bn} (${data.spouse_name_en})`} />}
+             {data.is_married && data.spouse_name_bn && <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.spouse_name_bn} (${data.spouse_name_en})`} />}
         </div>
         
          <div className="mt-6">
              <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">ঠিকানা</h2>
              <AddressDetails title="জন্মস্থান" address={data.birth_address} />
              <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} isSameAs={data.is_permanent_same_as_birth ? 'জন্মস্থানের ঠিকানার অনুরুপ' : undefined} />
-             <AddressDetails title="বর্তমান ঠিকানা" address={data.current_address} isSameAs={data.is_current_same_as_permanent ? 'স্থায়ী ঠিকানার অনুরুপ' : undefined} />
         </div>
 
         <div className="mt-8">

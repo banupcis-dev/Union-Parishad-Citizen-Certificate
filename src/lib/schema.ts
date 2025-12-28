@@ -87,50 +87,52 @@ export const FamilyMemberSchema = z.object({
 });
 
 export const HeirCertificateSchema = z.object({
-  application_id: z.string().optional(),
-  photo: z.string().min(1, 'ছবি আবশ্যক'),
-  name_bn: z.string().min(1, 'মৃত ব্যক্তির নাম (বাংলায়) আবশ্যক'),
-  name_en: z.string().min(1, 'মৃত ব্যক্তির নাম (ইংরেজিতে) আবশ্যক').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
-  death_registration_no: z.string().length(17, 'মৃত্যু নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  dod: z.string().min(1, 'মৃত্যুর তারিখ আবশ্যক'),
-  gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
-  resident_type: z.string().optional(),
+    application_id: z.string().optional(),
+    photo: z.string().min(1, 'ছবি আবশ্যক'),
+    name_bn: z.string().min(1, 'মৃত ব্যক্তির নাম (বাংলায়) আবশ্যক'),
+    name_en: z.string().min(1, 'মৃত ব্যক্তির নাম (ইংরেজিতে) আবশ্যক').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
+    death_registration_no: z.string().length(17, 'মৃত্যু নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+    dod: z.string().min(1, 'মৃত্যুর তারিখ আবশ্যক'),
+    gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
   
-  birth_address: AddressSchema,
+    father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
+    father_name_en: z.string().min(1, "Father's Name (in English) is required"),
+    father_nationality_bn: z.string().optional(),
+    father_nationality_en: z.string().optional(),
   
-  father_name_bn: z.string().min(1, 'পিতার নাম (বাংলায়) আবশ্যক'),
-  father_name_en: z.string().min(1, 'পিতার নাম (ইংরেজিতে) আবশ্যক'),
-  father_nationality: z.string().min(1, 'পিতার জাতীয়তা আবশ্যক'),
+    mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
+    mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
+    mother_nationality_bn: z.string().optional(),
+    mother_nationality_en: z.string().optional(),
   
-  mother_name_bn: z.string().min(1, 'মাতার নাম (বাংলায়) আবশ্যক'),
-  mother_name_en: z.string().min(1, 'মাতার নাম (ইংরেজিতে) আবশ্যক'),
-  mother_nationality: z.string().min(1, 'মাতার জাতীয়তা আবশ্যক'),
+    is_married: z.boolean().default(false),
+    spouse_name_bn: z.string().optional(),
+    spouse_name_en: z.string().optional(),
+    spouse_nationality: z.string().optional(),
+    spouse_nid: z.string().optional(),
+    spouse_dob: z.string().optional(),
   
-  spouse_name_bn: z.string().optional(),
-  spouse_name_en: z.string().optional(),
-  spouse_nationality: z.string().optional(),
-
-  is_permanent_same_as_birth: z.boolean().default(false),
-  permanent_address: AddressSchema,
-
-  is_current_same_as_permanent: z.boolean().default(false),
-  current_address: AddressSchema,
+    birth_address: AddressSchema,
+    is_permanent_same_as_birth: z.boolean().default(false),
+    permanent_address: AddressSchema,
   
-  heirs: z.array(HeirSchema).min(1, "অন্তত একজন ওয়ারিশের তথ্য দিন"),
+    heirs: z.array(HeirSchema).min(1, "অন্তত একজন ওয়ারিশের তথ্য দিন"),
   
-  declaration: z.literal(true, {
-    errorMap: () => ({ message: 'প্রত্যয়নে অবশ্যই সম্মতি দিতে হবে' }),
-  }),
-
-  applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
-  applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
-  applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
-  applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
-  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+    declaration: z.literal(true, {
+      errorMap: () => ({ message: 'প্রত্যয়নে অবশ্যই সম্মতি দিতে হবে' }),
+    }),
   
-  verifier_name: z.string().optional(),
-  applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
-});
+    applicant_relation: z.string().min(1, 'আবেদনকারীর সম্পর্ক নির্বাচন করুন'),
+    applicant_nid: z.string().length(17, "আবেদনকারীর জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+    applicant_dob: z.string().min(1, "আবেদনকারীর জন্ম তারিখ আবশ্যক"),
+    applicant_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
+    applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  
+    verifier_name: z.string().optional(),
+    applicant_signature_name: z.string().min(1, "আবেদনকারীর নাম আবশ্যক"),
+    border_style: z.string().optional(),
+    date: z.string().optional(),
+  });
 
 
 export const UnmarriedCertificateSchema = z.object({
