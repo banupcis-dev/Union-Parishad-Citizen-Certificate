@@ -690,7 +690,7 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
                   <FormControl>
                     <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                   </FormControl>
-                  <FormLabel>বিবাহিত?</FormLabel>
+                  <FormLabel>বিবাহীত হলে টিক চিহ্ন দাও।</FormLabel>
                 </FormItem>
               )}
             />
