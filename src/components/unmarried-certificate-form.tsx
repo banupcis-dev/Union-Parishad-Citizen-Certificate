@@ -727,38 +727,6 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
         </div>
         
         <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="স্বামীর/স্ত্রীর তথ্য (ঐচ্ছিক)" />
-             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <FormField
-                control={form.control}
-                name="spouse_name_bn"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>স্বামীর/স্ত্রীর নাম (বাংলায়)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="আপনার স্বামীর/স্ত্রীর নাম" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="spouse_name_en"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Spouse's Name (in English)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Your spouse's name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
-        </div>
-
-        <div className="space-y-4 rounded-lg border p-6">
             <div className="flex items-center justify-between">
                 <SectionTitle title="স্থায়ী ঠিকানা" />
                 <FormField
@@ -812,7 +780,7 @@ export default function UnmarriedCertificateForm({ onSubmit }: UnmarriedCertific
               <div className="space-y-1 leading-none">
                 <FormLabel>আবেদনকারীর প্রত্যয়ন / Applicant's Declaration</FormLabel>
                  <FormDescription>
-                 আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক এবং আমার জানামতে তিনি পুনরায় বিবাহ করেন নাই। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব।
+                  আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক। আমার জানামতে তিনি অবিবাহিত। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব।
                 </FormDescription>
                 <FormMessage />
               </div>

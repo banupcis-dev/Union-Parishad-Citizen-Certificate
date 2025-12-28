@@ -134,6 +134,7 @@ export const HeirCertificateSchema = z.object({
 
 
 export const UnmarriedCertificateSchema = z.object({
+  application_id: z.string().optional(),
   photo: z.string().min(1, 'ছবি আবশ্যক'),
   name_bn: z.string().min(1, "নাম (বাংলায়) আবশ্যক"),
   name_en: z.string().min(1, "Name (in English) is required"),
