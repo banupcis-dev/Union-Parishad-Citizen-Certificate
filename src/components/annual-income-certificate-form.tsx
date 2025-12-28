@@ -491,7 +491,7 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
                         name="photo"
                         render={({ field }) => (
                         <FormItem>
-                            <FormLabel>আবেদনকারীর ছবি</FormLabel>
+                            <FormLabel>আবেদনকারীর ছবি আপলোড করুন</FormLabel>
                             <FormControl>
                             <div className="flex items-center gap-4">
                                 <div className="relative h-24 w-24 rounded-md border bg-muted">
@@ -786,5 +786,3 @@ export default function AnnualIncomeCertificateForm({ onSubmit, onAddressChange 
     </Form>
   );
 }
-
-    
