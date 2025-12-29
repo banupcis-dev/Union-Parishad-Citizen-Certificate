@@ -184,9 +184,6 @@ export default function DashboardPage() {
                  <div className="cards">
                     <DashboardStats />
                 </div>
-                <div className="grid-container mt-5">
-                   
-                </div>
             </div>
         </div>
     </div>
