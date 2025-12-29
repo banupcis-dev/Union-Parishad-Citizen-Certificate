@@ -35,7 +35,7 @@ import ApplicationChart from "@/components/application-chart";
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-    const [isMenuOpen, setIsMenuOpen] = useState(true);
+    const [openMenu, setOpenMenu] = useState<string | null>('services');
 
      useEffect(() => {
         const storedUnionInfo = localStorage.getItem('selectedUnion');
@@ -108,42 +108,68 @@ export default function DashboardPage() {
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
                  <Link href="/dashboard" className="dashboard-link"><span>ড্যাশবোর্ড</span></Link>
                 
-                 <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen} className="w-full">
-                  <CollapsibleTrigger className="w-full sidebar-menu-trigger">
-                      <div className="sidebar-header">
-                        <h2>নাগরিক সেবা নির্বাচন করুন</h2>
-                        <ChevronDown className={`chevron-icon ${isMenuOpen ? 'open' : ''}`} />
-                      </div>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="sidebar-menu">
-                    <Link href="/citizen-info"><span>নাগরিক সনদ</span></Link>
-                    <Link href="/character-certificate"><span>চারিত্রিক সনদ</span></Link>
-                    <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
-                    <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
-                    <Link href="/heir-certificate"><span>ওয়ারিশ সনদ</span></Link>
-                    <Link href="/trade-license"><span>ট্রেড লাইসেন্স</span></Link>
-                    <Link href="/married-certificate"><span>বিবাহিত সনদ</span></Link>
-                    <Link href="/unmarried-certificate"><span>অবিবাহিত সনদ</span></Link>
-                    <Link href="/single-married-certificate"><span>একমাত্র বিবাহিত সনদ</span></Link>
-                    <Link href="/same-name-certificate"><span>একই নামের সনদ</span></Link>
-                   </CollapsibleContent>
+                 <Collapsible open={openMenu === 'services'} onOpenChange={() => setOpenMenu(openMenu === 'services' ? null : 'services')} className="w-full collapsible-container">
+                    <CollapsibleTrigger className="w-full sidebar-menu-trigger">
+                        <div className="sidebar-header">
+                            <h2 className="menu-title">
+                                <FileText />
+                                <span>নাগরিক সেবা</span>
+                            </h2>
+                            <ChevronDown className={`chevron-icon ${openMenu === 'services' ? 'open' : ''}`} />
+                        </div>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="sidebar-menu">
+                        <Link href="/citizen-info"><span>নাগরিক সনদ</span></Link>
+                        <Link href="/character-certificate"><span>চারিত্রিক সনদ</span></Link>
+                        <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
+                        <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
+                        <Link href="/heir-certificate"><span>ওয়ারিশ সনদ</span></Link>
+                        <Link href="/trade-license"><span>ট্রেড লাইসেন্স</span></Link>
+                        <Link href="/married-certificate"><span>বিবাহিত সনদ</span></Link>
+                        <Link href="/unmarried-certificate"><span>অবিবাহিত সনদ</span></Link>
+                        <Link href="/single-married-certificate"><span>একমাত্র বিবাহিত সনদ</span></Link>
+                        <Link href="/same-name-certificate"><span>একই নামের সনদ</span></Link>
+                    </CollapsibleContent>
+                </Collapsible>
+
+                <Collapsible open={openMenu === 'register'} onOpenChange={() => setOpenMenu(openMenu === 'register' ? null : 'register')} className="w-full collapsible-container">
+                    <CollapsibleTrigger className="w-full sidebar-menu-trigger">
+                        <div className="sidebar-header">
+                            <h2 className="menu-title">
+                                <UserPlus />
+                                <span>রেজিষ্ট্রার</span>
+                            </h2>
+                            <ChevronDown className={`chevron-icon ${openMenu === 'register' ? 'open' : ''}`} />
+                        </div>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="sidebar-menu">
+                        <Link href="#"><span>নতুন নিবন্ধন</span></Link>
+                        <Link href="#"><span>নিবন্ধন তালিকা</span></Link>
+                    </CollapsibleContent>
+                </Collapsible>
+                 <Collapsible open={openMenu === 'reports'} onOpenChange={() => setOpenMenu(openMenu === 'reports' ? null : 'reports')} className="w-full collapsible-container">
+                    <CollapsibleTrigger className="w-full sidebar-menu-trigger">
+                        <div className="sidebar-header">
+                            <h2 className="menu-title">
+                                <FileText />
+                                <span>প্রতিবেদন</span>
+                            </h2>
+                            <ChevronDown className={`chevron-icon ${openMenu === 'reports' ? 'open' : ''}`} />
+                        </div>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="sidebar-menu">
+                        <Link href="#"><span>দৈনিক প্রতিবেদন</span></Link>
+                        <Link href="#"><span>মাসিক প্রতিবেদন</span></Link>
+                    </CollapsibleContent>
                 </Collapsible>
                 
-                <Link href="#">
-                  <UserPlus />
-                  <span>রেজিষ্ট্রার</span>
-                </Link>
-                <Link href="#">
-                  <FileText />
-                  <span>প্রতিবেদন</span>
-                </Link>
-                <Link href="/dashboard/settings">
+                <Link href="/dashboard/settings" className="sidebar-link">
                   <Settings />
-                  <span>Settings</span>
+                  <span>সেটিংস</span>
                 </Link>
-                <Link href="/banupcis">
+                <Link href="/banupcis" className="sidebar-link">
                   <LogOut />
-                  <span>Logout</span>
+                  <span>লগআউট</span>
                 </Link>
             </div>
 
