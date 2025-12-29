@@ -13,11 +13,23 @@ import { Label } from "@/components/ui/label";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Upload, User as UserIcon } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Separator } from "@/components/ui/separator";
 
 const settingsSchema = z.object({
   userName: z.string().min(1, "ব্যবহারকারীর নাম আবশ্যক"),
   userRole: z.string().min(1, "পদবী আবশ্যক"),
   photo: z.string().optional(),
+  currentPassword: z.string().optional(),
+  newPassword: z.string().optional(),
+  confirmPassword: z.string().optional(),
+}).refine((data) => {
+  if (data.newPassword && data.newPassword !== data.confirmPassword) {
+    return false;
+  }
+  return true;
+}, {
+  message: "নতুন পাসওয়ার্ড এবং পুনরায় নতুন পাসওয়ার্ড মিলছে না।",
+  path: ["confirmPassword"],
 });
 
 type SettingsFormValues = z.infer<typeof settingsSchema>;
@@ -54,26 +66,41 @@ export default function SettingsPage() {
     }
   };
 
-  const onSubmit = (data: SettingsFormValues) => {
-    console.log("Settings updated:", data);
+  const onProfileSubmit = (data: SettingsFormValues) => {
+    console.log("Profile updated:", {
+      userName: data.userName,
+      userRole: data.userRole,
+      photo: data.photo,
+    });
     toast({
       title: "সফল হয়েছে!",
       description: "আপনার প্রোফাইলের তথ্য সফলভাবে হালনাগাদ করা হয়েছে।",
     });
   };
 
+  const onPasswordSubmit = (data: SettingsFormValues) => {
+    console.log("Password change requested:", {
+        currentPassword: data.currentPassword,
+        newPassword: data.newPassword,
+    });
+    toast({
+      title: "সফল হয়েছে!",
+      description: "আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।",
+    });
+  };
+
   return (
     <main className="container mx-auto px-4 py-12">
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-2xl space-y-8">
         <Card>
           <CardHeader>
-            <CardTitle>ব্যবহারকারী সেটিংস</CardTitle>
+            <CardTitle>প্রোফাইল সেটিংস</CardTitle>
             <CardDescription>
               আপনার প্রোফাইলের তথ্য এবং ছবি এখানে পরিবর্তন করুন।
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+            <form onSubmit={handleSubmit(onProfileSubmit)} className="space-y-6">
               <div className="space-y-2">
                 <Label>প্রোফাইল ছবি</Label>
                 <div className="flex items-center gap-4">
@@ -120,7 +147,53 @@ export default function SettingsPage() {
               </div>
 
               <div className="flex justify-end">
-                <Button type="submit">পরিবর্তন সংরক্ষণ করুন</Button>
+                <Button type="submit">প্রোফাইল সংরক্ষণ করুন</Button>
+              </div>
+            </form>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>পাসওয়ার্ড পরিবর্তন করুন</CardTitle>
+            <CardDescription>
+              নিরাপত্তার জন্য একটি শক্তিশালী পাসওয়ার্ড ব্যবহার করুন।
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit(onPasswordSubmit)} className="space-y-6">
+               <div className="space-y-2">
+                <Label htmlFor="currentPassword">বর্তমান পাসওয়ার্ড</Label>
+                <Input
+                  id="currentPassword"
+                  type="password"
+                  {...register("currentPassword")}
+                />
+                {errors.currentPassword && <p className="text-sm text-destructive">{errors.currentPassword.message}</p>}
+              </div>
+              
+              <div className="space-y-2">
+                <Label htmlFor="newPassword">নতুন পাসওয়ার্ড</Label>
+                <Input
+                  id="newPassword"
+                  type="password"
+                  {...register("newPassword")}
+                />
+                {errors.newPassword && <p className="text-sm text-destructive">{errors.newPassword.message}</p>}
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="confirmPassword">পুনরায় নতুন পাসওয়ার্ড</Label>
+                <Input
+                  id="confirmPassword"
+                  type="password"
+                  {...register("confirmPassword")}
+                />
+                {errors.confirmPassword && <p className="text-sm text-destructive">{errors.confirmPassword.message}</p>}
+              </div>
+              
+              <div className="flex justify-end">
+                <Button type="submit">পাসওয়ার্ড পরিবর্তন করুন</Button>
               </div>
             </form>
           </CardContent>
@@ -129,3 +202,4 @@ export default function SettingsPage() {
     </main>
   );
 }
+
