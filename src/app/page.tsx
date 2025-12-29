@@ -40,9 +40,6 @@ export default function Home() {
           <Button asChild>
             <Link href="/trade-license">ট্রেড লাইসেন্সের জন্য আবেদন করুন</Link>
           </Button>
-          <Button asChild>
-            <Link href="/same-name-certificate">একই নামের প্রত্যয়ন পত্রের জন্য আবেদন করুন</Link>
-          </Button>
            <Button asChild variant="outline">
             <Link href="/border-styles">বর্ডারের নমুনা দেখুন</Link>
           </Button>
