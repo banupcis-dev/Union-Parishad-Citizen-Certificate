@@ -628,7 +628,22 @@ export default function SameNameCertificateForm({ onSubmit }: SameNameCertificat
         
         {step === 4 && (
             <>
-                <FormField control={form.control} name="declaration" render={({ field }) => ( <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm"> <FormControl> <Checkbox checked={field.value} onCheckedChange={field.onChange} /> </FormControl> <div className="space-y-1 leading-none"> <FormLabel>আবেদনকারীর প্রত্যয়ন / Applicant's Declaration</FormLabel> <FormDescription> আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব। </FormDescription> <FormMessage /> </div> </FormItem> )}/>
+                <FormField
+                control={form.control}
+                name="declaration"
+                render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
+                    <FormControl>
+                        <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                        <FormLabel>আবেদনকারীর প্রত্যয়ন / Applicant's Declaration</FormLabel>
+                        <FormDescription> আমি সজ্ঞানে ঘোষণা করিতেছি যে, উপরে বর্ণিত যাবতীয় তথ্য সঠিক। প্রদত্ত কোনো তথ্য ভুল বা মিথ্যা প্রমাণিত হলে আমি আইনত দায়ী থাকব। </FormDescription>
+                         <FormMessage />
+                    </div>
+                    </FormItem>
+                )}
+                />
                 
                 <div className="space-y-6 rounded-lg border p-6">
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
