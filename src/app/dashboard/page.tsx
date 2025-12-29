@@ -116,7 +116,7 @@ export default function DashboardPage() {
                  <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen} className="w-full">
                   <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                       <div className="sidebar-header">
-                        <h2>নাগরিক সেবার জন্য নির্বাচন করুনঃ</h2>
+                        <h2>নাগরিক সেবা নির্বাচন করুন</h2>
                         <ChevronDown className={`chevron-icon ${isMenuOpen ? 'open' : ''}`} />
                       </div>
                   </CollapsibleTrigger>
