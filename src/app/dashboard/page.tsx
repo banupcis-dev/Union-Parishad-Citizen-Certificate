@@ -26,10 +26,6 @@ import { LogOut, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const certificateTypes = [
-  { name: "নাগরিক সনদ", link: "/citizen-info" },
-  { name: "চারিত্রিক সনদ", link: "/character-certificate" },
-  { name: "পারিবারিক সনদ", link: "/family-certificate" },
-  { name: "বার্ষিক আয়ের সনদ", link: "/annual-income-certificate" },
   { name: "ওয়ারিশ সনদ", link: "/heir-certificate" },
   { name: "ট্রেড লাইসেন্স", link: "/trade-license" },
   { name: "অবিবাহিত সনদ", link: "/unmarried-certificate" },
@@ -88,13 +84,8 @@ export default function DashboardPage() {
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
                 <h2>ড্যাশবোর্ড</h2>
-                <Link href="/citizen-info">নাগরিক সনদ</Link>
-                <Link href="/character-certificate">চারিত্রিক সনদ</Link>
-                <Link href="/family-certificate">পারিবারিক সনদ</Link>
-                <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
                 <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
                 <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
-                <Link href="/same-name-certificate">একই নামের সনদ</Link>
             </div>
 
             <div className="main">
