@@ -7,18 +7,35 @@ import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, Lock, ChevronDown, Settings, FileText, UserPlus } from "lucide-react";
+import { LogOut, Lock, ChevronDown, Settings, FileText, UserPlus, User as UserIcon } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
@@ -51,29 +68,52 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="header-right">
-            <div className="logout-box">
-                <Lock className="logout-icon" />
-                <Link href="/banupcis" className="logout-text">Logout</Link>
-            </div>
-            <div className="user-info">
-              <span className="user-role">ইউপি প্রশাসনিক কর্মকর্তা</span>
-              <span className="union-name">{unionInfo ? `${unionInfo.union_bn}` : 'ঘারমোড়া ইউনিয়ন পরিষদ'}</span>
-            </div>
-            <div className="profile-menu">
-               <Avatar>
-                <AvatarImage src="https://github.com/shadcn.png" alt="ব্যবহারকারী" />
-                <AvatarFallback>U</AvatarFallback>
-              </Avatar>
-            </div>
+             <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <div className="profile-menu flex items-center cursor-pointer">
+                  <div className="user-info">
+                    <span className="user-role">ইউপি প্রশাসনিক কর্মকর্তা</span>
+                    <span className="union-name">{unionInfo ? `${unionInfo.union_bn}` : 'ঘারমোড়া ইউনিয়ন পরিষদ'}</span>
+                  </div>
+                  <Avatar>
+                    <AvatarImage src="https://github.com/shadcn.png" alt="ব্যবহারকারী" />
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                </div>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-56">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard/settings">
+                    <UserIcon className="mr-2 h-4 w-4" />
+                    <span>প্রোফাইল</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link href="/dashboard/settings">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>সেটিংস</span>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href="/banupcis">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>লগআউট</span>
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </div>
 
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
-                <Link href="/dashboard" className="dashboard-link"><span>ড্যাশবোর্ড</span></Link>
+                 <Link href="/dashboard" className="dashboard-link"><span>ড্যাশবোর্ড</span></Link>
                 
-                <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen} className="w-full">
+                 <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen} className="w-full">
                   <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                       <div className="sidebar-header">
                         <h2>নাগরিক সেবার জন্য নির্বাচন করুনঃ</h2>
@@ -102,7 +142,7 @@ export default function DashboardPage() {
                   <FileText />
                   <span>প্রতিবেদন</span>
                 </Link>
-                <Link href="#">
+                <Link href="/dashboard/settings">
                   <Settings />
                   <span>Settings</span>
                 </Link>
