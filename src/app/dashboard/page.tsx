@@ -68,7 +68,7 @@ export default function DashboardPage() {
 
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
-                <h2>মেনু</h2>
+                <h2>ড্যাশবোর্ড</h2>
                 <Link href="/citizen-info">নাগরিক সনদ</Link>
                 <Link href="/character-certificate">চারিত্রিক সনদ</Link>
                 <Link href="/family-certificate">পারিবারিক সনদ</Link>
