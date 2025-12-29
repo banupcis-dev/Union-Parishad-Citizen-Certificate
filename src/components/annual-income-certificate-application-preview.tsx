@@ -34,7 +34,7 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
 };
 
 const InfoRow = ({ label, value }: { label: string; value?: string | null }) => (
-  <div className="flex flex-col border-b py-2 text-sm">
+  <div className="flex justify-between border-b py-2 text-sm">
     <span className="font-medium text-gray-600">{label}</span>
     <span className="text-gray-800">{value || 'N/A'}</span>
   </div>

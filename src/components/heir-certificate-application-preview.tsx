@@ -36,7 +36,7 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
 };
 
 const InfoRow = ({ label, value }: { label: string; value?: string | null }) => (
-    <div className="flex flex-col border-b py-2 text-sm">
+    <div className="flex justify-between border-b py-2 text-sm">
         <span className="font-medium text-gray-600">{label}</span>
         <span className="text-gray-800">{value || 'N/A'}</span>
     </div>
@@ -121,7 +121,6 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
                         <th className="p-2">নাম (বাংলায়)</th>
                         <th className="p-2">নাম (ইংরেজিতে)</th>
                         <th className="p-2">জন্ম নিবন্ধন</th>
-                        <th className="p-2">জন্ম তারিখ</th>
                         <th className="p-2">সম্পর্ক (বাংলায়)</th>
                         <th className="p-2">সম্পর্ক (ইংরেজিতে)</th>
                         <th className="p-2">বর্তমান অবস্থা</th>
@@ -135,7 +134,6 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
                             <td className="p-2">{heir.name}</td>
                             <td className="p-2">{heir.name_en}</td>
                             <td className="p-2">{heir.nid}</td>
-                            <td className="p-2">{new Date(heir.dob).toLocaleDateString('bn-BD')}</td>
                             <td className="p-2">{heir.relation}</td>
                             <td className="p-2">{heir.relation_en}</td>
                             <td className="p-2">{heir.status}</td>
