@@ -36,10 +36,10 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
 };
 
 const InfoRow = ({ label, value }: { label: string; value?: string | null }) => (
-  <div className="grid grid-cols-3 gap-4 border-b py-2 text-sm">
-    <div className="font-medium text-gray-600">{label}</div>
-    <div className="col-span-2 text-gray-800">{value || 'N/A'}</div>
-  </div>
+    <div className="flex flex-col border-b py-2 text-sm">
+        <span className="font-medium text-gray-600">{label}</span>
+        <span className="text-gray-800">{value || 'N/A'}</span>
+    </div>
 );
 
 const AddressDetails = ({ title, address }: { title: string; address: z.infer<typeof AddressSchemaType> }) => {
@@ -48,50 +48,20 @@ const AddressDetails = ({ title, address }: { title: string; address: z.infer<ty
   return (
     <div className="mt-6">
       <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
-      <table className="w-full text-sm text-left">
-        <tbody>
-          <tr className="print-hidden">
-            <td className="py-2 font-medium text-gray-600 pr-4">দেশ / Country</td>
-            <td className="py-2 text-gray-800">বাংলাদেশ / Bangladesh</td>
-          </tr>
-          <tr className="print-hidden">
-            <td className="py-2 font-medium text-gray-600 pr-4">বিভাগ / Division</td>
-            <td className="py-2 text-gray-800">{division} / {address.division}</td>
-          </tr>
-          <tr className="border-b">
-            <td className="py-2 font-medium text-gray-600 pr-4">জেলা / District</td>
-            <td className="py-2 text-gray-800">{district} / {address.district}</td>
-          </tr>
-          <tr className="border-b">
-            <td className="py-2 font-medium text-gray-600 pr-4">উপজেলা / Upazila</td>
-            <td className="py-2 text-gray-800">{upazila} / {address.upazila}</td>
-          </tr>
-           <tr className="border-b">
-            <td className="py-2 font-medium text-gray-600 pr-4">ইউনিয়ন / Union</td>
-            <td className="py-2 text-gray-800">{union} / {address.union}</td>
-          </tr>
-           <tr className="print-hidden">
-            <td className="py-2 font-medium text-gray-600 pr-4">ওয়ার্ড নং / Ward No.</td>
-            <td className="py-2 text-gray-800">{address.ward}</td>
-          </tr>
-           <tr className="print-hidden">
-            <td className="py-2 font-medium text-gray-600 pr-4">পোষ্ট অফিস / Post Office</td>
-            <td className="py-2 text-gray-800">{address.post_office} / {address.post_office_en}</td>
-          </tr>
-           <tr className="print-hidden">
-            <td className="py-2 font-medium text-gray-600 pr-4">গ্রাম / Village</td>
-            <td className="py-2 text-gray-800">{address.village} / {address.village_en}</td>
-          </tr>
-           <tr className="print-hidden">
-            <td className="py-2 font-medium text-gray-600 pr-4">বাড়ীর নাম / House Name</td>
-            <td className="py-2 text-gray-800">{address.house_name} / {address.house_name_en}</td>
-          </tr>
-           <tr className="print-hidden">
-            <td className="py-2 font-medium text-gray-600 pr-4">হোল্ডিং নং / Holding No.</td>
-            <td className="py-2 text-gray-800">{address.holding_no} / {address.holding_no_en}</td>
-          </tr>
-        </tbody>
-      </table>
+        <div className="space-y-2">
+            <InfoRow label="জেলা / District" value={`${district} / ${address.district}`} />
+            <InfoRow label="উপজেলা / Upazila" value={`${upazila} / ${address.upazila}`} />
+            <InfoRow label="ইউনিয়ন / Union" value={`${union} / ${address.union}`} />
+            <div className='print-hidden'>
+              <InfoRow label="দেশ / Country" value={`বাংলাদেশ / Bangladesh`} />
+              <InfoRow label="বিভাগ / Division" value={`${division} / ${address.division}`} />
+              <InfoRow label="ওয়ার্ড নং / Ward No." value={address.ward} />
+              <InfoRow label="পোষ্ট অফিস / Post Office" value={`${address.post_office} / ${address.post_office_en}`} />
+              <InfoRow label="গ্রাম / Village" value={`${address.village} / ${address.village_en}`} />
+              <InfoRow label="বাড়ীর নাম / House Name" value={`${address.house_name} / ${address.house_name_en}`} />
+              <InfoRow label="হোল্ডিং নং / Holding No." value={`${address.holding_no} / ${address.holding_no_en}`} />
+            </div>
+      </div>
     </div>
   );
 };
