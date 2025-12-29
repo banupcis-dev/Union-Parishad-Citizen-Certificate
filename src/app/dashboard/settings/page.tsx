@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -36,13 +36,14 @@ type SettingsFormValues = z.infer<typeof settingsSchema>;
 
 export default function SettingsPage() {
   const { toast } = useToast();
-  const [photoPreview, setPhotoPreview] = useState<string | null>("https://github.com/shadcn.png");
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
 
   const {
     register,
     handleSubmit,
     setValue,
+    reset,
     formState: { errors },
   } = useForm<SettingsFormValues>({
     resolver: zodResolver(settingsSchema),
@@ -52,6 +53,17 @@ export default function SettingsPage() {
       photo: "https://github.com/shadcn.png",
     },
   });
+
+  useEffect(() => {
+    const storedUserInfo = localStorage.getItem("userInfo");
+    if (storedUserInfo) {
+      const userInfo = JSON.parse(storedUserInfo);
+      reset(userInfo);
+      if (userInfo.photo) {
+        setPhotoPreview(userInfo.photo);
+      }
+    }
+  }, [reset]);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -67,15 +79,24 @@ export default function SettingsPage() {
   };
 
   const onProfileSubmit = (data: SettingsFormValues) => {
-    console.log("Profile updated:", {
-      userName: data.userName,
-      userRole: data.userRole,
-      photo: data.photo,
-    });
-    toast({
-      title: "সফল হয়েছে!",
-      description: "আপনার প্রোফাইলের তথ্য সফলভাবে হালনাগাদ করা হয়েছে।",
-    });
+    try {
+        const userInfoToSave = {
+            userName: data.userName,
+            userRole: data.userRole,
+            photo: data.photo,
+        };
+        localStorage.setItem('userInfo', JSON.stringify(userInfoToSave));
+        toast({
+            title: "সফল হয়েছে!",
+            description: "আপনার প্রোফাইলের তথ্য সফলভাবে হালনাগাদ করা হয়েছে।",
+        });
+    } catch (error) {
+         toast({
+            variant: "destructive",
+            title: "একটি সমস্যা হয়েছে",
+            description: "তথ্য সংরক্ষণ করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+        });
+    }
   };
 
   const onPasswordSubmit = (data: SettingsFormValues) => {
@@ -105,7 +126,7 @@ export default function SettingsPage() {
                 <Label>প্রোফাইল ছবি</Label>
                 <div className="flex items-center gap-4">
                   <Avatar className="h-20 w-20">
-                    <AvatarImage src={photoPreview || ""} alt="Profile Photo" />
+                    <AvatarImage src={photoPreview || "https://github.com/shadcn.png"} alt="Profile Photo" />
                     <AvatarFallback>
                       <UserIcon className="h-10 w-10" />
                     </AvatarFallback>

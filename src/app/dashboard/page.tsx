@@ -7,7 +7,7 @@ import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, Lock, ChevronDown, Settings, FileText, UserPlus, User as UserIcon } from "lucide-react";
+import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -31,9 +31,19 @@ import {
 import RecentApplications from "@/components/recent-applications";
 import ApplicationChart from "@/components/application-chart";
 
+interface UserInfo {
+    userName: string;
+    userRole: string;
+    photo: string;
+}
 
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
+    const [userInfo, setUserInfo] = useState<UserInfo>({
+        userName: "ইউপি প্রশাসনিক কর্মকর্তা",
+        userRole: "ঘারমোড়া ইউনিয়ন পরিষদ",
+        photo: "https://github.com/shadcn.png",
+    });
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [openMenu, setOpenMenu] = useState<string | null>('services');
 
@@ -41,6 +51,11 @@ export default function DashboardPage() {
         const storedUnionInfo = localStorage.getItem('selectedUnion');
         if (storedUnionInfo) {
           setUnionInfo(JSON.parse(storedUnionInfo));
+        }
+        
+        const storedUserInfo = localStorage.getItem('userInfo');
+        if (storedUserInfo) {
+            setUserInfo(JSON.parse(storedUserInfo));
         }
     }, []);
 
@@ -67,11 +82,11 @@ export default function DashboardPage() {
               <DropdownMenuTrigger asChild>
                 <div className="profile-menu flex items-center cursor-pointer">
                   <div className="user-info">
-                    <span className="user-role">ইউপি প্রশাসনিক কর্মকর্তা</span>
-                    <span className="union-name">{unionInfo ? `${unionInfo.union_bn}` : 'ঘারমোড়া ইউনিয়ন পরিষদ'}</span>
+                    <span className="user-role">{userInfo.userName}</span>
+                    <span className="union-name">{unionInfo ? `${unionInfo.union_bn}` : userInfo.userRole}</span>
                   </div>
                   <Avatar>
-                    <AvatarImage src="https://github.com/shadcn.png" alt="ব্যবহারকারী" />
+                    <AvatarImage src={userInfo.photo} alt="ব্যবহারকারী" />
                     <AvatarFallback>U</AvatarFallback>
                   </Avatar>
                 </div>
@@ -113,7 +128,7 @@ export default function DashboardPage() {
                         <div className="sidebar-header">
                             <h2 className="menu-title">
                                 <FileText />
-                                <span>নাগরিক সেবা</span>
+                                <span>নাগরিক সেবা নির্বাচন করুন</span>
                             </h2>
                             <ChevronDown className={`chevron-icon ${openMenu === 'services' ? 'open' : ''}`} />
                         </div>
