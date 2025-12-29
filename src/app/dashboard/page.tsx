@@ -26,16 +26,11 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  CardDescription,
 } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
+import RecentApplications from "@/components/recent-applications";
+import ApplicationChart from "@/components/application-chart";
+
 
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
@@ -157,7 +152,27 @@ export default function DashboardPage() {
                     <DashboardStats />
                 </div>
                 <div className="grid-container mt-5">
-                    {/* Main content goes here */}
+                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <Card className="lg:col-span-2">
+                        <CardHeader>
+                            <CardTitle>সাম্প্রতিক আবেদনসমূহ</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <RecentApplications />
+                        </CardContent>
+                        </Card>
+                        <Card>
+                        <CardHeader>
+                            <CardTitle>মাসিক আবেদনের হার</CardTitle>
+                            <CardDescription>
+                                গত ৬ মাসের আবেদনপত্রের পরিসংখ্যান দেখুন।
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ApplicationChart />
+                        </CardContent>
+                        </Card>
+                    </div>
                 </div>
             </div>
         </div>
