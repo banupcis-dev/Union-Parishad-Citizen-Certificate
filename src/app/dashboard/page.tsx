@@ -25,14 +25,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const certificateTypes = [
-  { name: "ওয়ারিশ সনদ", link: "/heir-certificate" },
-  { name: "ট্রেড লাইসেন্স", link: "/trade-license" },
-  { name: "অবিবাহিত সনদ", link: "/unmarried-certificate" },
-  { name: "বিবাহিত সনদ", link: "/married-certificate" },
-  { name: "একমাত্র বিবাহিত সনদ", link: "/single-married-certificate" },
-];
-
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
@@ -84,42 +76,11 @@ export default function DashboardPage() {
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
                 <h2>ড্যাশবোর্ড</h2>
-                <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
-                <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
             </div>
 
             <div className="main">
                  <div className="cards">
                     <DashboardStats />
-                </div>
-                 <div className="grid-container mt-5">
-                    <Card className="grid-large">
-                        <CardHeader>
-                          <CardTitle>নাগরিক তথ্যসমূহঃ</CardTitle>
-                        </CardHeader>
-                        <CardContent className="pl-2">
-                           <Table>
-                              <TableHeader>
-                                <TableRow>
-                                  <TableHead>সনদের নাম</TableHead>
-                                  <TableHead className="text-right">আবেদন</TableHead>
-                                </TableRow>
-                              </TableHeader>
-                              <TableBody>
-                                {certificateTypes.map((cert, index) => (
-                                  <TableRow key={index}>
-                                    <TableCell className="font-medium">{cert.name}</TableCell>
-                                    <TableCell className="text-right">
-                                      <Button asChild variant="outline" size="sm">
-                                        <Link href={cert.link}>আবেদন করুন</Link>
-                                      </Button>
-                                    </TableCell>
-                                  </TableRow>
-                                ))}
-                              </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
                 </div>
             </div>
         </div>
