@@ -38,10 +38,10 @@ export default function DashboardPage() {
       <div className="full-header">
         <div className="topbar">
           <div className="header-left">
-            <button className="toggle-btn" onClick={toggleSidebar}>☰</button>
             <div className="system-name">Welcome to Banupcis</div>
           </div>
           <div className="header-center">
+            <button className="toggle-btn" onClick={toggleSidebar}>☰</button>
             <div className="info-text">
                 তথ্য দেখতে সমস্যা হলে কী বোর্ডের Ctrl + Shift + R চাপুন <br/>
                 অথবা ব্রাউজারের হিস্ট্রি এবং ক্যাশ সম্পূর্ণরূপে ক্লিয়ার করুন
@@ -75,7 +75,6 @@ export default function DashboardPage() {
                 <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
                 <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
                 <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
-                <Link href="/same-name-certificate">একই নামের সনদ</Link>
             </div>
 
             <div className="main">

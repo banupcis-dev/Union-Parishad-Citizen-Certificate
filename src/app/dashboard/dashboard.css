@@ -70,7 +70,7 @@ body{
 .topbar{
     width:100%;
     display:flex;
-    justify-content:space-between;
+    justify-content:flex-start;
     align-items:center;
     color:white;
 }
@@ -87,10 +87,12 @@ body{
 .header-center {
     flex-grow: 1;
     justify-content: center;
+    margin-left: auto;
 }
 
 .header-right {
     flex-shrink: 0;
+    margin-left: auto;
 }
 
 .toggle-btn{
