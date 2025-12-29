@@ -42,16 +42,7 @@ const InfoRow = ({ label, value }: { label: string; value?: string | null }) => 
   </div>
 );
 
-const AddressDetails = ({ title, address, isSameAs }: { title: string; address: z.infer<typeof AddressSchemaType>; isSameAs?: string }) => {
-  if (isSameAs) {
-    return (
-      <div className="mt-6">
-        <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
-        <p className="italic text-gray-600 text-sm">{isSameAs}</p>
-      </div>
-    );
-  }
-
+const AddressDetails = ({ title, address }: { title: string; address: z.infer<typeof AddressSchemaType> }) => {
   const { union, upazila, district, division } = getBanglaNames(address);
   
   return (
@@ -162,18 +153,16 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
              <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">মৃত ব্যক্তির তথ্য</h2>
              <InfoRow label="নাম (বাংলায়)" value={data.deceased_name_bn} />
              <InfoRow label="Name (in English)" value={data.deceased_name_en} />
-             <InfoRow label="জন্ম তারিখ" value={new Date(data.deceased_dob).toLocaleDateString('bn-BD')} />
              <InfoRow label="মৃত্যুর তারিখ" value={new Date(data.deceased_dod).toLocaleDateString('bn-BD')} />
-             <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.deceased_nid} />
+             <InfoRow label="মৃত্যু নিবন্ধন নম্বর" value={data.deceased_death_cert_no} />
              <InfoRow label="পিতার নাম" value={`${data.deceased_father_name_bn} (${data.deceased_father_name_en})`} />
              <InfoRow label="মাতার নাম" value={`${data.deceased_mother_name_bn} (${data.deceased_mother_name_en})`} />
              {data.deceased_spouse_name_bn && <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.deceased_spouse_name_bn} (${data.deceased_spouse_name_en})`} />}
         </div>
         
          <div className="mt-6">
-             <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">মৃত ব্যক্তির ঠিকানা</h2>
-             <AddressDetails title="জন্মস্থান" address={data.deceased_birth_address} />
-             <AddressDetails title="স্থায়ী ঠিকানা" address={data.deceased_permanent_address} isSameAs={data.is_deceased_permanent_same_as_birth ? 'জন্মস্থানের ঠিকানার অনুরুপ' : undefined} />
+             <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">মৃত ব্যক্তির স্থায়ী ঠিকানা</h2>
+             <AddressDetails title="স্থায়ী ঠিকানা" address={data.deceased_permanent_address} />
         </div>
         
         <div className="mt-6">

@@ -54,7 +54,7 @@ const AddressFields = ({
   onAddressChange
 }: {
   form: any;
-  fieldName: "deceased_birth_address" | "deceased_permanent_address";
+  fieldName: "deceased_permanent_address";
   onAddressChange?: (address: AddressInfo | null) => void;
 }) => {
   const selectedDivision = form.watch(`${fieldName}.division`);
@@ -392,8 +392,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
       
       deceased_name_bn: "",
       deceased_name_en: "",
-      deceased_nid: "",
-      deceased_dob: "",
+      deceased_death_cert_no: "",
       deceased_dod: "",
       
       deceased_father_name_bn: "",
@@ -403,8 +402,6 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
 
       is_deceased_married: false,
       
-      deceased_birth_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
-      is_deceased_permanent_same_as_birth: false,
       deceased_permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       
       heirs: [{ serial_no: "১", name: "", nid: "", dob: "", relation: "", comment: "" }],
@@ -419,16 +416,8 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
     name: "heirs",
   });
   
-  const watchDeceasedBirthAddress = form.watch("deceased_birth_address");
-  const watchIsPermanentSame = form.watch("is_deceased_permanent_same_as_birth");
   const watchIsDeceasedMarried = form.watch("is_deceased_married");
 
-  useEffect(() => {
-    if (watchIsPermanentSame) {
-      form.setValue("deceased_permanent_address", watchDeceasedBirthAddress, { shouldValidate: true });
-    }
-  }, [watchIsPermanentSame, watchDeceasedBirthAddress, form]);
-  
   const handleFormSubmit = async (values: FormValues) => {
     setIsSubmitting(true);
     await onSubmit(values);
@@ -451,16 +440,18 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
   const nextStep = async () => {
     let fieldsToValidate: any[] = [];
     if (step === 1) {
-      fieldsToValidate = ['applicant_photo', 'applicant_name_bn', 'applicant_name_en', 'applicant_nid', 'applicant_dob', 'applicant_relation_with_deceased', 'deceased_name_bn', 'deceased_name_en', 'deceased_nid', 'deceased_dob', 'deceased_dod'];
+      fieldsToValidate = ['deceased_name_bn', 'deceased_name_en', 'deceased_death_cert_no', 'deceased_dod'];
     } else if (step === 2) {
       fieldsToValidate = ['deceased_father_name_bn', 'deceased_father_name_en', 'deceased_mother_name_bn', 'deceased_mother_name_en'];
        if (watchIsDeceasedMarried) {
         fieldsToValidate.push('deceased_spouse_name_bn', 'deceased_spouse_name_en');
       }
     } else if (step === 3) {
-      fieldsToValidate = ['deceased_birth_address', 'deceased_permanent_address'];
+      fieldsToValidate = ['deceased_permanent_address'];
     } else if (step === 4) {
       fieldsToValidate = ['heirs']
+    } else if (step === 5) {
+      fieldsToValidate = ['applicant_photo', 'applicant_name_bn', 'applicant_name_en', 'applicant_nid', 'applicant_dob', 'applicant_relation_with_deceased', 'declaration', 'applicant_signature_name'];
     }
 
     const isValid = await form.trigger(fieldsToValidate as any);
@@ -489,53 +480,6 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
         
         {step === 1 && (
             <>
-                <div className="space-y-4 rounded-lg border p-6">
-                    <SectionTitle title="আবেদনকারীর তথ্য" />
-                    <FormField
-                        control={form.control}
-                        name="applicant_photo"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>আবেদনকারীর ছবি আপলোড করুন</FormLabel>
-                            <FormControl>
-                            <div className="flex items-center gap-4">
-                                <div className="relative h-24 w-24 rounded-md border bg-muted">
-                                {photoPreview ? (
-                                    <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
-                                ) : (
-                                    <div className="flex h-full w-full items-center justify-center">
-                                    <User className="h-8 w-8 text-muted-foreground" />
-                                    </div>
-                                )}
-                                </div>
-                                <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
-                                <Upload className="mr-2 h-4 w-4" />
-                                ছবি আপলোড করুন
-                                </Button>
-                                <Input 
-                                type="file" 
-                                className="hidden" 
-                                ref={photoInputRef}
-                                onChange={handlePhotoChange}
-                                accept="image/png, image/jpeg, image/jpg" 
-                                />
-                            </div>
-                            </FormControl>
-                            <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <FormField control={form.control} name="applicant_name_bn" render={({ field }) => ( <FormItem><FormLabel>নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="সম্পূর্ণ নাম বাংলায়" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                        <FormField control={form.control} name="applicant_name_en" render={({ field }) => ( <FormItem><FormLabel>Name (in English)</FormLabel><FormControl><Input placeholder="Full name in English" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                    </div>
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <FormField control={form.control} name="applicant_nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
-                        <FormField control={form.control} name="applicant_dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                    </div>
-                     <FormField control={form.control} name="applicant_relation_with_deceased" render={({ field }) => ( <FormItem><FormLabel>মৃত ব্যক্তির সাথে আবেদনকারীর সম্পর্ক</FormLabel><FormControl><Input placeholder="যেমন: পুত্র, কন্যা, স্ত্রী" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                </div>
                  <div className="space-y-4 rounded-lg border p-6">
                     <SectionTitle title="মৃত ব্যক্তির তথ্য" />
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -543,10 +487,9 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
                         <FormField control={form.control} name="deceased_name_en" render={({ field }) => ( <FormItem><FormLabel>Name (in English)</FormLabel><FormControl><Input placeholder="Deceased's full name" {...field} /></FormControl><FormMessage /></FormItem> )} />
                     </div>
                      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        <FormField control={form.control} name="deceased_nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
-                        <FormField control={form.control} name="deceased_dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                        <FormField control={form.control} name="deceased_death_cert_no" render={({ field }) => ( <FormItem><FormLabel>মৃত ব্যক্তির ১৭ ডিজিটের মৃত্যু নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Death Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
+                        <FormField control={form.control} name="deceased_dod" render={({ field }) => ( <FormItem><FormLabel>মৃত্যুর তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
                     </div>
-                     <FormField control={form.control} name="deceased_dod" render={({ field }) => ( <FormItem><FormLabel>মৃত্যুর তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
                 </div>
             </>
         )}
@@ -606,28 +549,8 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
         {step === 3 && (
           <>
             <div className="space-y-4 rounded-lg border p-6">
-                <SectionTitle title="মৃত ব্যক্তির জন্মস্থানের ঠিকানা" />
-                <AddressFields form={form} fieldName="deceased_birth_address" />
-            </div>
-            <div className="space-y-4 rounded-lg border p-6">
-                <div className="flex items-center justify-between">
-                    <SectionTitle title="মৃত ব্যক্তির স্থায়ী ঠিকানা" />
-                    <FormField
-                        control={form.control}
-                        name="is_deceased_permanent_same_as_birth"
-                        render={({ field }) => (
-                            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                            <FormControl>
-                                <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                            </FormControl>
-                            <div className="space-y-1 leading-none">
-                                <FormLabel>জন্মস্থানের ঠিকানা ও স্থায়ী ঠিকানা একই</FormLabel>
-                            </div>
-                            </FormItem>
-                        )}
-                    />
-                </div>
-                {!form.watch('is_deceased_permanent_same_as_birth') && <AddressFields form={form} fieldName="deceased_permanent_address" onAddressChange={onAddressChange} />}
+                <SectionTitle title="মৃত ব্যক্তির স্থায়ী ঠিকানা" />
+                <AddressFields form={form} fieldName="deceased_permanent_address" onAddressChange={onAddressChange} />
             </div>
           </>
         )}
@@ -686,6 +609,54 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
 
         {step === 5 && (
           <>
+            <div className="space-y-4 rounded-lg border p-6">
+                <SectionTitle title="আবেদনকারীর তথ্য" />
+                 <FormField
+                        control={form.control}
+                        name="applicant_photo"
+                        render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>আবেদনকারীর ছবি আপলোড করুন</FormLabel>
+                            <FormControl>
+                            <div className="flex items-center gap-4">
+                                <div className="relative h-24 w-24 rounded-md border bg-muted">
+                                {photoPreview ? (
+                                    <Image src={photoPreview} alt="Photo preview" layout="fill" objectFit="cover" className="rounded-md" />
+                                ) : (
+                                    <div className="flex h-full w-full items-center justify-center">
+                                    <User className="h-8 w-8 text-muted-foreground" />
+                                    </div>
+                                )}
+                                </div>
+                                <Button type="button" variant="outline" onClick={() => photoInputRef.current?.click()}>
+                                <Upload className="mr-2 h-4 w-4" />
+                                ছবি আপলোড করুন
+                                </Button>
+                                <Input 
+                                type="file" 
+                                className="hidden" 
+                                ref={photoInputRef}
+                                onChange={handlePhotoChange}
+                                accept="image/png, image/jpeg, image/jpg" 
+                                />
+                            </div>
+                            </FormControl>
+                            <FormDescription>পাসপোর্ট সাইজের রঙিন ছবি আপলোড করুন।</FormDescription>
+                            <FormMessage />
+                        </FormItem>
+                        )}
+                    />
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <FormField control={form.control} name="applicant_name_bn" render={({ field }) => ( <FormItem><FormLabel>নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="সম্পূর্ণ নাম বাংলায়" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                        <FormField control={form.control} name="applicant_name_en" render={({ field }) => ( <FormItem><FormLabel>Name (in English)</FormLabel><FormControl><Input placeholder="Full name in English" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                    </div>
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                        <FormField control={form.control} name="applicant_nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
+                        <FormField control={form.control} name="applicant_dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                    </div>
+                     <FormField control={form.control} name="applicant_relation_with_deceased" render={({ field }) => ( <FormItem><FormLabel>মৃত ব্যক্তির সাথে আবেদনকারীর সম্পর্ক</FormLabel><FormControl><Input placeholder="যেমন: পুত্র, কন্যা, স্ত্রী" {...field} /></FormControl><FormMessage /></FormItem> )} />
+            </div>
+
             <div className="space-y-4 rounded-lg border p-6">
                 <SectionTitle title="প্রত্যয়ন" />
                 <FormField
