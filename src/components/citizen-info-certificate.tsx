@@ -68,7 +68,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
           <main className="space-y-6">
             <div className="flex justify-between items-start">
                 <p className="text-sm">সিসিএন: {certificateNumber}</p>
-                <p className="text-sm">তারিখ: {new Date(data.date).toLocaleDateString('bn-BD')}</p>
+                <p className="text-sm">তারিখ: {new Date(data.date || Date.now()).toLocaleDateString('bn-BD')}</p>
             </div>
 
             <div className="flex gap-8">

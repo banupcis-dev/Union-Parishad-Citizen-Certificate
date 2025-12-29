@@ -50,11 +50,11 @@ const AddressDetails = ({ title, address }: { title: string; address: z.infer<ty
       <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
       <table className="w-full text-sm text-left">
         <tbody>
-          <tr className="border-b">
+          <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">দেশ / Country</td>
             <td className="py-2 text-gray-800">বাংলাদেশ / Bangladesh</td>
           </tr>
-          <tr className="border-b">
+          <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">বিভাগ / Division</td>
             <td className="py-2 text-gray-800">{division} / {address.division}</td>
           </tr>
@@ -70,23 +70,23 @@ const AddressDetails = ({ title, address }: { title: string; address: z.infer<ty
             <td className="py-2 font-medium text-gray-600 pr-4">ইউনিয়ন / Union</td>
             <td className="py-2 text-gray-800">{union} / {address.union}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">ওয়ার্ড নং / Ward No.</td>
             <td className="py-2 text-gray-800">{address.ward}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">পোষ্ট অফিস / Post Office</td>
             <td className="py-2 text-gray-800">{address.post_office} / {address.post_office_en}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">গ্রাম / Village</td>
             <td className="py-2 text-gray-800">{address.village} / {address.village_en}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">বাড়ীর নাম / House Name</td>
             <td className="py-2 text-gray-800">{address.house_name} / {address.house_name_en}</td>
           </tr>
-           <tr>
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">হোল্ডিং নং / Holding No.</td>
             <td className="py-2 text-gray-800">{address.holding_no} / {address.holding_no_en}</td>
           </tr>
@@ -129,31 +129,18 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
             <p className="text-sm">তারিখ: {new Date().toLocaleDateString('bn-BD')}</p>
         </div>
 
-        <div className="grid grid-cols-12 gap-8">
-            <div className="col-span-9 space-y-2">
-                <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">মৃত ব্যক্তির তথ্য</h2>
-                <InfoRow label="নাম (বাংলায়)" value={data.deceased_name_bn} />
-                <InfoRow label="Name (in English)" value={data.deceased_name_en} />
-                <InfoRow label="মৃত্যুর তারিখ" value={new Date(data.deceased_dod).toLocaleDateString('bn-BD')} />
-                <InfoRow label="মৃত্যু নিবন্ধন নম্বর" value={data.deceased_death_cert_no} />
-                <InfoRow label="পিতার নাম" value={`${data.deceased_father_name_bn} (${data.deceased_father_name_en})`} />
-                <InfoRow label="মাতার নাম" value={`${data.deceased_mother_name_bn} (${data.deceased_mother_name_en})`} />
-                {data.deceased_spouse_name_bn && <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.deceased_spouse_name_bn} (${data.deceased_spouse_name_en})`} />}
-            </div>
-            <div className="col-span-3 flex justify-center items-start">
-                 <Image
-                    src={data.applicant_photo}
-                    alt="Applicant's Photo"
-                    width={120}
-                    height={150}
-                    className="rounded-md border-2 border-primary/20 object-cover"
-                  />
-            </div>
-        </div>
-        
-         <div className="mt-6">
+        <div className="space-y-2">
+            <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">মৃত ব্যক্তির তথ্য</h2>
+            <InfoRow label="নাম (বাংলায়)" value={data.deceased_name_bn} />
+            <InfoRow label="Name (in English)" value={data.deceased_name_en} />
+            <InfoRow label="মৃত্যুর তারিখ" value={new Date(data.deceased_dod).toLocaleDateString('bn-BD')} />
+            <InfoRow label="মৃত্যু নিবন্ধন নম্বর" value={data.deceased_death_cert_no} />
+            <InfoRow label="পিতার নাম" value={`${data.deceased_father_name_bn} (${data.deceased_father_name_en})`} />
+            <InfoRow label="মাতার নাম" value={`${data.deceased_mother_name_bn} (${data.deceased_mother_name_en})`} />
+            {data.deceased_spouse_name_bn && <InfoRow label="স্বামী/স্ত্রীর নাম" value={`${data.deceased_spouse_name_bn} (${data.deceased_spouse_name_en})`} />}
              <AddressDetails title="মৃত ব্যক্তির স্থায়ী ঠিকানা" address={data.deceased_permanent_address} />
         </div>
+        
         
         <div className="mt-6">
             <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">ওয়ারিশগণের তালিকা</h2>
@@ -165,7 +152,8 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
                         <th className="p-2">নাম (ইংরেজিতে)</th>
                         <th className="p-2">জন্ম নিবন্ধন</th>
                         <th className="p-2">জন্ম তারিখ</th>
-                        <th className="p-2">সম্পর্ক</th>
+                        <th className="p-2">সম্পর্ক (বাংলায়)</th>
+                        <th className="p-2">সম্পর্ক (ইংরেজিতে)</th>
                         <th className="p-2">বর্তমান অবস্থা</th>
                         <th className="p-2">মন্তব্য</th>
                     </tr>
@@ -178,7 +166,8 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
                             <td className="p-2">{heir.name_en}</td>
                             <td className="p-2">{heir.nid}</td>
                             <td className="p-2">{new Date(heir.dob).toLocaleDateString('bn-BD')}</td>
-                            <td className="p-2">{heir.relation} / {heir.relation_en}</td>
+                            <td className="p-2">{heir.relation}</td>
+                            <td className="p-2">{heir.relation_en}</td>
                             <td className="p-2">{heir.status}</td>
                             <td className="p-2">{heir.comment || 'N/A'}</td>
                         </tr>
@@ -189,11 +178,24 @@ export default function HeirCertificateApplicationPreview({ data }: PreviewProps
 
         <div className="mt-8">
             <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">আবেদনকারীর তথ্য</h2>
-            <InfoRow label="নাম (বাংলায়)" value={data.applicant_name_bn} />
-            <InfoRow label="Name (in English)" value={data.applicant_name_en} />
-            <InfoRow label="জন্ম তারিখ" value={new Date(data.applicant_dob).toLocaleDateString('bn-BD')} />
-            <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.applicant_nid} />
-            <InfoRow label="মৃত ব্যক্তির সাথে সম্পর্ক" value={data.applicant_relation_with_deceased} />
+            <div className="grid grid-cols-12 gap-8">
+                <div className="col-span-9 space-y-2">
+                    <InfoRow label="নাম (বাংলায়)" value={data.applicant_name_bn} />
+                    <InfoRow label="Name (in English)" value={data.applicant_name_en} />
+                    <InfoRow label="জন্ম তারিখ" value={new Date(data.applicant_dob).toLocaleDateString('bn-BD')} />
+                    <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.applicant_nid} />
+                    <InfoRow label="মৃত ব্যক্তির সাথে সম্পর্ক" value={data.applicant_relation_with_deceased} />
+                </div>
+                 <div className="col-span-3 flex justify-center items-start">
+                     <Image
+                        src={data.applicant_photo}
+                        alt="Applicant's Photo"
+                        width={120}
+                        height={150}
+                        className="rounded-md border-2 border-primary/20 object-cover"
+                      />
+                </div>
+            </div>
         </div>
 
         <div className="mt-12 space-y-2">

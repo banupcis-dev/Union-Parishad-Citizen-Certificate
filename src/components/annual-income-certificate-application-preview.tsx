@@ -57,11 +57,11 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address: 
       <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
       <table className="w-full text-sm text-left">
         <tbody>
-          <tr className="border-b">
+          <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">দেশ / Country</td>
             <td className="py-2 text-gray-800">বাংলাদেশ / Bangladesh</td>
           </tr>
-          <tr className="border-b">
+          <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">বিভাগ / Division</td>
             <td className="py-2 text-gray-800">{division} / {address.division}</td>
           </tr>
@@ -77,23 +77,23 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address: 
             <td className="py-2 font-medium text-gray-600 pr-4">ইউনিয়ন / Union</td>
             <td className="py-2 text-gray-800">{union} / {address.union}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">ওয়ার্ড নং / Ward No.</td>
             <td className="py-2 text-gray-800">{address.ward}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">পোষ্ট অফিস / Post Office</td>
             <td className="py-2 text-gray-800">{address.post_office} / {address.post_office_en}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">গ্রাম / Village</td>
             <td className="py-2 text-gray-800">{address.village} / {address.village_en}</td>
           </tr>
-           <tr className="border-b">
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">বাড়ীর নাম / House Name</td>
             <td className="py-2 text-gray-800">{address.house_name} / {address.house_name_en}</td>
           </tr>
-           <tr>
+           <tr className="print-hidden">
             <td className="py-2 font-medium text-gray-600 pr-4">হোল্ডিং নং / Holding No.</td>
             <td className="py-2 text-gray-800">{address.holding_no} / {address.holding_no_en}</td>
           </tr>
