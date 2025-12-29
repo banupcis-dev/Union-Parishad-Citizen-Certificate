@@ -77,6 +77,16 @@ export default function DashboardPage() {
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
                 <h2>ড্যাশবোর্ড</h2>
                 <p className="sidebar-subtitle">নাগরিক সেবার জন্য নির্বাচন করুনঃ</p>
+                <Link href="/citizen-info">নাগরিক সনদ</Link>
+                <Link href="/character-certificate">চারিত্রিক সনদ</Link>
+                <Link href="/family-certificate">পারিবারিক সনদ</Link>
+                <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
+                <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
+                <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
+                <Link href="/married-certificate">বিবাহিত সনদ</Link>
+                <Link href="/unmarried-certificate">অবিবাহিত সনদ</Link>
+                <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদ</Link>
+                <Link href="/same-name-certificate">একই নামের সনদ</Link>
             </div>
 
             <div className="main">
