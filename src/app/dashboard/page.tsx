@@ -21,14 +21,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import ApplicationChart from "@/components/application-chart";
 
 interface UserInfo {
     userName: string;
@@ -193,23 +185,10 @@ export default function DashboardPage() {
                     <DashboardStats />
                 </div>
                 <div className="grid-container mt-5">
-                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <Card>
-                        <CardHeader>
-                            <CardTitle>মাসিক আবেদনের হার</CardTitle>
-                            <CardDescription>
-                                গত ৬ মাসের আবেদনপত্রের পরিসংখ্যান দেখুন।
-                            </CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <ApplicationChart />
-                        </CardContent>
-                        </Card>
-                    </div>
+                   
                 </div>
             </div>
         </div>
     </div>
   );
 }
-
