@@ -28,7 +28,8 @@ body{
 }
 
 .sidebar.collapsed .sidebar-header,
-.sidebar.collapsed .sidebar-menu {
+.sidebar.collapsed .sidebar-menu,
+.sidebar.collapsed .sidebar-subtitle {
     transition: all 0.3s;
 }
 
@@ -277,4 +278,14 @@ body.dark .card h3 {
     font-size: 14px;
     color: #e0e0e0;
     padding-left: 15px;
+}
+
+.sidebar-menu a {
+    padding-left: 30px;
+}
+
+.sidebar > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }

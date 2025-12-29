@@ -7,7 +7,7 @@ import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, Lock, ChevronDown } from "lucide-react";
+import { LogOut, Lock, ChevronDown, Settings, FileText, UserPlus } from "lucide-react";
 import {
   Collapsible,
   CollapsibleContent,
@@ -53,7 +53,7 @@ export default function DashboardPage() {
           <div className="header-right">
             <div className="logout-box">
                 <Lock className="logout-icon" />
-                <Link href="#" className="logout-text">Logout</Link>
+                <Link href="/banupcis" className="logout-text">Logout</Link>
             </div>
             <div className="user-info">
               <span className="user-role">ইউপি প্রশাসনিক কর্মকর্তা</span>
@@ -71,8 +71,9 @@ export default function DashboardPage() {
 
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
-                 <Link href="/dashboard" className="dashboard-link">ড্যাশবোর্ড</Link>
-                 <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen} className="w-full">
+                <Link href="/dashboard" className="dashboard-link"><span>ড্যাশবোর্ড</span></Link>
+                
+                <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen} className="w-full">
                   <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                       <div className="sidebar-header">
                         <h2>নাগরিক সেবার জন্য নির্বাচন করুনঃ</h2>
@@ -80,18 +81,35 @@ export default function DashboardPage() {
                       </div>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="sidebar-menu">
-                    <Link href="/citizen-info">নাগরিক সনদ</Link>
-                    <Link href="/character-certificate">চারিত্রিক সনদ</Link>
-                    <Link href="/family-certificate">পারিবারিক সনদ</Link>
-                    <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
-                    <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
-                    <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
-                    <Link href="/married-certificate">বিবাহিত সনদ</Link>
-                    <Link href="/unmarried-certificate">অবিবাহিত সনদ</Link>
-                    <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদ</Link>
-                    <Link href="/same-name-certificate">একই নামের সনদ</Link>
+                    <Link href="/citizen-info"><span>নাগরিক সনদ</span></Link>
+                    <Link href="/character-certificate"><span>চারিত্রিক সনদ</span></Link>
+                    <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
+                    <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
+                    <Link href="/heir-certificate"><span>ওয়ারিশ সনদ</span></Link>
+                    <Link href="/trade-license"><span>ট্রেড লাইসেন্স</span></Link>
+                    <Link href="/married-certificate"><span>বিবাহিত সনদ</span></Link>
+                    <Link href="/unmarried-certificate"><span>অবিবাহিত সনদ</span></Link>
+                    <Link href="/single-married-certificate"><span>একমাত্র বিবাহিত সনদ</span></Link>
+                    <Link href="/same-name-certificate"><span>একই নামের সনদ</span></Link>
                    </CollapsibleContent>
                 </Collapsible>
+                
+                <Link href="#">
+                  <UserPlus />
+                  <span>রেজিষ্ট্রার</span>
+                </Link>
+                <Link href="#">
+                  <FileText />
+                  <span>প্রতিবেদন</span>
+                </Link>
+                <Link href="#">
+                  <Settings />
+                  <span>Settings</span>
+                </Link>
+                <Link href="/banupcis">
+                  <LogOut />
+                  <span>Logout</span>
+                </Link>
             </div>
 
             <div className="main">
@@ -106,4 +124,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
