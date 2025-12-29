@@ -147,3 +147,22 @@ body.dark .card h3 {
 .profile-dropdown{display:none;position:absolute;right:0;background:white;color:black;min-width:180px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,0.2);z-index:999;}
 .profile-dropdown a, .upload-photo-btn{display:block;padding:10px 15px;color:black;text-decoration:none;border-bottom:1px solid #ddd;cursor:pointer;}
 .profile-dropdown a:hover, .upload-photo-btn:hover{background:#f0f0f0;}
+
+.grid-container {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+}
+
+.grid-large {
+    grid-column: span 1;
+}
+
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .grid-large {
+        grid-column: span 2;
+    }
+}
