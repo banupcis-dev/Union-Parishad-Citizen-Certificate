@@ -29,7 +29,7 @@ body{
 
 .sidebar h2{
     text-align:center;
-    margin-bottom:40px;
+    margin-bottom:10px;
     transition:0.3s;
 }
 .sidebar.collapsed h2{
@@ -38,6 +38,23 @@ body{
     margin-bottom: 0;
     height: 0;
 }
+
+.sidebar .sidebar-subtitle {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #e0e0e0;
+    transition:0.3s;
+}
+
+.sidebar.collapsed .sidebar-subtitle {
+    opacity:0;
+    pointer-events:none;
+    margin: 0;
+    height: 0;
+}
+
 
 .sidebar a{
     color:white;

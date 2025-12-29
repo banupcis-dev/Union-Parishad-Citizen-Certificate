@@ -76,6 +76,7 @@ export default function DashboardPage() {
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
                 <h2>ড্যাশবোর্ড</h2>
+                <p className="sidebar-subtitle">নাগরিক সেবার জন্য নির্বাচন করুনঃ</p>
             </div>
 
             <div className="main">
