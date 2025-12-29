@@ -6,28 +6,18 @@ import Link from 'next/link';
 import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, Lock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { LogOut, Lock, ChevronDown } from "lucide-react";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+    const [isMenuOpen, setIsMenuOpen] = useState(true);
 
      useEffect(() => {
         const storedUnionInfo = localStorage.getItem('selectedUnion');
@@ -75,18 +65,27 @@ export default function DashboardPage() {
 
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
-                <h2>ড্যাশবোর্ড</h2>
-                <p className="sidebar-subtitle">নাগরিক সেবার জন্য নির্বাচন করুনঃ</p>
-                <Link href="/citizen-info">নাগরিক সনদ</Link>
-                <Link href="/character-certificate">চারিত্রিক সনদ</Link>
-                <Link href="/family-certificate">পারিবারিক সনদ</Link>
-                <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
-                <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
-                <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
-                <Link href="/married-certificate">বিবাহিত সনদ</Link>
-                <Link href="/unmarried-certificate">অবিবাহিত সনদ</Link>
-                <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদ</Link>
-                <Link href="/same-name-certificate">একই নামের সনদ</Link>
+                 <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+                  <CollapsibleTrigger className="w-full">
+                      <div className="sidebar-header">
+                        <h2>ড্যাশবোর্ড</h2>
+                        <ChevronDown className={`chevron-icon ${isMenuOpen ? 'open' : ''}`} />
+                      </div>
+                  </CollapsibleTrigger>
+                  <p className="sidebar-subtitle">নাগরিক সেবার জন্য নির্বাচন করুনঃ</p>
+                  <CollapsibleContent className="sidebar-menu">
+                    <Link href="/citizen-info">নাগরিক সনদ</Link>
+                    <Link href="/character-certificate">চারিত্রিক সনদ</Link>
+                    <Link href="/family-certificate">পারিবারিক সনদ</Link>
+                    <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
+                    <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
+                    <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
+                    <Link href="/married-certificate">বিবাহিত সনদ</Link>
+                    <Link href="/unmarried-certificate">অবিবাহিত সনদ</Link>
+                    <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদ</Link>
+                    <Link href="/same-name-certificate">একই নামের সনদ</Link>
+                   </CollapsibleContent>
+                </Collapsible>
             </div>
 
             <div className="main">

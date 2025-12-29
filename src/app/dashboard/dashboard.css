@@ -20,41 +20,32 @@ body{
     padding:25px 15px;
     display:flex;
     flex-direction:column;
-    transition:0.3s;
+    transition:width 0.3s;
 }
 
 .sidebar.collapsed{
     width:70px;
 }
 
-.sidebar h2{
-    text-align:center;
-    margin-bottom:10px;
-    transition:0.3s;
-}
-.sidebar.collapsed h2{
-    opacity:0;
-    pointer-events:none;
-    margin-bottom: 0;
-    height: 0;
+.sidebar.collapsed .sidebar-header,
+.sidebar.collapsed .sidebar-menu {
+    transition: all 0.3s;
 }
 
-.sidebar .sidebar-subtitle {
-    text-align: center;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    font-size: 14px;
-    color: #e0e0e0;
-    transition:0.3s;
+
+.sidebar.collapsed .sidebar-header {
+    flex-direction: column;
+    align-items: center;
 }
 
+.sidebar.collapsed h2,
 .sidebar.collapsed .sidebar-subtitle {
     opacity:0;
     pointer-events:none;
     margin: 0;
     height: 0;
+    white-space: nowrap;
 }
-
 
 .sidebar a{
     color:white;
@@ -67,8 +58,17 @@ body{
     font-size:16px;
     white-space: nowrap;
 }
-.sidebar.collapsed a{
-    text-align:center;
+
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar.collapsed a span{
+   display: none;
+}
+
+.sidebar.collapsed a {
+    text-align: center;
 }
 
 /* Main Area */
@@ -233,4 +233,32 @@ body.dark .card h3 {
     .grid-large {
         grid-column: span 1;
     }
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 10px 0;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+}
+
+.sidebar-header .chevron-icon {
+    transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-header .chevron-icon.open {
+    transform: rotate(180deg);
+}
+
+.sidebar-subtitle {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #e0e0e0;
 }
