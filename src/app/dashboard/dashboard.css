@@ -59,8 +59,13 @@ body{
     white-space: nowrap;
 }
 
-.sidebar a:hover {
+.sidebar a:hover, .sidebar-menu-trigger:hover {
     background-color: rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-link {
+    font-size: 1.5rem; /* 24px */
+    font-weight: 700;
 }
 
 .sidebar.collapsed a span{
@@ -235,17 +240,25 @@ body.dark .card h3 {
     }
 }
 
+.sidebar-menu-trigger {
+    width: 100%;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 10px 0;
+    transition:0.3s;
+}
+
 .sidebar-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    cursor: pointer;
-    padding: 10px 0;
+    width: 100%;
+    padding: 0 15px;
 }
 
 .sidebar-header h2 {
     margin: 0;
-    font-size: 1.5rem; /* 24px */
+    font-size: 1.2rem;
     font-weight: 700;
 }
 

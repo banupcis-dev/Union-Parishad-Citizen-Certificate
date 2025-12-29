@@ -71,15 +71,16 @@ export default function DashboardPage() {
 
         <div className="wrapper">
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
-                 <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen}>
-                  <CollapsibleTrigger className="w-full">
+                 <Link href="/dashboard" className="dashboard-link">ড্যাশবোর্ড</Link>
+                 <Collapsible open={isMenuOpen} onOpenChange={setIsMenuOpen} className="w-full">
+                  <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                       <div className="sidebar-header">
-                        <h2>ড্যাশবোর্ড</h2>
+                        <h2>নাগরিক সেবা</h2>
                         <ChevronDown className={`chevron-icon ${isMenuOpen ? 'open' : ''}`} />
                       </div>
                   </CollapsibleTrigger>
                   <CollapsibleContent className="sidebar-menu">
-                    <p className="sidebar-subtitle">নাগরিক সেবার জন্য নির্বাচন করুনঃ</p>
+                    <p className="sidebar-subtitle">সেবার জন্য নির্বাচন করুনঃ</p>
                     <Link href="/citizen-info">নাগরিক সনদ</Link>
                     <Link href="/character-certificate">চারিত্রিক সনদ</Link>
                     <Link href="/family-certificate">পারিবারিক সনদ</Link>
@@ -99,14 +100,7 @@ export default function DashboardPage() {
                     <DashboardStats />
                 </div>
                 <div className="grid-container mt-5">
-                    <Card className="grid-large">
-                        <CardHeader>
-                          <CardTitle>সাম্প্রতিক আবেদনসমূহ</CardTitle>
-                        </CardHeader>
-                        <CardContent className="pl-2">
-                           {/* Future content will go here */}
-                        </CardContent>
-                    </Card>
+                    {/* Main content goes here */}
                 </div>
             </div>
         </div>
