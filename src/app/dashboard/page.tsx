@@ -9,6 +9,7 @@ import DashboardStats from "@/components/dashboard-stats";
 import {
   Card,
   CardContent,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -24,39 +25,17 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const applications = [
-  {
-    name: "মোঃ রহমত আলী",
-    certificateType: "নাগরিকত্ব সনদ",
-    phone: "০১৭********",
-    avatar: "https://github.com/shadcn.png",
-  },
-  {
-    name: "ফাতেমা বেগম",
-    certificateType: "ওয়ারিশ সনদ",
-    phone: "০১৯********",
-    avatar: "https://github.com/shadcn.png",
-  },
-  {
-    name: "আব্দুল করিম",
-    certificateType: "ট্রেড লাইসেন্স",
-    phone: "০১৮********",
-    avatar: "https://github.com/shadcn.png",
-  },
-  {
-    name: "সুমন আহমেদ",
-    certificateType: "নাগরিকত্ব সনদ",
-    phone: "০১৫********",
-    avatar: "https://github.com/shadcn.png",
-  },
-  {
-    name: "নাসরিন সুলতানা",
-    certificateType: "পারিবারিক সনদ",
-    phone: "০১৬********",
-    avatar: "https://github.com/shadcn.png",
-  },
+const certificateTypes = [
+  { name: "নাগরিক সনদ", link: "/citizen-info" },
+  { name: "চারিত্রিক সনদ", link: "/character-certificate" },
+  { name: "পারিবারিক সনদ", link: "/family-certificate" },
+  { name: "বার্ষিক আয়ের সনদ", link: "/annual-income-certificate" },
+  { name: "ওয়ারিশ সনদ", link: "/heir-certificate" },
+  { name: "ট্রেড লাইসেন্স", link: "/trade-license" },
+  { name: "অবিবাহিত সনদ", link: "/unmarried-certificate" },
+  { name: "বিবাহিত সনদ", link: "/married-certificate" },
+  { name: "একমাত্র বিবাহিত সনদ", link: "/single-married-certificate" },
 ];
-
 
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
@@ -115,6 +94,7 @@ export default function DashboardPage() {
                 <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link>
                 <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
                 <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
+                <Link href="/same-name-certificate">একই নামের সনদ</Link>
             </div>
 
             <div className="main">
@@ -130,27 +110,18 @@ export default function DashboardPage() {
                            <Table>
                               <TableHeader>
                                 <TableRow>
-                                  <TableHead>ছবি</TableHead>
-                                  <TableHead>আবেদনকারীর নাম</TableHead>
-                                  <TableHead>সনদের ধরণ</TableHead>
-                                  <TableHead>মোবাইল নম্বর</TableHead>
-                                  <TableHead className="text-right">বিস্তারিত</TableHead>
+                                  <TableHead>সনদের নাম</TableHead>
+                                  <TableHead className="text-right">আবেদন</TableHead>
                                 </TableRow>
                               </TableHeader>
                               <TableBody>
-                                {applications.map((app, index) => (
+                                {certificateTypes.map((cert, index) => (
                                   <TableRow key={index}>
-                                    <TableCell>
-                                      <Avatar className="h-10 w-10">
-                                        <AvatarImage src={app.avatar} alt={app.name} />
-                                        <AvatarFallback>{app.name.charAt(0)}</AvatarFallback>
-                                      </Avatar>
-                                    </TableCell>
-                                    <TableCell>{app.name}</TableCell>
-                                    <TableCell>{app.certificateType}</TableCell>
-                                    <TableCell>{app.phone}</TableCell>
+                                    <TableCell className="font-medium">{cert.name}</TableCell>
                                     <TableCell className="text-right">
-                                      <Button variant="outline" size="sm">দেখুন</Button>
+                                      <Button asChild variant="outline" size="sm">
+                                        <Link href={cert.link}>আবেদন করুন</Link>
+                                      </Button>
                                     </TableCell>
                                   </TableRow>
                                 ))}
