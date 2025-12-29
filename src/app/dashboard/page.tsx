@@ -164,6 +164,7 @@ export default function DashboardPage() {
             <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদ</Link>
             <Link href="/trade-license">ট্রেড লাইসেন্স</Link>
             <Link href="/same-name-certificate">একই নামের সনদ</Link>
+            <Link href="/heir-certificate">ওয়ারিশ সনদ</Link>
             <Link href="#">নাগরিক তথ্য</Link>
           </div>
           <Link href="#">রেজিষ্টার</Link>
