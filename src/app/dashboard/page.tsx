@@ -1,10 +1,9 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from 'next/link';
 import { AddressInfo } from "@/lib/types";
-import styles from './dashboard.css';
+import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import RecentApplications from "@/components/recent-applications";
 import ApplicationChart from "@/components/application-chart";
