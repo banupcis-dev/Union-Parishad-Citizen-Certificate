@@ -69,6 +69,7 @@ export const CitizenInfoSchema = z.object({
 
 export const SameNameCertificateSchema = CitizenInfoSchema.extend({
   nickname: z.string().min(1, 'প্রকাশে নাম / ওরফে নাম আবশ্যক'),
+  nickname_en: z.string().min(1, 'Nickname (in English) is required').regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
 });
 
 

@@ -111,7 +111,8 @@ export default function SameNameApplicationPreview({ data }: PreviewProps) {
                 <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">আবেদনকারীর তথ্য</h2>
                 <InfoRow label="নাম (বাংলায়)" value={data.name_bn} />
                 <InfoRow label="Name (in English)" value={data.name_en} />
-                 <InfoRow label="প্রকাশে নাম / ওরফে নাম" value={data.nickname} />
+                 <InfoRow label="প্রকাশে নাম / ওরফে নাম (বাংলায়)" value={data.nickname} />
+                 <InfoRow label="Nickname (in English)" value={data.nickname_en} />
                 <InfoRow label="জন্ম তারিখ" value={new Date(data.dob).toLocaleDateString('bn-BD')} />
                 <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.nid} />
                  <InfoRow label="লিঙ্গ" value={data.gender} />

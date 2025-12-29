@@ -386,6 +386,7 @@ export default function SameNameCertificateForm({ onSubmit, onAddressChange }: A
       name_bn: "",
       name_en: "",
       nickname: "",
+      nickname_en: "",
       dob: "",
       nid: "",
       gender: "",
@@ -453,7 +454,7 @@ export default function SameNameCertificateForm({ onSubmit, onAddressChange }: A
   const nextStep = async () => {
     let fieldsToValidate: (keyof ApplicationFormValues | 'birth_address')[] = [];
     if (step === 1) {
-      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nickname', 'nid', 'dob', 'gender', 'resident_type', 'nationality_bn', 'nationality_en', 'profession', 'education', 'birth_address'];
+      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nickname', 'nickname_en', 'nid', 'dob', 'gender', 'resident_type', 'nationality_bn', 'nationality_en', 'profession', 'education', 'birth_address'];
     } else if (step === 2) {
       fieldsToValidate = ['father_name_bn', 'father_name_en', 'mother_name_bn', 'mother_name_en'];
     } else if (step === 3) {
@@ -551,19 +552,34 @@ export default function SameNameCertificateForm({ onSubmit, onAddressChange }: A
                         )}
                     />
                     </div>
-                    <FormField
-                        control={form.control}
-                        name="nickname"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>প্রকাশে নাম / ওরফে নাম</FormLabel>
-                            <FormControl>
-                            <Input placeholder="ডাকনাম বা অন্য পরিচিত নাম" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      <FormField
+                          control={form.control}
+                          name="nickname"
+                          render={({ field }) => (
+                          <FormItem>
+                              <FormLabel>প্রকাশে নাম / ওরফে নাম (বাংলায়)</FormLabel>
+                              <FormControl>
+                              <Input placeholder="ডাকনাম বা অন্য পরিচিত নাম" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                          </FormItem>
+                          )}
+                      />
+                      <FormField
+                          control={form.control}
+                          name="nickname_en"
+                          render={({ field }) => (
+                          <FormItem>
+                              <FormLabel>Nickname (in English)</FormLabel>
+                              <FormControl>
+                              <Input placeholder="Nickname or alias" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                          </FormItem>
+                          )}
+                      />
+                    </div>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <FormField control={form.control} name="nid" render={({ field }) => ( <FormItem><FormLabel>১৭ ডিজিটের জন্ম নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Birth Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
                     <FormField control={form.control} name="dob" render={({ field }) => ( <FormItem><FormLabel>জন্ম তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
@@ -760,27 +776,29 @@ export default function SameNameCertificateForm({ onSubmit, onAddressChange }: A
         
         {step === 4 && (
           <>
-            <div className="space-y-4 rounded-lg border p-6">
-                <SectionTitle title="প্রত্যয়ন" />
-                <FormField
-                  control={form.control}
-                  name="declaration"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow-sm">
-                      <FormControl>
-                        <Checkbox checked={field.value} onCheckedChange={field.onChange} />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel>প্রত্যয়ন</FormLabel>
-                        <FormDescription>
-                        আমি এই মর্মে প্রত্যয়ন করিতেছি যে, আমার জ্ঞান ও বিশ্বাস মতে উপরে বর্ণিত সকল তথ্য সঠিক ও নির্ভুল।
-                        </FormDescription>
-                        <FormMessage />
-                      </div>
-                    </FormItem>
-                  )}
-                />
-            </div>
+             <FormField
+              control={form.control}
+              name="declaration"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel>
+                      প্রত্যয়ন
+                    </FormLabel>
+                    <FormDescription>
+                      আমি এই মর্মে প্রত্যয়ন করিতেছি যে, আমার জ্ঞান ও বিশ্বাস মতে উপরে বর্ণিত সকল তথ্য সঠিক ও নির্ভুল।
+                    </FormDescription>
+                     <FormMessage />
+                  </div>
+                </FormItem>
+              )}
+            />
             
             <div className="space-y-4 rounded-lg border p-6 text-center">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
