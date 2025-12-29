@@ -245,6 +245,8 @@ body.dark .card h3 {
 
 .sidebar-header h2 {
     margin: 0;
+    font-size: 1.5rem; /* 24px */
+    font-weight: 700;
 }
 
 .sidebar-header .chevron-icon {
@@ -256,9 +258,10 @@ body.dark .card h3 {
 }
 
 .sidebar-subtitle {
-    text-align: center;
+    text-align: left;
     margin-top: 10px;
     margin-bottom: 10px;
     font-size: 14px;
     color: #e0e0e0;
+    padding-left: 15px;
 }

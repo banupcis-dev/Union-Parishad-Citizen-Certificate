@@ -13,6 +13,12 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export default function DashboardPage() {
     const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
@@ -72,8 +78,8 @@ export default function DashboardPage() {
                         <ChevronDown className={`chevron-icon ${isMenuOpen ? 'open' : ''}`} />
                       </div>
                   </CollapsibleTrigger>
-                  <p className="sidebar-subtitle">নাগরিক সেবার জন্য নির্বাচন করুনঃ</p>
                   <CollapsibleContent className="sidebar-menu">
+                    <p className="sidebar-subtitle">নাগরিক সেবার জন্য নির্বাচন করুনঃ</p>
                     <Link href="/citizen-info">নাগরিক সনদ</Link>
                     <Link href="/character-certificate">চারিত্রিক সনদ</Link>
                     <Link href="/family-certificate">পারিবারিক সনদ</Link>
@@ -91,6 +97,16 @@ export default function DashboardPage() {
             <div className="main">
                  <div className="cards">
                     <DashboardStats />
+                </div>
+                <div className="grid-container mt-5">
+                    <Card className="grid-large">
+                        <CardHeader>
+                          <CardTitle>সাম্প্রতিক আবেদনসমূহ</CardTitle>
+                        </CardHeader>
+                        <CardContent className="pl-2">
+                           {/* Future content will go here */}
+                        </CardContent>
+                    </Card>
                 </div>
             </div>
         </div>
