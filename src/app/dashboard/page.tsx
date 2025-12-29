@@ -28,7 +28,6 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import RecentApplications from "@/components/recent-applications";
 import ApplicationChart from "@/components/application-chart";
 
 interface UserInfo {
@@ -53,9 +52,10 @@ export default function DashboardPage() {
           setUnionInfo(JSON.parse(storedUnionInfo));
         }
         
-        const storedUserInfo = localStorage.getItem('userInfo');
+        const storedUserInfo = localStorage.getItem("userInfo");
         if (storedUserInfo) {
-            setUserInfo(JSON.parse(storedUserInfo));
+          const userInfo = JSON.parse(storedUserInfo);
+          setUserInfo(userInfo);
         }
     }, []);
 
@@ -194,14 +194,6 @@ export default function DashboardPage() {
                 </div>
                 <div className="grid-container mt-5">
                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <Card className="lg:col-span-2">
-                        <CardHeader>
-                            <CardTitle>সাম্প্রতিক আবেদনসমূহ</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <RecentApplications />
-                        </CardContent>
-                        </Card>
                         <Card>
                         <CardHeader>
                             <CardTitle>মাসিক আবেদনের হার</CardTitle>
@@ -220,3 +212,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
