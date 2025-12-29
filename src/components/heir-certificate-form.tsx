@@ -404,7 +404,7 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
       
       deceased_permanent_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       
-      heirs: [{ serial_no: "১", name: "", nid: "", dob: "", relation: "", comment: "" }],
+      heirs: [{ serial_no: "১", name: "", name_en: "", nid: "", dob: "", relation: "", relation_en: "", status: "জীবিত", comment: "" }],
       
       declaration: false,
       applicant_signature_name: ""
@@ -440,17 +440,15 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
   const nextStep = async () => {
     let fieldsToValidate: any[] = [];
     if (step === 1) {
-      fieldsToValidate = ['deceased_name_bn', 'deceased_name_en', 'deceased_death_cert_no', 'deceased_dod'];
+      fieldsToValidate = ['deceased_name_bn', 'deceased_name_en', 'deceased_death_cert_no', 'deceased_dod', 'deceased_permanent_address'];
     } else if (step === 2) {
       fieldsToValidate = ['deceased_father_name_bn', 'deceased_father_name_en', 'deceased_mother_name_bn', 'deceased_mother_name_en'];
        if (watchIsDeceasedMarried) {
         fieldsToValidate.push('deceased_spouse_name_bn', 'deceased_spouse_name_en');
       }
     } else if (step === 3) {
-      fieldsToValidate = ['deceased_permanent_address'];
+      fieldsToValidate = ['heirs'];
     } else if (step === 4) {
-      fieldsToValidate = ['heirs']
-    } else if (step === 5) {
       fieldsToValidate = ['applicant_photo', 'applicant_name_bn', 'applicant_name_en', 'applicant_nid', 'applicant_dob', 'applicant_relation_with_deceased', 'declaration', 'applicant_signature_name'];
     }
 
@@ -473,8 +471,8 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
   return (
     <Form {...form}>
        <div className="mb-8">
-          <Progress value={(step / 5) * 100} className="w-full" />
-          <p className="text-center text-sm text-muted-foreground mt-2">ধাপ {step} / 5</p>
+          <Progress value={(step / 4) * 100} className="w-full" />
+          <p className="text-center text-sm text-muted-foreground mt-2">ধাপ {step} / 4</p>
       </div>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
@@ -490,6 +488,10 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
                         <FormField control={form.control} name="deceased_death_cert_no" render={({ field }) => ( <FormItem><FormLabel>মৃত ব্যক্তির ১৭ ডিজিটের মৃত্যু নিবন্ধন নম্বর</FormLabel><FormControl><Input placeholder="17-digit Death Registration Number" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
                         <FormField control={form.control} name="deceased_dod" render={({ field }) => ( <FormItem><FormLabel>মৃত্যুর তারিখ</FormLabel><FormControl><Input type="date" {...field} /></FormControl><FormMessage /></FormItem> )} />
                     </div>
+                </div>
+                 <div className="space-y-4 rounded-lg border p-6">
+                    <SectionTitle title="মৃত ব্যক্তির স্থায়ী ঠিকানা" />
+                    <AddressFields form={form} fieldName="deceased_permanent_address" onAddressChange={onAddressChange} />
                 </div>
             </>
         )}
@@ -545,29 +547,23 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
             )}
           </div>
         )}
-
-        {step === 3 && (
-          <>
-            <div className="space-y-4 rounded-lg border p-6">
-                <SectionTitle title="মৃত ব্যক্তির স্থায়ী ঠিকানা" />
-                <AddressFields form={form} fieldName="deceased_permanent_address" onAddressChange={onAddressChange} />
-            </div>
-          </>
-        )}
         
-        {step === 4 && (
+        {step === 3 && (
             <div className="space-y-4 rounded-lg border p-6">
                 <SectionTitle title="ওয়ারিশগণের তালিকা" />
                 <div className="rounded-md border">
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-[8%]">ক্রমিক নং</TableHead>
-                                <TableHead className="w-[22%]">ওয়ারিশের নাম</TableHead>
-                                <TableHead className="w-[20%]">জন্ম নিবন্ধন</TableHead>
-                                <TableHead className="w-[15%]">জন্ম তারিখ</TableHead>
-                                <TableHead className="w-[15%]">সম্পর্ক</TableHead>
-                                <TableHead className="w-[15%]">মন্তব্য</TableHead>
+                                <TableHead className="w-[5%]">ক্রমিক নং</TableHead>
+                                <TableHead className="w-[15%]">ওয়ারিশগণের নাম (বাংলায়)</TableHead>
+                                <TableHead className="w-[15%]">ওয়ারিশগণের নাম (ইংরেজিতে)</TableHead>
+                                <TableHead className="w-[15%]">জন্ম নিবন্ধন নম্বর</TableHead>
+                                <TableHead className="w-[10%]">জন্ম তারিখ</TableHead>
+                                <TableHead className="w-[10%]">সম্পর্ক (বাংলায়)</TableHead>
+                                <TableHead className="w-[10%]">সম্পর্ক (ইংরেজিতে)</TableHead>
+                                <TableHead className="w-[10%]">বর্তমান অবস্থা</TableHead>
+                                <TableHead className="w-[10%]">মন্তব্য</TableHead>
                                 <TableHead className="w-[5%]"></TableHead>
                             </TableRow>
                         </TableHeader>
@@ -580,6 +576,9 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
                                 <TableCell>
                                     <FormField control={form.control} name={`heirs.${index}.name`} render={({ field }) => ( <FormItem><FormControl><Input placeholder="নাম" {...field} /></FormControl><FormMessage /></FormItem> )} />
                                 </TableCell>
+                                 <TableCell>
+                                    <FormField control={form.control} name={`heirs.${index}.name_en`} render={({ field }) => ( <FormItem><FormControl><Input placeholder="Name" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                                </TableCell>
                                 <TableCell>
                                     <FormField control={form.control} name={`heirs.${index}.nid`} render={({ field }) => ( <FormItem><FormControl><Input placeholder="জন্ম নিবন্ধন নম্বর" {...field} maxLength={17} /></FormControl><FormMessage /></FormItem> )} />
                                 </TableCell>
@@ -588,6 +587,12 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
                                 </TableCell>
                                 <TableCell>
                                     <FormField control={form.control} name={`heirs.${index}.relation`} render={({ field }) => ( <FormItem><FormControl><Input placeholder="সম্পর্ক" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                                </TableCell>
+                                 <TableCell>
+                                    <FormField control={form.control} name={`heirs.${index}.relation_en`} render={({ field }) => ( <FormItem><FormControl><Input placeholder="Relation" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                                </TableCell>
+                                <TableCell>
+                                    <FormField control={form.control} name={`heirs.${index}.status`} render={({ field }) => ( <FormItem><Select onValueChange={field.onChange} defaultValue={field.value}><FormControl><SelectTrigger><SelectValue placeholder="অবস্থা" /></SelectTrigger></FormControl><SelectContent><SelectItem value="জীবিত">জীবিত</SelectItem><SelectItem value="মৃত">মৃত</SelectItem></SelectContent></Select><FormMessage /></FormItem> )} />
                                 </TableCell>
                                 <TableCell>
                                     <FormField control={form.control} name={`heirs.${index}.comment`} render={({ field }) => ( <FormItem><FormControl><Input placeholder="মন্তব্য" {...field} /></FormControl><FormMessage /></FormItem> )} />
@@ -600,14 +605,14 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
                         </TableBody>
                     </Table>
                 </div>
-                 <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => { const nextSerial = fields.length + 1; const bengaliSerial = new Intl.NumberFormat('bn-BD').format(nextSerial); append({ serial_no: bengaliSerial, name: "", nid: "", dob: "", relation: "", comment: "" }); }} >
+                 <Button type="button" variant="outline" size="sm" className="mt-2" onClick={() => { const nextSerial = fields.length + 1; const bengaliSerial = new Intl.NumberFormat('bn-BD').format(nextSerial); append({ serial_no: bengaliSerial, name: "", name_en: "", nid: "", dob: "", relation: "", relation_en: "", status: "জীবিত", comment: "" }); }} >
                     <PlusCircle className="mr-2 h-4 w-4" />
                     আরও ওয়ারিশ যোগ করুন
                 </Button>
             </div>
         )}
 
-        {step === 5 && (
+        {step === 4 && (
           <>
             <div className="space-y-4 rounded-lg border p-6">
                 <SectionTitle title="আবেদনকারীর তথ্য" />
@@ -693,13 +698,13 @@ export default function HeirCertificateForm({ onSubmit, onAddressChange }: HeirC
               </Button>
             )}
             <div className="flex-grow" />
-            {step < 5 && (
+            {step < 4 && (
               <Button type="button" onClick={nextStep} className="ml-auto">
                 পরবর্তী ধাপ
                 <ArrowRight className="ml-2" />
               </Button>
             )}
-            {step === 5 && (
+            {step === 4 && (
               <Button type="submit" disabled={isSubmitting} className="ml-auto">
               {isSubmitting ? (
                 <>
