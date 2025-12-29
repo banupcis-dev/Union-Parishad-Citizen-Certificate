@@ -36,7 +36,7 @@ export default function DashboardPage() {
         photo: "https://github.com/shadcn.png",
     });
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-    const [openMenu, setOpenMenu] = useState<string | null>('services');
+    const [openMenu, setOpenMenu] = useState<string | null>(null);
 
      useEffect(() => {
         const storedUnionInfo = localStorage.getItem('selectedUnion');
