@@ -37,8 +37,8 @@ export default function DashboardPage() {
         photo: "https://github.com/shadcn.png",
     });
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-    const [openMenu, setOpenMenu] = useState<string | null>('services');
-    const [openSubMenu, setOpenSubMenu] = useState<string | null>('citizen-certificate');
+    const [openMenu, setOpenMenu] = useState<string | null>(null);
+    const [openSubMenu, setOpenSubMenu] = useState<string | null>(null);
 
      useEffect(() => {
         const storedUnionInfo = localStorage.getItem('selectedUnion');
@@ -399,10 +399,5 @@ export default function DashboardPage() {
         </div>
     </div>
   );
-}
-
-
-
-    
 
     
