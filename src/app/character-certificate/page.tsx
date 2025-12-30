@@ -41,6 +41,9 @@ export default function CharacterCertificatePage() {
 
     } catch (error) {
       console.error("Submission error:", error);
+      if (error instanceof z.ZodError) {
+        console.error("Zod Errors:", error.errors);
+      }
       toast({
         variant: "destructive",
         title: "একটি সমস্যা হয়েছে",
