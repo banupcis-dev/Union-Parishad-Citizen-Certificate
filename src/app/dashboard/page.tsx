@@ -165,7 +165,7 @@ export default function DashboardPage() {
                                 <Link href="#">চারিত্রিক সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
                                 <Link href="#">চারিত্রিক সনদের সংশোধনের জন্য আবেদন করুন</Link>
                                 <Link href="#">চারিত্রিক সনদের আবেদনসমূহ</Link>
-                                <Link href="#">পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">চারিত্রিক সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
                                 <Link href="#">চারিত্রিক সনদের সংশোধনের আবেদনসমূহ</Link>
                            </CollapsibleContent>
                         </Collapsible>
