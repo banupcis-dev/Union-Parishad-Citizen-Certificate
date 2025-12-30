@@ -170,14 +170,166 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
 
-                        <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
-                        <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
-                        <Link href="/heir-certificate"><span>ওয়ারিশ সনদ</span></Link>
-                        <Link href="/trade-license"><span>ট্রেড লাইসেন্স</span></Link>
-                        <Link href="/married-certificate"><span>বিবাহিত সনদ</span></Link>
-                        <Link href="/unmarried-certificate"><span>অবিবাহিত সনদ</span></Link>
-                        <Link href="/single-married-certificate"><span>একমাত্র বিবাহিত সনদ</span></Link>
-                        <Link href="/same-name-certificate"><span>একই নামের সনদ</span></Link>
+                        <Collapsible open={openSubMenu === 'family-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'family-certificate' ? null : 'family-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>পারিবারিক সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'family-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/family-certificate">পারিবারিক সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">পারিবারিক সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">পারিবারিক সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">পারিবারিক সনদের আবেদনসমূহ</Link>
+                                <Link href="#">পারিবারিক সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">পারিবারিক সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+
+                        <Collapsible open={openSubMenu === 'annual-income-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'annual-income-certificate' ? null : 'annual-income-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>বার্ষিক আয়ের সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'annual-income-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">বার্ষিক আয়ের সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">বার্ষিক আয়ের সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">বার্ষিক আয়ের সনদের আবেদনসমূহ</Link>
+                                <Link href="#">বার্ষিক আয়ের সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">বার্ষিক আয়ের সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+
+                        <Collapsible open={openSubMenu === 'heir-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'heir-certificate' ? null : 'heir-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>ওয়ারিশ সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'heir-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/heir-certificate">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">ওয়ারিশ সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">ওয়ারিশ সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">ওয়ারিশ সনদের আবেদনসমূহ</Link>
+                                <Link href="#">ওয়ারিশ সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">ওয়ারিশ সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+
+                        <Collapsible open={openSubMenu === 'trade-license'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'trade-license' ? null : 'trade-license')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>ট্রেড লাইসেন্স</span>
+                                    </h3>
+                                    {openSubMenu === 'trade-license' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/trade-license">ট্রেড লাইসেন্সের জন্য আবেদন করুন</Link>
+                                <Link href="#">ট্রেড লাইসেন্সের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">ট্রেড লাইসেন্সের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">ট্রেড লাইসেন্সের আবেদনসমূহ</Link>
+                                <Link href="#">ট্রেড লাইসেন্স পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">ট্রেড লাইসেন্সের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+                        
+                        <Collapsible open={openSubMenu === 'married-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'married-certificate' ? null : 'married-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>বিবাহিত সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'married-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/married-certificate">বিবাহিত সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">বিবাহিত সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">বিবাহিত সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">বিবাহিত সনদের আবেদনসমূহ</Link>
+                                <Link href="#">বিবাহিত সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">বিবাহিত সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+                        
+                        <Collapsible open={openSubMenu === 'unmarried-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'unmarried-certificate' ? null : 'unmarried-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>অবিবাহিত সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'unmarried-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/unmarried-certificate">অবিবাহিত সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">অবিবাহিত সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">অবিবাহিত সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">অবিবাহিত সনদের আবেদনসমূহ</Link>
+                                <Link href="#">অবিবাহিত সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">অবিবাহিত সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+                        
+                        <Collapsible open={openSubMenu === 'single-married-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'single-married-certificate' ? null : 'single-married-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>একমাত্র বিবাহিত সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'single-married-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">একমাত্র বিবাহিত সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">একমাত্র বিবাহিত সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">একমাত্র বিবাহিত সনদের আবেদনসমূহ</Link>
+                                <Link href="#">একমাত্র বিবাহিত সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">একমাত্র বিবাহিত সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+
+                        <Collapsible open={openSubMenu === 'same-name-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'same-name-certificate' ? null : 'same-name-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>একই নামের সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'same-name-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/same-name-certificate">একই নামের সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">একই নামের সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">একই নামের সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">একই নামের সনদের আবেদনসমূহ</Link>
+                                <Link href="#">একই নামের সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">একই নামের সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+
                     </CollapsibleContent>
                 </Collapsible>
 
@@ -244,3 +396,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
