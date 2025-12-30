@@ -26,8 +26,11 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-2 border-b">
             <div className="flex items-center gap-2">
+                {banupcisLogo && (
+                  <Image src={banupcisLogo.imageUrl} alt={banupcisLogo.description} width={32} height={32} data-ai-hint={banupcisLogo.imageHint} />
+                )}
                 <div className="text-sm text-gray-500">
-                    গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
+                    গণপ্রজাতন্ত্রী বাংলাদেশ স্থানীয় সরকার
                 </div>
             </div>
             <div className="flex items-center gap-4">
@@ -43,9 +46,6 @@ export default function Home() {
             </div>
           </div>
           <div className="flex justify-between items-center py-4">
-             <div className="flex items-center gap-4">
-                <h1 className="text-2xl font-bold text-primary font-headline">Banupcis</h1>
-            </div>
             <nav className="hidden md:flex items-center gap-6">
                 <NavLink href="/">হোম</NavLink>
                 <NavLink href="/citizen-info">নাগরিক সেবা</NavLink>
