@@ -57,6 +57,10 @@ export default function DashboardPage() {
         setIsSidebarCollapsed(!isSidebarCollapsed);
     };
 
+    const handleSubMenuToggle = (name: string) => {
+        setOpenSubMenu(openSubMenu === name ? null : name);
+    };
+
   return (
     <div>
       <div className="full-header">
@@ -130,7 +134,7 @@ export default function DashboardPage() {
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
-                        <Collapsible open={openSubMenu === 'citizen-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'citizen-certificate' ? null : 'citizen-certificate')}>
+                        <Collapsible open={openSubMenu === 'citizen-certificate'} onOpenChange={() => handleSubMenuToggle('citizen-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -150,7 +154,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
 
-                         <Collapsible open={openSubMenu === 'character-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'character-certificate' ? null : 'character-certificate')}>
+                         <Collapsible open={openSubMenu === 'character-certificate'} onOpenChange={() => handleSubMenuToggle('character-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -170,7 +174,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
 
-                        <Collapsible open={openSubMenu === 'family-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'family-certificate' ? null : 'family-certificate')}>
+                        <Collapsible open={openSubMenu === 'family-certificate'} onOpenChange={() => handleSubMenuToggle('family-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -190,7 +194,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
 
-                        <Collapsible open={openSubMenu === 'annual-income-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'annual-income-certificate' ? null : 'annual-income-certificate')}>
+                        <Collapsible open={openSubMenu === 'annual-income-certificate'} onOpenChange={() => handleSubMenuToggle('annual-income-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -210,7 +214,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
 
-                        <Collapsible open={openSubMenu === 'heir-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'heir-certificate' ? null : 'heir-certificate')}>
+                        <Collapsible open={openSubMenu === 'heir-certificate'} onOpenChange={() => handleSubMenuToggle('heir-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -230,7 +234,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
 
-                        <Collapsible open={openSubMenu === 'trade-license'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'trade-license' ? null : 'trade-license')}>
+                        <Collapsible open={openSubMenu === 'trade-license'} onOpenChange={() => handleSubMenuToggle('trade-license')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -250,7 +254,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
                         
-                        <Collapsible open={openSubMenu === 'married-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'married-certificate' ? null : 'married-certificate')}>
+                        <Collapsible open={openSubMenu === 'married-certificate'} onOpenChange={() => handleSubMenuToggle('married-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -270,7 +274,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
                         
-                        <Collapsible open={openSubMenu === 'unmarried-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'unmarried-certificate' ? null : 'unmarried-certificate')}>
+                        <Collapsible open={openSubMenu === 'unmarried-certificate'} onOpenChange={() => handleSubMenuToggle('unmarried-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -290,7 +294,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
                         
-                        <Collapsible open={openSubMenu === 'single-married-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'single-married-certificate' ? null : 'single-married-certificate')}>
+                        <Collapsible open={openSubMenu === 'single-married-certificate'} onOpenChange={() => handleSubMenuToggle('single-married-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -310,7 +314,7 @@ export default function DashboardPage() {
                            </CollapsibleContent>
                         </Collapsible>
 
-                        <Collapsible open={openSubMenu === 'same-name-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'same-name-certificate' ? null : 'same-name-certificate')}>
+                        <Collapsible open={openSubMenu === 'same-name-certificate'} onOpenChange={() => handleSubMenuToggle('same-name-certificate')}>
                            <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
                                 <div className="submenu-header">
                                     <h3 className="submenu-title">
@@ -398,5 +402,7 @@ export default function DashboardPage() {
 }
 
 
+
+    
 
     
