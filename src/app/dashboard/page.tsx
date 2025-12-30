@@ -138,7 +138,7 @@ export default function DashboardPage() {
                             </CollapsibleTrigger>
                             <CollapsibleContent className="sidebar-menu">
                                 <Link href="#"><span className="ml-8 text-xs">নাগরিক সনদের আবেদনসমূহ</span></Link>
-                                <Link href="#"><span className="ml-8 text-xs">সনদ পূর্ণমুদ্রনের জন্য আবেদনসমূহ</span></Link>
+                                <Link href="#"><span className="ml-8 text-xs">সনদ পুনঃমুদ্রণের জন্য আবেদনসমূহ</span></Link>
                             </CollapsibleContent>
                         </Collapsible>
                         <Collapsible>
@@ -150,7 +150,7 @@ export default function DashboardPage() {
                             </CollapsibleTrigger>
                             <CollapsibleContent className="sidebar-menu">
                                 <Link href="#"><span className="ml-8 text-xs">চারিত্রিক সনদের আবেদনসমূহ</span></Link>
-                                <Link href="#"><span className="ml-8 text-xs">সনদ পূর্ণমুদ্রনের জন্য আবেদনসমূহ</span></Link>
+                                <Link href="#"><span className="ml-8 text-xs">সনদ পুনঃমুদ্রণের জন্য আবেদনসমূহ</span></Link>
                             </CollapsibleContent>
                         </Collapsible>
                         <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
