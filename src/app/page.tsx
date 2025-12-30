@@ -113,7 +113,14 @@ export default function Home() {
                         </DropdownMenuPortal>
                     </DropdownMenuSub>
                     <DropdownMenuItem asChild><Link href="#">ভূমি অফিস</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="#">কৃষি অফিস</Link></DropdownMenuItem>
+                     <DropdownMenuSub>
+                        <DropdownMenuSubTrigger>কৃষি অফিস</DropdownMenuSubTrigger>
+                        <DropdownMenuPortal>
+                            <DropdownMenuSubContent>
+                                <DropdownMenuItem asChild><Link href="#">জনাব মোক্তা আক্তার</Link></DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                        </DropdownMenuPortal>
+                    </DropdownMenuSub>
                   </DropdownMenuContent>
                 </DropdownMenu>
                  <DropdownMenu>
