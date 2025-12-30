@@ -7,7 +7,7 @@ import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon } from "lucide-react";
+import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files } from "lucide-react";
 import { BanupcisLogo } from "@/components/banupcis-logo";
 import {
   Collapsible,
@@ -157,6 +157,22 @@ export default function DashboardPage() {
                         <Link href="#"><span>নিবন্ধন তালিকা</span></Link>
                     </CollapsibleContent>
                 </Collapsible>
+                
+                <Collapsible open={openMenu === 'applications'} onOpenChange={() => setOpenMenu(openMenu === 'applications' ? null : 'applications')} className="w-full collapsible-container">
+                    <CollapsibleTrigger className="w-full sidebar-menu-trigger">
+                        <div className="sidebar-header">
+                            <h2 className="menu-title">
+                                <Files />
+                                <span>সাম্প্রতিক আবেদনসমূহ</span>
+                            </h2>
+                            <ChevronDown className={`chevron-icon ${openMenu === 'applications' ? 'open' : ''}`} />
+                        </div>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="sidebar-menu">
+                        <Link href="#"><span>নাগরিক সনদের আবেদন</span></Link>
+                    </CollapsibleContent>
+                </Collapsible>
+
                  <Collapsible open={openMenu === 'reports'} onOpenChange={() => setOpenMenu(openMenu === 'reports' ? null : 'reports')} className="w-full collapsible-container">
                     <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                         <div className="sidebar-header">
