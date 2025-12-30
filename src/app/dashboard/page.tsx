@@ -63,9 +63,6 @@ export default function DashboardPage() {
           <div className="header-left">
             <div className="flex items-center gap-2">
                 <BanupcisLogo className="h-16 w-16" />
-                <div className="system-name">
-                    BAnUPCIS
-                </div>
             </div>
           </div>
           <div className="header-center">

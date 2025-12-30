@@ -128,12 +128,6 @@ body{
     padding: 5px 10px;
 }
 
-.system-name{
-    font-size:24px;
-    font-weight:bold;
-    white-space: nowrap;
-}
-
 .info-text{
     font-size:13px;
     color:#e0e0e0;
