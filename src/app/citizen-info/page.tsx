@@ -9,6 +9,7 @@ import { CitizenInfoSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { AddressInfo } from "@/lib/types";
+import { saveApplication } from "@/lib/firebase/services";
 
 type ApplicationFormValues = z.infer<typeof CitizenInfoSchema>;
 
@@ -21,15 +22,13 @@ export default function CitizenInfoPage() {
   const handleSubmit = async (data: ApplicationFormValues) => {
     setIsSubmitting(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      const randomNumber = Math.floor(100000 + Math.random() * 900000).toString();
-      const application_id = randomNumber;
+      const { id, ...restData } = await saveApplication({
+        formData: data,
+        certificate_type: "নাগরিক সনদ",
+        applicant_name_bn: data.name_bn,
+      });
 
-      const dataWithId = { ...data, application_id };
-
-      console.log("Form Data:", dataWithId);
+      const dataWithId = { ...data, application_id: id };
 
       // Save data to sessionStorage for preview
       sessionStorage.setItem('citizenInfoData', JSON.stringify(dataWithId));
@@ -41,7 +40,7 @@ export default function CitizenInfoPage() {
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: `আপনার আবেদন আইডি: ${application_id}`,
+        description: `আপনার আবেদন আইডি: ${id}`,
       });
 
       router.push(`/citizen-info/application-preview`);
