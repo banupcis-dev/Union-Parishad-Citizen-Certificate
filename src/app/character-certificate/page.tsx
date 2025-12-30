@@ -7,7 +7,7 @@ import { useState } from "react";
 import type { z } from "zod";
 import { CharacterCertificateSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { saveApplication } from "@/lib/firebase/services";
 
 type CharacterCertificateFormValues = z.infer<typeof CharacterCertificateSchema>;
 
@@ -19,23 +19,23 @@ export default function CharacterCertificatePage() {
   const handleSubmit = async (data: CharacterCertificateFormValues) => {
     setIsSubmitting(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      console.log("Form Data:", data);
+      const savedData = await saveApplication({
+        formData: data,
+        certificate_type: "চারিত্রিক সনদ",
+        applicant_name_bn: data.name_bn,
+      });
 
-      // Save data to sessionStorage
-      sessionStorage.setItem('characterCertificateData', JSON.stringify(data));
+      const id = savedData.id;
+      const dataWithId = { ...data, application_id: id };
+
+      sessionStorage.setItem('characterCertificateData', JSON.stringify(dataWithId));
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
+        description: `আপনার আবেদন আইডি: ${id}`,
       });
 
-      // Redirect to a preview page if it exists, e.g., /character-certificate/preview
-      // For now, redirecting to home as an example.
-      // router.push(`/character-certificate/preview`);
-      router.push(`/`); 
+      router.push(`/character-certificate/application-preview`); 
 
     } catch (error) {
       console.error("Submission error:", error);

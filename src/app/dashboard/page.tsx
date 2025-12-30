@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
+import RecentApplications from "@/components/recent-applications";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files, Minus, ChevronRight, File, Copy, Edit, FileCheck } from "lucide-react";
 import { BanupcisLogo } from "@/components/banupcis-logo";
@@ -22,6 +23,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import ApplicationChart from "@/components/application-chart";
 
 interface UserInfo {
     userName: string;
@@ -57,6 +60,10 @@ export default function DashboardPage() {
         setIsSidebarCollapsed(!isSidebarCollapsed);
     };
 
+    const handleMenuToggle = (name: string) => {
+        setOpenMenu(openMenu === name ? null : name);
+    };
+    
     const handleSubMenuToggle = (name: string) => {
         setOpenSubMenu(openSubMenu === name ? null : name);
     };
@@ -123,7 +130,7 @@ export default function DashboardPage() {
             <div className={`sidebar ${isSidebarCollapsed ? 'collapsed' : ''}`}>
                  <Link href="/dashboard" className="dashboard-link"><span>ড্যাশবোর্ড</span></Link>
                 
-                 <Collapsible open={openMenu === 'services'} onOpenChange={() => setOpenMenu(openMenu === 'services' ? null : 'services')} className="w-full collapsible-container">
+                 <Collapsible open={openMenu === 'services'} onOpenChange={() => handleMenuToggle('services')} className="w-full collapsible-container">
                     <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                         <div className="sidebar-header">
                             <h2 className="menu-title">
@@ -337,7 +344,7 @@ export default function DashboardPage() {
                     </CollapsibleContent>
                 </Collapsible>
 
-                <Collapsible open={openMenu === 'register'} onOpenChange={() => setOpenMenu(openMenu === 'register' ? null : 'register')} className="w-full collapsible-container">
+                <Collapsible open={openMenu === 'register'} onOpenChange={() => handleMenuToggle('register')} className="w-full collapsible-container">
                     <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                         <div className="sidebar-header">
                             <h2 className="menu-title">
@@ -353,7 +360,7 @@ export default function DashboardPage() {
                     </CollapsibleContent>
                 </Collapsible>
                 
-                 <Collapsible open={openMenu === 'reports'} onOpenChange={() => setOpenMenu(openMenu === 'reports' ? null : 'reports')} className="w-full collapsible-container">
+                 <Collapsible open={openMenu === 'reports'} onOpenChange={() => handleMenuToggle('reports')} className="w-full collapsible-container">
                     <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                         <div className="sidebar-header">
                             <h2 className="menu-title">
@@ -369,7 +376,7 @@ export default function DashboardPage() {
                     </CollapsibleContent>
                 </Collapsible>
                 
-                 <Collapsible open={openMenu === 'settings'} onOpenChange={() => setOpenMenu(openMenu === 'settings' ? null : 'settings')} className="w-full collapsible-container">
+                 <Collapsible open={openMenu === 'settings'} onOpenChange={() => handleMenuToggle('settings')} className="w-full collapsible-container">
                     <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                         <div className="sidebar-header">
                             <h2 className="menu-title">
@@ -395,9 +402,29 @@ export default function DashboardPage() {
                  <div className="cards">
                     <DashboardStats />
                 </div>
+                 <div className="grid-container mt-5">
+                    <Card className="grid-large">
+                        <CardHeader>
+                        <CardTitle>সাম্প্রতিক আবেদনসমূহ</CardTitle>
+                        </CardHeader>
+                        <CardContent className="pl-2">
+                            <RecentApplications />
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                        <CardTitle>মাসিক আবেদনের হার</CardTitle>
+                        <CardDescription>
+                            গত ৬ মাসের আবেদনপত্রের পরিসংখ্যান দেখুন।
+                        </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <ApplicationChart />
+                        </CardContent>
+                    </Card>
+                </div>
             </div>
         </div>
     </div>
   );
-
-    
+}
