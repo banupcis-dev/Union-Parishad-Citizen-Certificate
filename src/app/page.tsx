@@ -2,8 +2,14 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { Languages, LogIn, Menu, Newspaper, Building, School, BookOpen, MessageSquareWarning, MessageSquareText } from 'lucide-react';
+import { ChevronDown, Languages, LogIn, Menu } from 'lucide-react';
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
   <Link href={href} className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
@@ -25,7 +31,7 @@ export default function Home() {
       <header className="bg-white shadow-sm">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-2 border-b">
-            <div className="flex items-center gap-2">
+             <div className="flex items-center gap-2">
                 {banupcisLogo && (
                   <Image src={banupcisLogo.imageUrl} alt={banupcisLogo.description} width={32} height={32} data-ai-hint={banupcisLogo.imageHint} />
                 )}
@@ -46,9 +52,26 @@ export default function Home() {
             </div>
           </div>
           <div className="flex justify-between items-center py-4">
-            <nav className="hidden md:flex items-center gap-6">
+             <nav className="hidden md:flex items-center gap-6">
                 <NavLink href="/">হোম</NavLink>
-                <NavLink href="/citizen-info">নাগরিক সেবা</NavLink>
+                <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary transition-colors focus:outline-none">
+                    নাগরিক সেবা
+                    <ChevronDown className="h-4 w-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem asChild><Link href="/citizen-info">নাগরিক সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/character-certificate">চারিত্রিক সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/family-certificate">পারিবারিক সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/annual-income-certificate">বার্ষিক আয়ের সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/married-certificate">বিবাহিত সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/single-married-certificate">একমাত্র বিবাহিত সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/unmarried-certificate">অবিবাহিত সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/heir-certificate">ওয়ারিশ সনদ</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/trade-license">ট্রেড লাইসেন্স</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="/same-name-certificate">একই নামের প্রত্যয়ন পত্র</Link></DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 <NavLink href="#">সরকারী অফিস</NavLink>
                 <NavLink href="#">বেসরকারী অফিস</NavLink>
                 <NavLink href="#">ধর্মীয় প্রতিষ্ঠান</NavLink>
@@ -85,3 +108,4 @@ export default function Home() {
     </div>
   );
 }
+
