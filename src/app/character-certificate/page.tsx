@@ -19,14 +19,16 @@ export default function CharacterCertificatePage() {
   const handleSubmit = async (data: CharacterCertificateFormValues) => {
     setIsSubmitting(true);
     try {
+      const validatedData = CharacterCertificateSchema.parse(data);
+      
       const savedData = await saveApplication({
-        formData: data,
+        formData: validatedData,
         certificate_type: "চারিত্রিক সনদ",
-        applicant_name_bn: data.name_bn,
+        applicant_name_bn: validatedData.name_bn,
       });
 
       const id = savedData.id;
-      const dataWithId = { ...data, application_id: id };
+      const dataWithId = { ...validatedData, application_id: id };
 
       sessionStorage.setItem('characterCertificateData', JSON.stringify(dataWithId));
 
@@ -67,3 +69,5 @@ export default function CharacterCertificatePage() {
     </main>
   );
 }
+
+    
