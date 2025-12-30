@@ -9,6 +9,10 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuPortal
 } from "@/components/ui/dropdown-menu"
 import { BanupcisLogo } from "@/components/banupcis-logo";
 
@@ -86,12 +90,22 @@ export default function Home() {
                     <ChevronDown className="h-4 w-4" />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
-                    <DropdownMenuItem asChild><Link href="#">ঘারমোড়া সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="#">রামচন্দ্রপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="#">চর লহ্মীখোলা সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="#">ছোট লক্ষ্মীপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="#">বড় লক্ষ্মীপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                    <DropdownMenuItem asChild><Link href="#">মানিকনগর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                    <DropdownMenuSub>
+                        <DropdownMenuSubTrigger>প্রাথমিক বিদ্যালয়</DropdownMenuSubTrigger>
+                        <DropdownMenuPortal>
+                            <DropdownMenuSubContent>
+                                <DropdownMenuItem asChild><Link href="#">ঘারমোড়া সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">রামচন্দ্রপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">চর লহ্মীখোলা সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">ছোট লক্ষ্মীপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">বড় লক্ষ্মীপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">মানিকনগর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                        </DropdownMenuPortal>
+                    </DropdownMenuSub>
+                    <DropdownMenuItem asChild><Link href="#">কমিউনিটি ক্লিনিক</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="#">ভূমি অফিস</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link href="#">কৃষি অফিস</Link></DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
                 <NavLink href="#">বেসরকারী অফিসসমূহ</NavLink>
