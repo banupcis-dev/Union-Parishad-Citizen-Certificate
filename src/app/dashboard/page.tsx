@@ -129,30 +129,8 @@ export default function DashboardPage() {
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
-                         <Collapsible>
-                            <CollapsibleTrigger className="w-full sidebar-menu-trigger">
-                                <div className="sidebar-header">
-                                    <h3 className="menu-title text-sm ml-4">নাগরিক সনদ</h3>
-                                    <ChevronDown className="chevron-icon" />
-                                </div>
-                            </CollapsibleTrigger>
-                            <CollapsibleContent className="sidebar-menu">
-                                <Link href="#"><span className="ml-8 text-xs">নাগরিক সনদের আবেদনসমূহ</span></Link>
-                                <Link href="#"><span className="ml-8 text-xs">সনদ পুনঃমুদ্রণের জন্য আবেদনসমূহ</span></Link>
-                            </CollapsibleContent>
-                        </Collapsible>
-                        <Collapsible>
-                            <CollapsibleTrigger className="w-full sidebar-menu-trigger">
-                                <div className="sidebar-header">
-                                    <h3 className="menu-title text-sm ml-4">চারিত্রিক সনদ</h3>
-                                    <ChevronDown className="chevron-icon" />
-                                </div>
-                            </CollapsibleTrigger>
-                            <CollapsibleContent className="sidebar-menu">
-                                <Link href="#"><span className="ml-8 text-xs">চারিত্রিক সনদের আবেদনসমূহ</span></Link>
-                                <Link href="#"><span className="ml-8 text-xs">সনদ পুনঃমুদ্রণের জন্য আবেদনসমূহ</span></Link>
-                            </CollapsibleContent>
-                        </Collapsible>
+                        <Link href="/citizen-info"><span>নাগরিক সনদ</span></Link>
+                        <Link href="/character-certificate"><span>চারিত্রিক সনদ</span></Link>
                         <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
                         <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
                         <Link href="/heir-certificate"><span>ওয়ারিশ সনদ</span></Link>
