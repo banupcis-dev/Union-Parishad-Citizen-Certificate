@@ -44,15 +44,6 @@ export default function Home() {
           </div>
           <div className="flex justify-between items-center py-4">
              <div className="flex items-center gap-4">
-                 {banupcisLogo && (
-                    <Image 
-                        src={banupcisLogo.imageUrl}
-                        alt="Banupcis Logo"
-                        width={40}
-                        height={40}
-                        data-ai-hint="logo"
-                    />
-                 )}
                 <h1 className="text-2xl font-bold text-primary font-headline">Banupcis</h1>
             </div>
             <nav className="hidden md:flex items-center gap-6">
