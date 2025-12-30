@@ -94,12 +94,12 @@ export default function Home() {
                         <DropdownMenuSubTrigger>প্রাথমিক বিদ্যালয়</DropdownMenuSubTrigger>
                         <DropdownMenuPortal>
                             <DropdownMenuSubContent>
-                                <DropdownMenuItem asChild><Link href="#">ঘারমোড়া সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                                <DropdownMenuItem asChild><Link href="#">রামচন্দ্রপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                                <DropdownMenuItem asChild><Link href="#">চর লহ্মীখোলা সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                                <DropdownMenuItem asChild><Link href="#">ছোট লক্ষ্মীপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                                <DropdownMenuItem asChild><Link href="#">বড় লক্ষ্মীপুর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
-                                <DropdownMenuItem asChild><Link href="#">মানিকনগর সরকারি প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">মনিপুর-১ সরকারী প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">মনিপুর-২ সরকারী প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">নারায়নপুর সরকারী প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">ফতেরকান্দি সরকারী প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">ঘারমোড়া সরকারী প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">মিরশ্বীকারী সরকারী প্রাথমিক বিদ্যালয়</Link></DropdownMenuItem>
                             </DropdownMenuSubContent>
                         </DropdownMenuPortal>
                     </DropdownMenuSub>
