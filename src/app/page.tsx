@@ -33,7 +33,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-2 border-b">
              <div className="flex items-center gap-2">
-                <BanupcisLogo />
+                <BanupcisLogo className="h-20 w-20" />
                 <div className="text-sm text-gray-500">
                     গণপ্রজাতন্ত্রী বাংলাদেশ স্থানীয় সরকার
                 </div>
