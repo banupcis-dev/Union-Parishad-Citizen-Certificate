@@ -173,10 +173,22 @@ export default function DashboardPage() {
                     </CollapsibleContent>
                 </Collapsible>
                 
-                <Link href="/dashboard/settings" className="sidebar-link">
-                  <Settings />
-                  <span>সেটিংস</span>
-                </Link>
+                 <Collapsible open={openMenu === 'settings'} onOpenChange={() => setOpenMenu(openMenu === 'settings' ? null : 'settings')} className="w-full collapsible-container">
+                    <CollapsibleTrigger className="w-full sidebar-menu-trigger">
+                        <div className="sidebar-header">
+                            <h2 className="menu-title">
+                                <Settings />
+                                <span>সেটিংস</span>
+                            </h2>
+                            <ChevronDown className={`chevron-icon ${openMenu === 'settings' ? 'open' : ''}`} />
+                        </div>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="sidebar-menu">
+                       <Link href="/dashboard/settings"><span>প্রোফাইল</span></Link>
+                       <Link href="/dashboard/settings"><span>পাসওয়ার্ড পরিবর্তন</span></Link>
+                    </CollapsibleContent>
+                </Collapsible>
+
                 <Link href="/banupcis" className="sidebar-link">
                   <LogOut />
                   <span>লগআউট</span>

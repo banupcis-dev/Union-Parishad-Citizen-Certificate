@@ -108,8 +108,24 @@ export default function Home() {
                     <DropdownMenuItem asChild><Link href="#">কৃষি অফিস</Link></DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <NavLink href="#">বেসরকারী অফিসসমূহ</NavLink>
-                <NavLink href="#">ধর্মীয় প্রতিষ্ঠান</NavLink>
+                 <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary transition-colors focus:outline-none">
+                    বেসরকারী অফিসসমূহ
+                    <ChevronDown className="h-4 w-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                     <DropdownMenuItem asChild><Link href="#">Coming Soon</Link></DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+                 <DropdownMenu>
+                  <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary transition-colors focus:outline-none">
+                    ধর্মীয় প্রতিষ্ঠান
+                    <ChevronDown className="h-4 w-4" />
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                     <DropdownMenuItem asChild><Link href="#">Coming Soon</Link></DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 <NavLink href="#">নৈতিক শিক্ষা</NavLink>
                 <NavLink href="#">অভিযোগ</NavLink>
                 <NavLink href="#">মন্তব্য</NavLink>
