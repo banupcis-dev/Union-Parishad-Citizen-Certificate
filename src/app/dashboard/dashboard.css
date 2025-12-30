@@ -129,7 +129,7 @@ body{
 }
 
 .system-name{
-    font-size:20px;
+    font-size:24px;
     font-weight:bold;
     white-space: nowrap;
 }
@@ -297,4 +297,3 @@ body.dark .card h3 {
     font-size: 1.1rem;
     font-weight: 600;
 }
-

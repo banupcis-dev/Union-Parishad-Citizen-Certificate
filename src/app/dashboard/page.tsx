@@ -8,6 +8,7 @@ import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon } from "lucide-react";
+import { BanupcisLogo } from "@/components/banupcis-logo";
 import {
   Collapsible,
   CollapsibleContent,
@@ -60,7 +61,12 @@ export default function DashboardPage() {
       <div className="full-header">
         <div className="topbar">
           <div className="header-left">
-            <div className="system-name">Welcome to Banupcis</div>
+            <div className="flex items-center gap-2">
+                <BanupcisLogo className="h-16 w-16" />
+                <div className="system-name">
+                    BAnUPCIS
+                </div>
+            </div>
           </div>
           <div className="header-center">
             <button className="toggle-btn" onClick={toggleSidebar}>☰</button>
