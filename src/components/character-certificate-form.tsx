@@ -465,16 +465,16 @@ export default function CharacterCertificateForm({ onSubmit }: CharacterCertific
   };
 
   const nextStep = async () => {
-    let fieldsToValidate: (keyof FormValues | 'birth_address')[] = [];
+    let fieldsToValidate: (keyof FormValues | 'birth_address' | 'permanent_address' | 'current_address')[] = [];
     if (step === 1) {
-      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nid', 'dob', 'gender', 'resident_type', 'nationality', 'applicant_phone', 'birth_address'];
+      fieldsToValidate = ['photo', 'name_bn', 'name_en', 'nid', 'dob', 'gender', 'resident_type', 'applicant_phone', 'nationality', 'birth_address'];
     } else if (step === 2) {
       fieldsToValidate = ['religion', 'profession', 'education', 'father_name_bn', 'father_name_en', 'father_nationality', 'mother_name_bn', 'mother_name_en', 'mother_nationality'];
     } else if (step === 3) {
       fieldsToValidate = ['permanent_address', 'current_address'];
     }
 
-    const isValid = await form.trigger(fieldsToValidate as any);
+    const isValid = await form.trigger(fieldsToValidate);
 
     if (!isValid) {
       toast({
