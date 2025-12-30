@@ -46,9 +46,18 @@ export default function Home() {
                   লগইন
                 </Link>
               </Button>
-              <Button variant="ghost" size="icon">
-                <Languages className="h-5 w-5" />
-              </Button>
+               <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="sm">
+                      <Languages className="mr-2 h-4 w-4" />
+                      ভাষা
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuItem>বাংলা</DropdownMenuItem>
+                    <DropdownMenuItem>English</DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
             </div>
           </div>
           <div className="flex justify-between items-center py-4">
