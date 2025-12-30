@@ -33,12 +33,18 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-2 border-b">
              <div className="flex items-center gap-2">
-                <BanupcisLogo className="h-8 w-8" />
+                <BanupcisLogo />
                 <div className="text-sm text-gray-500">
                     গণপ্রজাতন্ত্রী বাংলাদেশ স্থানীয় সরকার
                 </div>
             </div>
             <div className="flex items-center gap-4">
+               <Button asChild variant="outline" size="sm">
+                    <Link href="/banupcis">
+                    <LogIn className="mr-2 h-4 w-4" />
+                    লগইন
+                    </Link>
+              </Button>
                <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm">
@@ -51,12 +57,6 @@ export default function Home() {
                     <DropdownMenuItem>English</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button asChild variant="outline" size="sm">
-                    <Link href="/banupcis">
-                    <LogIn className="mr-2 h-4 w-4" />
-                    লগইন
-                    </Link>
-              </Button>
             </div>
           </div>
           <div className="flex justify-between items-center py-4">
