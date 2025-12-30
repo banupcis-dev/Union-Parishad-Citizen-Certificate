@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import styles from './login.module.css';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { BanupcisLogo } from '@/components/banupcis-logo';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -24,6 +25,7 @@ export default function LoginPage() {
       <div className={styles.container}>
         {/* Left Info Panel */}
         <div className={styles.left}>
+          <BanupcisLogo className="h-20 w-20 mb-4 mx-auto" />
           <h1>Banupcis</h1>
           <p>পৃথিবীর সকল মানুষের সাথে যোগাযোগ ও স্থায়ী বাসিন্দা পরিচয় বহন করে।  
           আপনার তথ্য নিরাপদ ও সহজে অ্যাক্সেসযোগ্য।</p>
