@@ -149,7 +149,27 @@ export default function DashboardPage() {
                                 <Link href="#">নাগরিক সনদের সংশোধনের আবেদনসমূহ</Link>
                            </CollapsibleContent>
                         </Collapsible>
-                        <Link href="/character-certificate"><span>চারিত্রিক সনদ</span></Link>
+
+                         <Collapsible open={openSubMenu === 'character-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'character-certificate' ? null : 'character-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>চারিত্রিক সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'character-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/character-certificate">চারিত্রিক সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">চারিত্রিক সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">চারিত্রিক সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">চারিত্রিক সনদের আবেদনসমূহ</Link>
+                                <Link href="#">পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">চারিত্রিক সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
+
                         <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
                         <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
                         <Link href="/heir-certificate"><span>ওয়ারিশ সনদ</span></Link>
@@ -224,4 +244,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
