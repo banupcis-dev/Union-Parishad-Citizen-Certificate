@@ -40,14 +40,14 @@ export default function Home() {
                 </div>
             </div>
             <div className="flex items-center gap-4">
-              <Button variant="ghost" size="icon">
-                <Languages className="h-5 w-5" />
-              </Button>
               <Button asChild variant="outline" size="sm">
                 <Link href="/banupcis">
                   <LogIn className="mr-2 h-4 w-4" />
                   লগইন
                 </Link>
+              </Button>
+              <Button variant="ghost" size="icon">
+                <Languages className="h-5 w-5" />
               </Button>
             </div>
           </div>
