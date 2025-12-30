@@ -22,12 +22,13 @@ export default function CitizenInfoPage() {
   const handleSubmit = async (data: ApplicationFormValues) => {
     setIsSubmitting(true);
     try {
-      const { id, ...restData } = await saveApplication({
+      const savedData = await saveApplication({
         formData: data,
         certificate_type: "নাগরিক সনদ",
         applicant_name_bn: data.name_bn,
       });
 
+      const id = savedData.id;
       const dataWithId = { ...data, application_id: id };
 
       // Save data to sessionStorage for preview
