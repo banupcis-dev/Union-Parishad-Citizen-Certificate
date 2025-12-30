@@ -1,59 +1,94 @@
 
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
+import { Languages, LogIn, Menu, Newspaper, Building, School, BookOpen, MessageSquareWarning, MessageSquareText } from 'lucide-react';
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
+  <Link href={href} className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
+    {children}
+  </Link>
+);
+
+const ImportantLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
+    <Link href={href} target="_blank" rel="noopener noreferrer" className="text-sm text-primary hover:underline">
+        {children}
+    </Link>
+)
 
 export default function Home() {
+    const banupcisLogo = PlaceHolderImages.find(p => p.id === 'banupcis-logo');
+    
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold tracking-tight lg:text-6xl font-headline">
-          আবেদনপত্র প্লাটফর্মে স্বাগতম
-        </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          আসুন আমরা একসাথে নতুন করে অ্যাপ্লিকেশনটি তৈরি করি।
-        </p>
-        <div className="mt-8 flex flex-col gap-4">
-          <Button asChild>
-            <Link href="/citizen-info">নাগরিক সনদের জন্য আবেদন করুন</Link>
-          </Button>
-           <Button asChild>
-            <Link href="/character-certificate">চারিত্রিক সনদের জন্য আবেদন করুন</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/family-certificate">পারিবারিক সনদের জন্য আবেদন করুন</Link>
-          </Button>
-           <Button asChild>
-            <Link href="/annual-income-certificate">বার্ষিক আয়ের সনদের জন্য আবেদন করুন</Link>
-          </Button>
-           <Button asChild>
-            <Link href="/married-certificate">বিবাহিত সনদের জন্য আবেদন করুন</Link>
-          </Button>
-           <Button asChild>
-            <Link href="/single-married-certificate">একমাত্র বিবাহিত সনদের জন্য আবেদন করুন</Link>
-          </Button>
-           <Button asChild>
-            <Link href="/unmarried-certificate">অবিবাহিত সনদের জন্য আবেদন করুন</Link>
-          </Button>
-           <Button asChild>
-            <Link href="/heir-certificate">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/trade-license">ট্রেড লাইসেন্সের জন্য আবেদন করুন</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/same-name-certificate">একই নামের প্রত্যয়ন পত্রের জন্য আবেদন করুন</Link>
-          </Button>
-           <Button asChild variant="outline">
-            <Link href="/border-styles">বর্ডারের নমুনা দেখুন</Link>
-          </Button>
-           <Button asChild variant="secondary">
-            <Link href="/dashboard">ড্যাশবোর্ড দেখুন</Link>
-          </Button>
-           <Button asChild variant="default">
-            <Link href="/banupcis">Banupcis লগইন করুন</Link>
-          </Button>
+    <div className="bg-gray-50 min-h-screen">
+      <header className="bg-white shadow-sm">
+        <div className="container mx-auto px-4">
+          <div className="flex justify-between items-center py-2 border-b">
+            <div className="text-sm text-gray-500">
+              গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
+            </div>
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" size="icon">
+                <Languages className="h-5 w-5" />
+              </Button>
+              <Button asChild variant="outline" size="sm">
+                <Link href="/banupcis">
+                  <LogIn className="mr-2 h-4 w-4" />
+                  লগইন
+                </Link>
+              </Button>
+            </div>
+          </div>
+          <div className="flex justify-between items-center py-4">
+             <div className="flex items-center gap-4">
+                 {banupcisLogo && (
+                    <Image 
+                        src={banupcisLogo.imageUrl}
+                        alt="Banupcis Logo"
+                        width={40}
+                        height={40}
+                        data-ai-hint="logo"
+                    />
+                 )}
+                <h1 className="text-2xl font-bold text-primary font-headline">Banupcis</h1>
+            </div>
+            <nav className="hidden md:flex items-center gap-6">
+                <NavLink href="/">হোম</NavLink>
+                <NavLink href="/citizen-info">নাগরিক সেবা</NavLink>
+                <NavLink href="#">সরকারী অফিস</NavLink>
+                <NavLink href="#">বেসরকারী অফিস</NavLink>
+                <NavLink href="#">ধর্মীয় প্রতিষ্ঠান</NavLink>
+                <NavLink href="#">নৈতিক শিক্ষা</NavLink>
+                <NavLink href="#">অভিযোগ</NavLink>
+                <NavLink href="#">মন্তব্য</NavLink>
+            </nav>
+             <div className="md:hidden">
+                <Button variant="ghost" size="icon">
+                    <Menu />
+                </Button>
+            </div>
+          </div>
         </div>
-      </div>
-    </main>
+      </header>
+      
+      <main className="container mx-auto px-4 py-8">
+        <section className="bg-white p-6 rounded-lg shadow">
+            <h2 className="text-lg font-semibold text-primary border-b pb-2 mb-4">গুরুত্বপূর্ণ লিংক</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <ImportantLink href="https://bangladesh.gov.bd">বাংলাদেশ জাতীয় তথ্য বাতায়ন</ImportantLink>
+                <ImportantLink href="https://mopa.gov.bd">জনপ্রশাসন মন্ত্রণালয়</ImportantLink>
+                <ImportantLink href="https://lgd.gov.bd">স্থানীয় সরকার বিভাগ</ImportantLink>
+                <ImportantLink href="http://www.ecs.gov.bd">বাংলাদেশ নির্বাচন কমিশন</ImportantLink>
+            </div>
+        </section>
+
+        {/* This is where you can add other content later */}
+        <div className="mt-8 text-center text-gray-500">
+          <p>মূল কন্টেন্ট এখানে যোগ করা হবে।</p>
+        </div>
+
+      </main>
+    </div>
   );
 }
