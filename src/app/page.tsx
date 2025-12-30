@@ -103,7 +103,15 @@ export default function Home() {
                             </DropdownMenuSubContent>
                         </DropdownMenuPortal>
                     </DropdownMenuSub>
-                    <DropdownMenuItem asChild><Link href="#">কমিউনিটি ক্লিনিক</Link></DropdownMenuItem>
+                    <DropdownMenuSub>
+                        <DropdownMenuSubTrigger>কমিউনিটি ক্লিনিক</DropdownMenuSubTrigger>
+                        <DropdownMenuPortal>
+                            <DropdownMenuSubContent>
+                                <DropdownMenuItem asChild><Link href="#">মনিপুর কমিউনিটি ক্লিনিক(ইউনিয়ন স্বাস্থ্য সেবাকেন্দ্র)</Link></DropdownMenuItem>
+                                <DropdownMenuItem asChild><Link href="#">ফতেরকান্দি কমিউনিটি ক্লিনিক</Link></DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                        </DropdownMenuPortal>
+                    </DropdownMenuSub>
                     <DropdownMenuItem asChild><Link href="#">ভূমি অফিস</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild><Link href="#">কৃষি অফিস</Link></DropdownMenuItem>
                   </DropdownMenuContent>
