@@ -1,0 +1,55 @@
+{
+    "entities": {
+        "Application": {
+            "title": "Application",
+            "description": "Represents a generic application for a certificate.",
+            "type": "object",
+            "properties": {
+                "applicant_name_bn": {
+                    "type": "string",
+                    "description": "Applicant's name in Bengali."
+                },
+                "certificate_type": {
+                    "type": "string",
+                    "description": "Type of the certificate being applied for."
+                },
+                "submissionDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The date when the application was submitted."
+                },
+                "status": {
+                    "type": "string",
+                    "description": "The current status of the application.",
+                    "enum": [
+                        "Pending",
+                        "Approved",
+                        "Rejected"
+                    ]
+                },
+                "formData": {
+                    "type": "object",
+                    "description": "The complete data from the application form."
+                }
+            },
+            "required": [
+                "applicant_name_bn",
+                "certificate_type",
+                "submissionDate",
+                "status",
+                "formData"
+            ]
+        }
+    },
+    "auth": {
+        "providers": []
+    },
+    "firestore": {
+        "/applications/{applicationId}": {
+            "schema": {
+                "$ref": "#/entities/Application"
+            },
+            "description": "Stores all certificate applications."
+        }
+    }
+}
