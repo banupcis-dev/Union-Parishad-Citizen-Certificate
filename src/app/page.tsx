@@ -25,8 +25,19 @@ export default function Home() {
       <header className="bg-white shadow-sm">
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-2 border-b">
-            <div className="text-sm text-gray-500">
-              গণপ্রজাতন্ত্রী বাংলাদেশ সরকার
+            <div className="flex items-center gap-2">
+                {banupcisLogo && (
+                    <Image 
+                        src={banupcisLogo.imageUrl}
+                        alt="Banupcis Logo"
+                        width={24}
+                        height={24}
+                        data-ai-hint="logo"
+                    />
+                 )}
+                <div className="text-sm text-gray-500">
+                    গণপ্রজাতন্ত্রী বাংলাদেশ স্থানীয় সরকার
+                </div>
             </div>
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="icon">
