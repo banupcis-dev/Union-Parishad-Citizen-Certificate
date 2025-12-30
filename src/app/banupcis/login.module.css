@@ -29,7 +29,7 @@
     padding:50px;
     display:flex;
     flex-direction:column;
-    justify-content:center;
+    justify-content:flex-start;
     font-size:20px;
     line-height:30px;
     animation:slideLeft 1s ease;
@@ -37,9 +37,11 @@
 .left h1{
     margin-bottom:20px;
     font-size:36px;
+    text-align: left;
 }
 .left p{
     font-size:18px;
+    text-align: left;
 }
 
 /* ---------- Right Panel (Form) ---------- */
@@ -113,5 +115,8 @@
     .left, .right{
         padding:30px;
         text-align:center;
+    }
+    .left h1, .left p {
+        text-align: center;
     }
 }
