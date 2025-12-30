@@ -23,7 +23,7 @@ export async function saveApplication(payload: ApplicationPayload) {
             submissionDate: serverTimestamp(),
         });
         console.log("Document written with ID: ", docRef.id);
-        return { id: docRef.id, ...payload };
+        return { id: docRef.id, ...payload.formData };
     } catch (e) {
         console.error("Error adding document: ", e);
         throw new Error("Could not save application.");
