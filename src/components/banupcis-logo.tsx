@@ -33,14 +33,14 @@ export function BanupcisLogo({ className }: { className?: string }) {
       {/* Center Water Lily */}
       <g transform="translate(100, 100) scale(0.6)">
         {/* Red Circle */}
-        <circle cx="0" cy="0" r="35" fill="#F42A41"/>
+        <circle cx="0" cy="0" r="35" fill="#006A4E"/>
 
         {/* Water Lily Petals (White) */}
         <path d="M 0,-30 L 10,-10 L 20,-20 L 15,0 L 25,15 L 10,10 L 0,25 L -10,10 L -25,15 L -15,0 L -20,-20 L -10,-10 Z" fill="#FFFFFF"/>
         <path d="M 0,-20 L 8,-5 L 15,-10 L 10,5 L 20,20 L 5,10 L 0,20 L -5,10 L -20,20 L -10,5 L -15,-10 L -8,-5 Z" fill="#FFFFFF" opacity="0.8"/>
         
-        {/* Water Lily Center (Green) */}
-        <circle cx="0" cy="5" r="8" fill="#006A4E"/>
+        {/* Water Lily Center (Red) */}
+        <circle cx="0" cy="5" r="8" fill="#F42A41"/>
       </g>
 
       {/* Text on path */}
