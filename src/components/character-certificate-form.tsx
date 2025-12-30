@@ -1030,7 +1030,3 @@ export default function CharacterCertificateForm({ onSubmit }: CharacterCertific
     </Form>
   );
 }
-
-    
-
-    
