@@ -5,12 +5,6 @@
       "description": "Government of Bangladesh logo",
       "imageUrl": "https://images.unsplash.com/photo-1676970122843-8176b4075004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxnb3Zlcm5tZW50JTIwbG9nb3xlbnwwfHx8fDE3NjIxOTQ2OTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "government logo"
-    },
-    {
-      "id": "banupcis-logo",
-      "description": "Banupcis app logo",
-      "imageUrl": "https://images.unsplash.com/photo-1726409724841-016b6f4f8b1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhYnN0cmFjdCUyMGxvZ298ZW58MHx8fHwxNzY2OTgxNDc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "abstract logo"
     }
   ]
 }

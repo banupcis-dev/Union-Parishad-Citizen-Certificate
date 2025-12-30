@@ -10,6 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { BanupcisLogo } from "@/components/banupcis-logo";
 
 const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
   <Link href={href} className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
@@ -24,7 +25,7 @@ const ImportantLink = ({ href, children }: { href: string, children: React.React
 )
 
 export default function Home() {
-    const banupcisLogo = PlaceHolderImages.find(p => p.id === 'banupcis-logo');
+    const govtLogo = PlaceHolderImages.find(p => p.id === 'govt-logo');
     
   return (
     <div className="bg-gray-50 min-h-screen">
@@ -32,20 +33,12 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex justify-between items-center py-2 border-b">
              <div className="flex items-center gap-2">
-                {banupcisLogo && (
-                  <Image src={banupcisLogo.imageUrl} alt={banupcisLogo.description} width={32} height={32} data-ai-hint={banupcisLogo.imageHint} />
-                )}
+                <BanupcisLogo className="h-8 w-8" />
                 <div className="text-sm text-gray-500">
                     গণপ্রজাতন্ত্রী বাংলাদেশ স্থানীয় সরকার
                 </div>
             </div>
             <div className="flex items-center gap-4">
-              <Button asChild variant="outline" size="sm">
-                <Link href="/banupcis">
-                  <LogIn className="mr-2 h-4 w-4" />
-                  লগইন
-                </Link>
-              </Button>
                <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm">
@@ -58,6 +51,12 @@ export default function Home() {
                     <DropdownMenuItem>English</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+                <Button asChild variant="outline" size="sm">
+                    <Link href="/banupcis">
+                    <LogIn className="mr-2 h-4 w-4" />
+                    লগইন
+                    </Link>
+              </Button>
             </div>
           </div>
           <div className="flex justify-between items-center py-4">
