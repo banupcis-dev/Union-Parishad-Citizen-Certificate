@@ -7,7 +7,7 @@ import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files } from "lucide-react";
+import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files, Minus } from "lucide-react";
 import { BanupcisLogo } from "@/components/banupcis-logo";
 import {
   Collapsible,
@@ -37,7 +37,7 @@ export default function DashboardPage() {
         photo: "https://github.com/shadcn.png",
     });
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
-    const [openMenu, setOpenMenu] = useState<string | null>(null);
+    const [openMenu, setOpenMenu] = useState<string | null>('services');
 
      useEffect(() => {
         const storedUnionInfo = localStorage.getItem('selectedUnion');
@@ -125,11 +125,22 @@ export default function DashboardPage() {
                                 <FileText />
                                 <span>নাগরিক সেবা নির্বাচন করুন</span>
                             </h2>
-                            <ChevronDown className={`chevron-icon ${openMenu === 'services' ? 'open' : ''}`} />
+                           {openMenu === 'services' ? <Minus className={`chevron-icon`} /> : <ChevronDown className={`chevron-icon`} /> }
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
-                        <Link href="/citizen-info"><span>নাগরিক সনদ</span></Link>
+                         <Collapsible>
+                            <CollapsibleTrigger className="w-full sidebar-menu-trigger">
+                                <div className="sidebar-header">
+                                    <h3 className="menu-title text-sm ml-4">নাগরিক সনদ</h3>
+                                    <ChevronDown className="chevron-icon" />
+                                </div>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent className="sidebar-menu">
+                                <Link href="#"><span className="ml-8 text-xs">নাগরিক সনদের আবেদনসমূহ</span></Link>
+                                <Link href="#"><span className="ml-8 text-xs">সনদ পূর্ণমুদ্রনের জন্য আবেদনসমূহ</span></Link>
+                            </CollapsibleContent>
+                        </Collapsible>
                         <Link href="/character-certificate"><span>চারিত্রিক সনদ</span></Link>
                         <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
                         <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
@@ -149,7 +160,7 @@ export default function DashboardPage() {
                                 <UserPlus />
                                 <span>রেজিষ্ট্রার</span>
                             </h2>
-                            <ChevronDown className={`chevron-icon ${openMenu === 'register' ? 'open' : ''}`} />
+                             {openMenu === 'register' ? <Minus className={`chevron-icon`} /> : <ChevronDown className={`chevron-icon`} /> }
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
@@ -158,21 +169,6 @@ export default function DashboardPage() {
                     </CollapsibleContent>
                 </Collapsible>
                 
-                <Collapsible open={openMenu === 'applications'} onOpenChange={() => setOpenMenu(openMenu === 'applications' ? null : 'applications')} className="w-full collapsible-container">
-                    <CollapsibleTrigger className="w-full sidebar-menu-trigger">
-                        <div className="sidebar-header">
-                            <h2 className="menu-title">
-                                <Files />
-                                <span>সাম্প্রতিক আবেদনসমূহ</span>
-                            </h2>
-                            <ChevronDown className={`chevron-icon ${openMenu === 'applications' ? 'open' : ''}`} />
-                        </div>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent className="sidebar-menu">
-                        <Link href="#"><span>নাগরিক সনদের আবেদন</span></Link>
-                    </CollapsibleContent>
-                </Collapsible>
-
                  <Collapsible open={openMenu === 'reports'} onOpenChange={() => setOpenMenu(openMenu === 'reports' ? null : 'reports')} className="w-full collapsible-container">
                     <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                         <div className="sidebar-header">
@@ -180,7 +176,7 @@ export default function DashboardPage() {
                                 <FileText />
                                 <span>প্রতিবেদন</span>
                             </h2>
-                            <ChevronDown className={`chevron-icon ${openMenu === 'reports' ? 'open' : ''}`} />
+                           {openMenu === 'reports' ? <Minus className={`chevron-icon`} /> : <ChevronDown className={`chevron-icon`} /> }
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
@@ -196,7 +192,7 @@ export default function DashboardPage() {
                                 <Settings />
                                 <span>সেটিংস</span>
                             </h2>
-                            <ChevronDown className={`chevron-icon ${openMenu === 'settings' ? 'open' : ''}`} />
+                            {openMenu === 'settings' ? <Minus className={`chevron-icon`} /> : <ChevronDown className={`chevron-icon`} /> }
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
