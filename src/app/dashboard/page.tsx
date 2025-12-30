@@ -7,7 +7,7 @@ import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import DashboardStats from "@/components/dashboard-stats";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files, Minus } from "lucide-react";
+import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files, Minus, ChevronRight, File, Copy, Edit, FileCheck } from "lucide-react";
 import { BanupcisLogo } from "@/components/banupcis-logo";
 import {
   Collapsible,
@@ -38,6 +38,7 @@ export default function DashboardPage() {
     });
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
     const [openMenu, setOpenMenu] = useState<string | null>('services');
+    const [openSubMenu, setOpenSubMenu] = useState<string | null>('citizen-certificate');
 
      useEffect(() => {
         const storedUnionInfo = localStorage.getItem('selectedUnion');
@@ -129,7 +130,25 @@ export default function DashboardPage() {
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
-                        <Link href="/citizen-info"><span>নাগরিক সনদ</span></Link>
+                        <Collapsible open={openSubMenu === 'citizen-certificate'} onOpenChange={() => setOpenSubMenu(openSubMenu === 'citizen-certificate' ? null : 'citizen-certificate')}>
+                           <CollapsibleTrigger className="w-full sidebar-submenu-trigger">
+                                <div className="submenu-header">
+                                    <h3 className="submenu-title">
+                                        <File className="mr-2"/>
+                                        <span>নাগরিক সনদ</span>
+                                    </h3>
+                                    {openSubMenu === 'citizen-certificate' ? <Minus className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                                </div>
+                           </CollapsibleTrigger>
+                           <CollapsibleContent className="submenu-content">
+                                <Link href="/citizen-info">নাগরিক সনদের জন্য আবেদন করুন</Link>
+                                <Link href="#">নাগরিক সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
+                                <Link href="#">নাগরিক সনদের সংশোধনের জন্য আবেদন করুন</Link>
+                                <Link href="#">নাগরিক সনদের আবেদনসমূহ</Link>
+                                <Link href="#">পূর্নমুদ্রনের আবেদনসমূহ</Link>
+                                <Link href="#">নাগরিক সনদের সংশোধনের আবেদনসমূহ</Link>
+                           </CollapsibleContent>
+                        </Collapsible>
                         <Link href="/character-certificate"><span>চারিত্রিক সনদ</span></Link>
                         <Link href="/family-certificate"><span>পারিবারিক সনদ</span></Link>
                         <Link href="/annual-income-certificate"><span>বার্ষিক আয়ের সনদ</span></Link>
@@ -205,3 +224,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+

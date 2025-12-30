@@ -59,7 +59,7 @@ body{
     white-space: nowrap;
 }
 
-.sidebar a:hover, .sidebar-menu-trigger:hover {
+.sidebar a:hover, .sidebar-menu-trigger:hover, .sidebar-submenu-trigger:hover {
     background-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -234,7 +234,7 @@ body.dark .card h3 {
     }
 }
 
-.sidebar-menu-trigger {
+.sidebar-menu-trigger, .sidebar-submenu-trigger {
     width: 100%;
     cursor: pointer;
     border-radius: 8px;
@@ -290,4 +290,21 @@ body.dark .card h3 {
     padding: 12px 15px;
     font-size: 1.1rem;
     font-weight: 600;
+}
+
+.submenu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+}
+
+.submenu-title {
+    display: flex;
+    align-items: center;
+}
+
+.submenu-content a {
+    padding-left: 45px;
+    font-size: 14px;
 }
