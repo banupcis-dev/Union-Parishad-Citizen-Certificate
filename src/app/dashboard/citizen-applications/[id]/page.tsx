@@ -8,7 +8,7 @@ import type { ApplicationData } from "@/lib/types";
 import CitizenInfoApplicationPreview from "@/components/citizen-info-application-preview";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { TriangleAlert, CheckCircle, XCircle, Printer } from "lucide-react";
+import { TriangleAlert, CheckCircle, XCircle, Printer, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -145,15 +145,13 @@ export default function CitizenApplicationDetailPage() {
   };
 
   return (
-    <main className="container mx-auto px-4 py-12">
-        <div className="mx-auto max-w-4xl">
-            <div className="no-print mb-8">
-                 <Button variant="outline" onClick={() => router.back()}>
-                    ফিরে যান
-                </Button>
-            </div>
-           {renderContent()}
+    <div className="mx-auto max-w-4xl">
+        <div className="no-print mb-8">
+             <Button variant="outline" onClick={() => router.back()}>
+                <ArrowLeft className="mr-2 h-4 w-4" /> ফিরে যান
+            </Button>
         </div>
-    </main>
+       {renderContent()}
+    </div>
   );
 }
