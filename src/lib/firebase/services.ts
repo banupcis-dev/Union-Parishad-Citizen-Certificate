@@ -2,7 +2,8 @@
 import { 
   getFirestore, 
   collection, 
-  addDoc,
+  doc,
+  setDoc,
   serverTimestamp
 } from "firebase/firestore";
 import { firebaseApp } from "./config";
@@ -19,6 +20,9 @@ export async function saveApplication(payload: ApplicationPayload) {
     try {
         const { formData, ...restPayload } = payload;
         
+        // Generate a 6-digit random application ID
+        const applicationId = Math.floor(100000 + Math.random() * 900000).toString();
+
         // Firestore doesn't allow `undefined` values. We need to clean the object.
         const cleanedData: { [key: string]: any } = {};
         for (const key in formData) {
@@ -26,16 +30,19 @@ export async function saveApplication(payload: ApplicationPayload) {
                 cleanedData[key] = formData[key];
             }
         }
+        
+        const docRef = doc(collection(db, "applications"), applicationId);
 
-        const docRef = await addDoc(collection(db, "applications"), {
-            ...cleanedData,
+        await setDoc(docRef, {
             ...restPayload,
+            formData: cleanedData,
             status: "Pending",
             submissionDate: serverTimestamp(),
+            id: applicationId, // Also save the ID inside the document
         });
 
-        console.log("Document written with ID: ", docRef.id);
-        return { id: docRef.id };
+        console.log("Document written with ID: ", applicationId);
+        return { id: applicationId };
     } catch (e) {
         console.error("Error adding document: ", e);
         throw new Error("Could not save application.");
