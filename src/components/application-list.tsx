@@ -1,0 +1,126 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { collection, getDocs, orderBy, query, where, limit } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { firebaseApp } from "@/lib/firebase/config";
+import type { ApplicationData } from "@/lib/types";
+import { Button } from "./ui/button";
+import { Eye } from "lucide-react";
+import Link from "next/link";
+import { Card, CardContent } from "./ui/card";
+
+const db = getFirestore(firebaseApp);
+
+interface ApplicationListProps {
+  certificateType: string;
+}
+
+export default function ApplicationList({ certificateType }: ApplicationListProps) {
+  const [applications, setApplications] = useState<ApplicationData[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchApplications = async () => {
+      setLoading(true);
+      try {
+        const q = query(
+          collection(db, "applications"),
+          where("certificate_type", "==", certificateType),
+          orderBy("submissionDate", "desc")
+        );
+        const querySnapshot = await getDocs(q);
+        const apps = querySnapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            applicant_name_bn: data.applicant_name_bn,
+            certificate_type: data.certificate_type,
+            submissionDate: data.submissionDate?.toDate().toLocaleDateString('bn-BD') || 'N/A',
+            status: data.status,
+          } as ApplicationData;
+        });
+        setApplications(apps);
+      } catch (error) {
+        console.error("Error fetching applications: ", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (certificateType) {
+      fetchApplications();
+    }
+  }, [certificateType]);
+
+  const getStatusVariant = (status: string) => {
+    switch (status) {
+      case "Approved":
+        return "default";
+      case "Pending":
+        return "secondary";
+      case "Rejected":
+        return "destructive";
+      default:
+        return "outline";
+    }
+  };
+
+  if (loading) {
+    return <p>আবেদনপত্র লোড হচ্ছে...</p>;
+  }
+
+  if (applications.length === 0) {
+    return <p>এই ধরনের কোনো আবেদন পাওয়া যায়নি।</p>;
+  }
+
+  return (
+    <Card>
+      <CardContent className="p-4">
+        <div className="w-full">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>আবেদন আইডি</TableHead>
+                <TableHead>আবেদনকারীর নাম</TableHead>
+                <TableHead>জমাদানের তারিখ</TableHead>
+                <TableHead>অবস্থা</TableHead>
+                <TableHead className="text-right">বিস্তারিত</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {applications.map((app) => (
+                <TableRow key={app.id}>
+                  <TableCell className="font-medium">{app.id.substring(0, 10)}...</TableCell>
+                  <TableCell>{app.applicant_name_bn}</TableCell>
+                  <TableCell>{app.submissionDate}</TableCell>
+                  <TableCell>
+                    <Badge variant={getStatusVariant(app.status)}>{app.status}</Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button asChild variant="ghost" size="icon">
+                       {/* This link is a placeholder, it should be dynamic later */}
+                      <Link href={`/citizen-info/application-preview`}>
+                        <Eye className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

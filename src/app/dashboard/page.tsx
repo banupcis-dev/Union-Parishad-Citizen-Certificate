@@ -155,7 +155,7 @@ export default function DashboardPage() {
                                 <Link href="/citizen-info">নাগরিক সনদের জন্য আবেদন করুন</Link>
                                 <Link href="#">নাগরিক সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
                                 <Link href="#">নাগরিক সনদের সংশোধনের জন্য আবেদন করুন</Link>
-                                <Link href="#">নাগরিক সনদের আবেদনসমূহ</Link>
+                                <Link href="/dashboard/citizen-applications">নাগরিক সনদের আবেদনসমূহ</Link>
                                 <Link href="#">পূর্নমুদ্রনের আবেদনসমূহ</Link>
                                 <Link href="#">নাগরিক সনদের সংশোধনের আবেদনসমূহ</Link>
                            </CollapsibleContent>
