@@ -39,7 +39,7 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
           where("certificate_type", "==", certificateType)
         );
         const querySnapshot = await getDocs(q);
-        const apps = querySnapshot.docs.map(doc => {
+        let apps = querySnapshot.docs.map(doc => {
           const data = doc.data();
           return {
             id: doc.id,
@@ -107,7 +107,7 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
             <TableBody>
               {applications.map((app) => (
                 <TableRow key={app.id}>
-                  <TableCell className="font-medium">{app.id.substring(0, 10)}...</TableCell>
+                  <TableCell className="font-medium">{app.id}</TableCell>
                   <TableCell>{app.applicant_name_bn}</TableCell>
                   <TableCell>{app.submissionDate}</TableCell>
                   <TableCell>
@@ -115,8 +115,7 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
                   </TableCell>
                   <TableCell className="text-right">
                     <Button asChild variant="ghost" size="icon">
-                       {/* This link is a placeholder, it should be dynamic later */}
-                      <Link href={`/citizen-info/application-preview`}>
+                      <Link href={`/dashboard/citizen-applications/${app.id}`}>
                         <Eye className="h-4 w-4" />
                       </Link>
                     </Button>
