@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { collection, getDocs, orderBy, query, where, limit } from "firebase/firestore";
+import { collection, getDocs, query, where, Timestamp } from "firebase/firestore";
 import { getFirestore } from "firebase/firestore";
 import {
   Table,
@@ -36,21 +36,27 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
       try {
         const q = query(
           collection(db, "applications"),
-          where("certificate_type", "==", certificateType),
-          orderBy("submissionDate", "desc")
+          where("certificate_type", "==", certificateType)
         );
         const querySnapshot = await getDocs(q);
         const apps = querySnapshot.docs.map(doc => {
           const data = doc.data();
           return {
             id: doc.id,
-            applicant_name_bn: data.applicant_name_bn,
-            certificate_type: data.certificate_type,
-            submissionDate: data.submissionDate?.toDate().toLocaleDateString('bn-BD') || 'N/A',
-            status: data.status,
-          } as ApplicationData;
+            ...data,
+            submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
+          } as unknown as ApplicationData;
         });
-        setApplications(apps);
+
+        // Sort applications by submissionDate in descending order
+        apps.sort((a, b) => new Date(b.submissionDate).getTime() - new Date(a.submissionDate).getTime());
+
+        const formattedApps = apps.map(app => ({
+            ...app,
+            submissionDate: new Date(app.submissionDate).toLocaleDateString('bn-BD'),
+        }));
+
+        setApplications(formattedApps);
       } catch (error) {
         console.error("Error fetching applications: ", error);
       } finally {
