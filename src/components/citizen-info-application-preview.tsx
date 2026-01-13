@@ -169,7 +169,6 @@ export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
             <p className="border-t-2 border-dashed border-primary/50 px-8 pt-2 font-bold text-primary">
               ইউপি চেয়ারম্যান কর্তৃক অনুমোদিত
             </p>
-            <p className="text-sm">(স্বাক্ষর ও সীল)</p>
           </div>
         </div>
 
