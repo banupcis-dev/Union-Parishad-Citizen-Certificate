@@ -82,9 +82,13 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address?:
 
 
 export default function CitizenInfoApplicationPreview({ data: rawData }: PreviewProps) {
+  if (!rawData) {
+    return null;
+  }
+  
   // The data prop can either be the raw form data or the full ApplicationData object
   // which has the form data nested under the `formData` key.
-  const data = 'formData' in rawData ? rawData.formData : rawData;
+  const data = 'formData' in rawData && rawData.formData ? rawData.formData : rawData;
   
   const { union: unionBn, upazila: upazilaBn, district: districtBn } = getBanglaNames(data.permanent_address);
 

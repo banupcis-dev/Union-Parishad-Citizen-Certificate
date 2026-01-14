@@ -123,7 +123,7 @@ export default function CitizenApplicationDetailPage() {
           </CardHeader>
           <CardContent>
              <div className="rounded-xl border bg-card p-4 shadow-sm print-card" id="printable-area">
-                <CitizenInfoApplicationPreview data={application.formData} />
+                {application.formData && <CitizenInfoApplicationPreview data={application.formData} />}
              </div>
           </CardContent>
           <CardFooter className="flex justify-end gap-4 no-print">
