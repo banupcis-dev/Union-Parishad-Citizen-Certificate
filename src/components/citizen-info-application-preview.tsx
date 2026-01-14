@@ -6,12 +6,12 @@ import Image from 'next/image';
 import { CitizenInfoSchema, type AddressSchema as AddressSchemaType } from '@/lib/schema';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { divisions } from '@/lib/address-data';
+import { ApplicationData } from '@/lib/types';
 
-type ApplicationData = z.infer<typeof CitizenInfoSchema>;
-
-interface PreviewProps {
-  data: ApplicationData;
-}
+// This component can receive either the raw form data or the full ApplicationData object from Firestore
+type PreviewProps = {
+  data: z.infer<typeof CitizenInfoSchema> | ApplicationData['formData'];
+};
 
 const getBanglaNames = (address?: { division: string; district: string; upazila: string; union: string; }) => {
   if (!address) {
@@ -81,7 +81,10 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address?:
 };
 
 
-export default function CitizenInfoApplicationPreview({ data }: PreviewProps) {
+export default function CitizenInfoApplicationPreview({ data: rawData }: PreviewProps) {
+  // The data prop can either be the raw form data or the full ApplicationData object
+  // which has the form data nested under the `formData` key.
+  const data = 'formData' in rawData ? rawData.formData : rawData;
   
   const { union: unionBn, upazila: upazilaBn, district: districtBn } = getBanglaNames(data.permanent_address);
 
