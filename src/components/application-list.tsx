@@ -24,10 +24,12 @@ const db = getFirestore(firebaseApp);
 
 interface ApplicationListProps {
   certificateType: string;
+  searchTerm?: string;
 }
 
-export default function ApplicationList({ certificateType }: ApplicationListProps) {
+export default function ApplicationList({ certificateType, searchTerm }: ApplicationListProps) {
   const [applications, setApplications] = useState<ApplicationData[]>([]);
+  const [filteredApplications, setFilteredApplications] = useState<ApplicationData[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -57,6 +59,7 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
         }));
 
         setApplications(formattedApps);
+        setFilteredApplications(formattedApps);
       } catch (error) {
         console.error("Error fetching applications: ", error);
       } finally {
@@ -68,6 +71,20 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
       fetchApplications();
     }
   }, [certificateType]);
+
+  useEffect(() => {
+    if (searchTerm) {
+      const lowercasedFilter = searchTerm.toLowerCase();
+      const filteredData = applications.filter(item =>
+        item.applicant_name_bn.toLowerCase().includes(lowercasedFilter) ||
+        item.id.toLowerCase().includes(lowercasedFilter)
+      );
+      setFilteredApplications(filteredData);
+    } else {
+      setFilteredApplications(applications);
+    }
+  }, [searchTerm, applications]);
+
 
   const getStatusVariant = (status: string) => {
     switch (status) {
@@ -86,8 +103,8 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
     return <p>আবেদনপত্র লোড হচ্ছে...</p>;
   }
 
-  if (applications.length === 0) {
-    return <p>এই ধরনের কোনো আবেদন পাওয়া যায়নি।</p>;
+  if (filteredApplications.length === 0) {
+    return <p>এই অনুসন্ধানের জন্য কোনো আবেদন পাওয়া যায়নি।</p>;
   }
 
   return (
@@ -105,7 +122,7 @@ export default function ApplicationList({ certificateType }: ApplicationListProp
               </TableRow>
             </TableHeader>
             <TableBody>
-              {applications.map((app) => (
+              {filteredApplications.map((app) => (
                 <TableRow key={app.id}>
                   <TableCell className="font-medium">{app.id}</TableCell>
                   <TableCell>{app.applicant_name_bn}</TableCell>
