@@ -13,7 +13,10 @@ interface PreviewProps {
   data: ApplicationData;
 }
 
-const getBanglaNames = (address: { division: string; district: string; upazila: string; union: string; }) => {
+const getBanglaNames = (address?: { division: string; district: string; upazila: string; union: string; }) => {
+  if (!address) {
+    return { union: '', upazila: '', district: '', division: '' };
+  }
   const division = divisions.find(d => d.name_en === address.division);
   if (!division) return { union: address.union, upazila: address.upazila, district: address.district, division: address.division };
 
@@ -40,14 +43,18 @@ const InfoRow = ({ label, value }: { label: string; value?: string | null }) => 
     </div>
 );
 
-const AddressDetails = ({ title, address, isSameAs }: { title: string; address: z.infer<typeof AddressSchemaType>; isSameAs?: string }) => {
+const AddressDetails = ({ title, address, isSameAs }: { title: string; address?: z.infer<typeof AddressSchemaType>; isSameAs?: string | boolean }) => {
   if (isSameAs) {
     return (
       <div className="mt-6">
         <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
-        <p className="italic text-gray-600 text-sm">{isSameAs}</p>
+        <p className="italic text-gray-600 text-sm">{isSameAs === true ? 'পূর্ববর্তী ঠিকানার অনুরুপ' : isSameAs}</p>
       </div>
     );
+  }
+
+  if (!address) {
+    return null;
   }
 
   const { union, upazila, district, division } = getBanglaNames(address);
