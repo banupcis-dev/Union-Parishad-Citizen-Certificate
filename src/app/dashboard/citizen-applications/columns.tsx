@@ -2,7 +2,7 @@
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
-import { ArrowUpDown, MoreHorizontal, Eye } from "lucide-react"
+import { ArrowUpDown, MoreHorizontal, Eye, CheckCircle, XCircle, FileText, Receipt } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -16,16 +16,8 @@ import {
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { Checkbox } from "@/components/ui/checkbox"
-import type { CitizenInfoSchema } from "@/lib/schema"
-import type { z } from "zod"
+import type { ApplicationData } from "@/lib/types"
 
-export type Application = {
-  id: string
-  applicant_name_bn: string
-  submissionDate: string
-  status: "Pending" | "Approved" | "Rejected",
-  formData: z.infer<typeof CitizenInfoSchema>
-}
 
 const getStatusVariant = (status: string) => {
     switch (status) {
@@ -40,7 +32,7 @@ const getStatusVariant = (status: string) => {
     }
 };
 
-export const columns: ColumnDef<Application>[] = [
+export const columns: ColumnDef<ApplicationData>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -133,12 +125,27 @@ export const columns: ColumnDef<Application>[] = [
             <DropdownMenuItem asChild>
                 <Link href={`/dashboard/citizen-applications/${application.id}`}>
                     <Eye className="mr-2 h-4 w-4" />
-                    বিস্তারিত দেখুন
+                    বিস্তারিত প্রদর্শণ
                 </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>অনুমোদন করুন</DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive">প্রত্যাখ্যান করুন</DropdownMenuItem>
+            <DropdownMenuItem>
+                <CheckCircle className="mr-2 h-4 w-4" />
+                আবেদন পত্র অনুমোদন
+            </DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive">
+                 <XCircle className="mr-2 h-4 w-4" />
+                আবেদন পত্র বাতিল
+            </DropdownMenuItem>
+             <DropdownMenuSeparator />
+             <DropdownMenuItem>
+                <FileText className="mr-2 h-4 w-4" />
+                আবেদন পত্রের জন্য ফি প্রদান
+            </DropdownMenuItem>
+            <DropdownMenuItem>
+                <Receipt className="mr-2 h-4 w-4" />
+                ফি প্রদানের রশিদ
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       )
