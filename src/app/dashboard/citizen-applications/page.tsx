@@ -11,9 +11,6 @@ export default function CitizenApplicationsPage() {
           <h1 className="font-headline text-3xl font-bold text-primary">
             নাগরিক সনদের আবেদনসমূহ
           </h1>
-          <p className="mt-1 text-muted-foreground">
-            এখানে সকল নাগরিক সনদের আবেদন তালিকা আকারে দেখানো হয়েছে।
-          </p>
         </div>
         <ApplicationList certificateType="নাগরিক সনদ" />
       </div>
