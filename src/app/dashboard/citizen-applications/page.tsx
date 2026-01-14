@@ -1,48 +1,66 @@
 
 "use client";
 
-import { useState } from "react";
-import ApplicationList from "@/components/application-list";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Search } from "lucide-react";
+import { useEffect, useState } from "react";
+import { collection, getDocs, query, where, Timestamp } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore";
+import { firebaseApp } from "@/lib/firebase/config";
+import type { ApplicationData } from "@/lib/types";
+import { DataTable } from "@/components/data-table";
+import { columns } from "./columns";
+
+const db = getFirestore(firebaseApp);
+
+async function getApplications(): Promise<ApplicationData[]> {
+  const q = query(
+    collection(db, "applications"),
+    where("certificate_type", "==", "নাগরিক সনদ")
+  );
+  const querySnapshot = await getDocs(q);
+  const apps = querySnapshot.docs.map(doc => {
+    const data = doc.data();
+    return {
+      id: doc.id,
+      ...data,
+      submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
+    } as unknown as ApplicationData;
+  });
+
+  // Sort applications by submissionDate in descending order
+  apps.sort((a, b) => new Date(b.submissionDate).getTime() - new Date(a.submissionDate).getTime());
+
+  const formattedApps = apps.map(app => ({
+      ...app,
+      submissionDate: new Date(app.submissionDate).toLocaleDateString('bn-BD'),
+  }));
+
+  return formattedApps;
+}
 
 export default function CitizenApplicationsPage() {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [submittedSearch, setSubmittedSearch] = useState("");
+  const [data, setData] = useState<ApplicationData[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const handleSearch = () => {
-    setSubmittedSearch(searchTerm);
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter') {
-      handleSearch();
+  useEffect(() => {
+    async function fetchData() {
+      const applications = await getApplications();
+      setData(applications);
+      setLoading(false);
     }
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return <p>আবেদনপত্র লোড হচ্ছে...</p>;
   }
 
   return (
     <main className="container mx-auto px-4 py-12">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <h1 className="font-headline text-3xl font-bold text-primary">
+        <h1 className="font-headline text-3xl font-bold text-primary mb-8">
             নাগরিক সনদের আবেদনসমূহ
-          </h1>
-          <div className="flex w-full max-w-sm items-center space-x-2">
-            <Input 
-              type="text" 
-              placeholder="আবেদন আইডি বা নাম দিয়ে খুঁজুন..." 
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              onKeyPress={handleKeyPress}
-            />
-            <Button type="button" onClick={handleSearch}>
-              <Search className="mr-2 h-4 w-4" />
-              অনুসন্ধান
-            </Button>
-          </div>
-        </div>
-        <ApplicationList certificateType="নাগরিক সনদ" searchTerm={submittedSearch} />
+        </h1>
+        <DataTable columns={columns} data={data} />
       </div>
     </main>
   );
