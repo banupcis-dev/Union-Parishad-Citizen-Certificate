@@ -2,21 +2,19 @@
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
-import { ArrowUpDown, MoreHorizontal, Eye, CheckCircle, XCircle, FileText } from "lucide-react"
+import { ArrowUpDown, Eye, CheckCircle, XCircle, FileText } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { Checkbox } from "@/components/ui/checkbox"
 import type { ApplicationData } from "@/lib/types"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 
 
 const getStatusVariant = (status: string) => {
@@ -108,42 +106,60 @@ export const columns: ColumnDef<ApplicationData>[] = [
   },
   {
     id: "actions",
-    header: "কার্যক্রম",
+    header: () => <div className="text-center">কার্যক্রম</div>,
     cell: ({ row }) => {
       const application = row.original
 
       return (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-8 w-8 p-0">
-              <span className="sr-only">Open menu</span>
-              <MoreHorizontal className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuLabel>কার্যক্রম</DropdownMenuLabel>
-            <DropdownMenuItem asChild>
-                <Link href={`/dashboard/citizen-applications/${application.id}`}>
-                    <Eye className="mr-2 h-4 w-4 text-yellow-500" />
-                    বিস্তারিত প্রদর্শণ
-                </Link>
-            </DropdownMenuItem>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-                <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
-                <span>আবেদন পত্র অনুমোদন</span>
-            </DropdownMenuItem>
-            <DropdownMenuItem className="text-destructive">
-                 <XCircle className="mr-2 h-4 w-4 text-red-500" />
-                <span>আবেদন পত্র বাতিল</span>
-            </DropdownMenuItem>
-             <DropdownMenuSeparator />
-             <DropdownMenuItem>
-                <FileText className="mr-2 h-4 w-4 text-green-500" />
-                <span>আবেদন পত্রের জন্য ফি প্রদান</span>
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <TooltipProvider>
+            <div className="flex items-center justify-center gap-2">
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Link href={`/dashboard/citizen-applications/${application.id}`}>
+                            <Button variant="ghost" className="h-8 w-8 p-0">
+                                <Eye className="h-5 w-5 text-yellow-500" />
+                            </Button>
+                        </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>বিস্তারিত প্রদর্শণ</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                            <CheckCircle className="h-5 w-5 text-green-500" />
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>আবেদন পত্র অনুমোদন</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                            <XCircle className="h-5 w-5 text-red-500" />
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>আবেদন পত্র বাতিল</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                 <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                            <FileText className="h-5 w-5 text-green-500" />
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>আবেদন পত্রের জন্য ফি প্রদান</p>
+                    </TooltipContent>
+                </Tooltip>
+            </div>
+        </TooltipProvider>
       )
     },
   },
