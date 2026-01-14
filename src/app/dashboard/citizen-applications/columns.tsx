@@ -16,12 +16,15 @@ import {
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { Checkbox } from "@/components/ui/checkbox"
+import type { CitizenInfoSchema } from "@/lib/schema"
+import type { z } from "zod"
 
 export type Application = {
   id: string
   applicant_name_bn: string
   submissionDate: string
-  status: "Pending" | "Approved" | "Rejected"
+  status: "Pending" | "Approved" | "Rejected",
+  formData: z.infer<typeof CitizenInfoSchema>
 }
 
 const getStatusVariant = (status: string) => {
@@ -65,6 +68,20 @@ export const columns: ColumnDef<Application>[] = [
     header: "আবেদন আইডি",
   },
   {
+    accessorKey: "submissionDate",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          জমাদানের তারিখ
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      )
+    },
+  },
+    {
     accessorKey: "applicant_name_bn",
     header: ({ column }) => {
       return (
@@ -78,19 +95,13 @@ export const columns: ColumnDef<Application>[] = [
       )
     },
   },
-  {
-    accessorKey: "submissionDate",
-    header: ({ column }) => {
-      return (
-        <Button
-          variant="ghost"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        >
-          জমাদানের তারিখ
-          <ArrowUpDown className="ml-2 h-4 w-4" />
-        </Button>
-      )
-    },
+   {
+    accessorKey: "formData.father_name_bn",
+    header: "পিতার নাম",
+  },
+   {
+    accessorKey: "formData.mother_name_bn",
+    header: "মাতার নাম",
   },
   {
     accessorKey: "status",
@@ -105,6 +116,7 @@ export const columns: ColumnDef<Application>[] = [
   },
   {
     id: "actions",
+    header: "কার্যক্রম",
     cell: ({ row }) => {
       const application = row.original
 

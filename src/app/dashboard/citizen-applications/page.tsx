@@ -55,13 +55,11 @@ export default function CitizenApplicationsPage() {
   }
 
   return (
-    <main className="container mx-auto px-4 py-12">
-      <div className="mx-auto max-w-7xl">
+    <div className="mx-auto max-w-7xl">
         <h1 className="font-headline text-3xl font-bold text-primary mb-8">
             নাগরিক সনদের আবেদনসমূহ
         </h1>
         <DataTable columns={columns} data={data} />
       </div>
-    </main>
   );
 }
