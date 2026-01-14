@@ -2,7 +2,7 @@
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
-import { ArrowUpDown, MoreHorizontal, Eye, CheckCircle, XCircle, FileText, Receipt } from "lucide-react"
+import { ArrowUpDown, MoreHorizontal, Eye, CheckCircle, XCircle, FileText } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -124,27 +124,23 @@ export const columns: ColumnDef<ApplicationData>[] = [
             <DropdownMenuLabel>কার্যক্রম</DropdownMenuLabel>
             <DropdownMenuItem asChild>
                 <Link href={`/dashboard/citizen-applications/${application.id}`}>
-                    <Eye className="mr-2 h-4 w-4" />
+                    <Eye className="mr-2 h-4 w-4 text-yellow-500" />
                     বিস্তারিত প্রদর্শণ
                 </Link>
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-                <CheckCircle className="mr-2 h-4 w-4" />
-                আবেদন পত্র অনুমোদন
+                <CheckCircle className="mr-2 h-4 w-4 text-green-500" />
+                <span>আবেদন পত্র অনুমোদন</span>
             </DropdownMenuItem>
             <DropdownMenuItem className="text-destructive">
-                 <XCircle className="mr-2 h-4 w-4" />
-                আবেদন পত্র বাতিল
+                 <XCircle className="mr-2 h-4 w-4 text-red-500" />
+                <span>আবেদন পত্র বাতিল</span>
             </DropdownMenuItem>
              <DropdownMenuSeparator />
              <DropdownMenuItem>
-                <FileText className="mr-2 h-4 w-4" />
-                আবেদন পত্রের জন্য ফি প্রদান
-            </DropdownMenuItem>
-            <DropdownMenuItem>
-                <Receipt className="mr-2 h-4 w-4" />
-                ফি প্রদানের রশিদ
+                <FileText className="mr-2 h-4 w-4 text-green-500" />
+                <span>আবেদন পত্রের জন্য ফি প্রদান</span>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
