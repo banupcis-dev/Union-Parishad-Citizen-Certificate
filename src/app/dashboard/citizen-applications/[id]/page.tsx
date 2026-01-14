@@ -11,14 +11,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { TriangleAlert, CheckCircle, XCircle, Printer, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default function CitizenApplicationDetailPage() {
@@ -61,12 +53,15 @@ export default function CitizenApplicationDetailPage() {
         title: "অবস্থা হালনাগাদ হয়েছে",
         description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
       });
-    } catch (error) {
-      toast({
-        variant: "destructive",
-        title: "একটি সমস্যা হয়েছে",
-        description: "অবস্থা হালনাগাদ করা সম্ভব হয়নি।",
-      });
+    } catch (error: any) {
+      // Don't show a toast for permission errors as they are handled globally
+      if (error.name !== 'FirestorePermissionError') {
+        toast({
+          variant: "destructive",
+          title: "একটি সমস্যা হয়েছে",
+          description: "অবস্থা হালনাগাদ করা সম্ভব হয়নি।",
+        });
+      }
     }
   };
 
@@ -108,7 +103,7 @@ export default function CitizenApplicationDetailPage() {
       );
     }
 
-    if (application) {
+    if (application && application.formData) {
       return (
         <div>
             <div className="flex justify-between items-start mb-4">
@@ -120,7 +115,7 @@ export default function CitizenApplicationDetailPage() {
             </div>
             
             <div className="rounded-xl border bg-card p-4 shadow-sm print-card" id="printable-area">
-                {application.formData ? <CitizenInfoApplicationPreview data={application} /> : <p>কোনো ডেটা পাওয়া যায়নি।</p>}
+                <CitizenInfoApplicationPreview data={application} />
             </div>
 
             <div className="mt-8 flex justify-end gap-4 no-print">
@@ -138,7 +133,7 @@ export default function CitizenApplicationDetailPage() {
       );
     }
 
-    return null;
+    return <p>কোনো ডেটা পাওয়া যায়নি।</p>;
   };
 
   return (

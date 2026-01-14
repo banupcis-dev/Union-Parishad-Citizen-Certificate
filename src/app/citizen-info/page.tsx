@@ -46,13 +46,16 @@ export default function CitizenInfoPage() {
 
       router.push(`/citizen-info/application-preview`);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Submission error:", error);
-      toast({
-        variant: "destructive",
-        title: "একটি সমস্যা হয়েছে",
-        description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-      });
+       // Don't show a toast for permission errors as they are handled globally
+      if (error.name !== 'FirestorePermissionError') {
+        toast({
+          variant: "destructive",
+          title: "একটি সমস্যা হয়েছে",
+          description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+        });
+      }
     } finally {
       setIsSubmitting(false);
     }
