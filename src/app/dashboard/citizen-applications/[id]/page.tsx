@@ -38,7 +38,6 @@ export default function CitizenApplicationDetailPage() {
         try {
           const appData = await getApplicationById(id);
           if (appData) {
-            // @ts-ignore
             setApplication(appData);
           } else {
             setError("আবেদনপত্রটি খুঁজে পাওয়া যায়নি।");
@@ -111,33 +110,31 @@ export default function CitizenApplicationDetailPage() {
 
     if (application) {
       return (
-        <Card>
-          <CardHeader>
-            <div className="flex justify-between items-start">
+        <div>
+            <div className="flex justify-between items-start mb-4">
                 <div>
-                    <CardTitle>আবেদনপত্র বিস্তারিত</CardTitle>
-                    <CardDescription>আবেদন আইডি: {application.id}</CardDescription>
+                    <h1 className="text-2xl font-bold text-primary">আবেদনপত্র বিস্তারিত</h1>
+                    <p className="text-sm text-muted-foreground">আবেদন আইডি: {application.id}</p>
                 </div>
                 <Badge variant={getStatusVariant(application.status)}>{application.status}</Badge>
             </div>
-          </CardHeader>
-          <CardContent>
-             <div className="rounded-xl border bg-card p-4 shadow-sm print-card" id="printable-area">
-                {application.formData && <CitizenInfoApplicationPreview data={application.formData} />}
-             </div>
-          </CardContent>
-          <CardFooter className="flex justify-end gap-4 no-print">
-            <Button variant="outline" onClick={handlePrint}>
-                <Printer className="mr-2 h-4 w-4" /> প্রিন্ট করুন
-            </Button>
-            <Button onClick={() => handleStatusUpdate("Approved")} disabled={application.status === 'Approved'}>
-                <CheckCircle className="mr-2 h-4 w-4" /> অনুমোদন করুন
-            </Button>
-             <Button variant="destructive" onClick={() => handleStatusUpdate("Rejected")} disabled={application.status === 'Rejected'}>
-                <XCircle className="mr-2 h-4 w-4" /> প্রত্যাখ্যান করুন
-            </Button>
-          </CardFooter>
-        </Card>
+            
+            <div className="rounded-xl border bg-card p-4 shadow-sm print-card" id="printable-area">
+                {application.formData ? <CitizenInfoApplicationPreview data={application} /> : <p>কোনো ডেটা পাওয়া যায়নি।</p>}
+            </div>
+
+            <div className="mt-8 flex justify-end gap-4 no-print">
+                <Button variant="outline" onClick={handlePrint}>
+                    <Printer className="mr-2 h-4 w-4" /> প্রিন্ট করুন
+                </Button>
+                <Button onClick={() => handleStatusUpdate("Approved")} disabled={application.status === 'Approved'}>
+                    <CheckCircle className="mr-2 h-4 w-4" /> অনুমোদন করুন
+                </Button>
+                <Button variant="destructive" onClick={() => handleStatusUpdate("Rejected")} disabled={application.status === 'Rejected'}>
+                    <XCircle className="mr-2 h-4 w-4" /> প্রত্যাখ্যান করুন
+                </Button>
+            </div>
+        </div>
       );
     }
 
@@ -145,7 +142,7 @@ export default function CitizenApplicationDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-5xl">
         <div className="no-print mb-8">
              <Button variant="outline" onClick={() => router.back()}>
                 <ArrowLeft className="mr-2 h-4 w-4" /> ফিরে যান
