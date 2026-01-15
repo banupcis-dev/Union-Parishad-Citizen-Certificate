@@ -8,7 +8,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { divisions } from '@/lib/address-data';
 import { ApplicationData } from '@/lib/types';
 
-// This component can receive either the raw form data or the full ApplicationData object from Firestore
 type PreviewProps = {
   data: z.infer<typeof CitizenInfoSchema> | ApplicationData['formData'];
 };
@@ -86,9 +85,7 @@ export default function CitizenInfoApplicationPreview({ data: rawData }: Preview
     return null;
   }
   
-  // The data prop can either be the raw form data or the full ApplicationData object
-  // which has the form data nested under the `formData` key.
-  const data = 'formData' in rawData && rawData.formData ? rawData.formData : rawData;
+  const data = 'formData' in rawData && rawData.formData ? rawData.formData as z.infer<typeof CitizenInfoSchema> : rawData as z.infer<typeof CitizenInfoSchema>;
   
   const { union: unionBn, upazila: upazilaBn, district: districtBn } = getBanglaNames(data.permanent_address);
 

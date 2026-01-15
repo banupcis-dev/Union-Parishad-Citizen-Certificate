@@ -8,7 +8,7 @@ import type { ApplicationData } from "@/lib/types";
 import CitizenInfoApplicationPreview from "@/components/citizen-info-application-preview";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { TriangleAlert, CheckCircle, XCircle, Printer, ArrowLeft } from "lucide-react";
+import { TriangleAlert, CheckCircle, XCircle, Printer, ArrowLeft, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +22,7 @@ export default function CitizenApplicationDetailPage() {
   const [application, setApplication] = useState<ApplicationData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isFeePaid, setIsFeePaid] = useState(false);
 
   useEffect(() => {
     if (id) {
@@ -54,7 +55,6 @@ export default function CitizenApplicationDetailPage() {
         description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
       });
     } catch (error: any) {
-      // Don't show a toast for permission errors as they are handled globally
       if (error.name !== 'FirestorePermissionError') {
         toast({
           variant: "destructive",
@@ -64,6 +64,14 @@ export default function CitizenApplicationDetailPage() {
       }
     }
   };
+
+  const handleFeePayment = () => {
+    setIsFeePaid(true);
+    toast({
+        title: "ফি প্রদান সফল হয়েছে",
+        description: "আপনি এখন আবেদনপত্রটি অনুমোদন করতে পারেন।",
+    });
+  }
 
   const handlePrint = () => {
     window.print();
@@ -115,14 +123,17 @@ export default function CitizenApplicationDetailPage() {
             </div>
             
             <div className="rounded-xl border bg-card p-4 shadow-sm print-card" id="printable-area">
-                <CitizenInfoApplicationPreview data={application} />
+                <CitizenInfoApplicationPreview data={application.formData} />
             </div>
 
             <div className="mt-8 flex justify-end gap-4 no-print">
                 <Button variant="outline" onClick={handlePrint}>
                     <Printer className="mr-2 h-4 w-4" /> প্রিন্ট করুন
                 </Button>
-                <Button onClick={() => handleStatusUpdate("Approved")} disabled={application.status === 'Approved'}>
+                <Button onClick={handleFeePayment} disabled={isFeePaid}>
+                    <FileText className="mr-2 h-4 w-4" /> ফি প্রদান করুন
+                </Button>
+                <Button onClick={() => handleStatusUpdate("Approved")} disabled={!isFeePaid || application.status === 'Approved'}>
                     <CheckCircle className="mr-2 h-4 w-4" /> অনুমোদন করুন
                 </Button>
                 <Button variant="destructive" onClick={() => handleStatusUpdate("Rejected")} disabled={application.status === 'Rejected'}>
