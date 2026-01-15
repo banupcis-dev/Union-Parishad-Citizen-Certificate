@@ -2,7 +2,8 @@
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
-import { ArrowUpDown, Eye, CheckCircle, XCircle, FileText } from "lucide-react"
+import { ArrowUpDown, Eye, CheckCircle, XCircle, FileText, Printer } from "lucide-react"
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -29,6 +30,78 @@ const getStatusVariant = (status: string) => {
         return "outline";
     }
 };
+
+const ActionCell = ({ row }: { row: any }) => {
+    const router = useRouter();
+    const application = row.original;
+
+    const handlePrintCertificate = () => {
+        sessionStorage.setItem('citizenInfoData', JSON.stringify(application.formData));
+        router.push('/citizen-info/preview');
+    };
+
+    return (
+        <TooltipProvider>
+            <div className="flex items-center justify-center gap-2">
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Link href={`/dashboard/citizen-applications/${application.id}`}>
+                            <Button variant="ghost" className="h-8 w-8 p-0">
+                                <Eye className="h-5 w-5 text-yellow-500" />
+                            </Button>
+                        </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>বিস্তারিত প্রদর্শণ</p>
+                    </TooltipContent>
+                </Tooltip>
+                 <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0" onClick={handlePrintCertificate}>
+                            <Printer className="h-5 w-5 text-blue-500" />
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>সনদপত্র প্রিন্ট করুন</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                            <CheckCircle className="h-5 w-5 text-green-500" />
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>আবেদন পত্র অনুমোদন</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                            <XCircle className="h-5 w-5 text-red-500" />
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>আবেদন পত্র বাতিল</p>
+                    </TooltipContent>
+                </Tooltip>
+
+                 <Tooltip>
+                    <TooltipTrigger asChild>
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                            <FileText className="h-5 w-5 text-green-500" />
+                        </Button>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                        <p>আবেদন পত্রের জন্য ফি প্রদান</p>
+                    </TooltipContent>
+                </Tooltip>
+            </div>
+        </TooltipProvider>
+    )
+}
 
 export const columns: ColumnDef<ApplicationData>[] = [
   {
@@ -107,60 +180,6 @@ export const columns: ColumnDef<ApplicationData>[] = [
   {
     id: "actions",
     header: () => <div className="text-center">কার্যক্রম</div>,
-    cell: ({ row }) => {
-      const application = row.original
-
-      return (
-        <TooltipProvider>
-            <div className="flex items-center justify-center gap-2">
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Link href={`/dashboard/citizen-applications/${application.id}`}>
-                            <Button variant="ghost" className="h-8 w-8 p-0">
-                                <Eye className="h-5 w-5 text-yellow-500" />
-                            </Button>
-                        </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>বিস্তারিত প্রদর্শণ</p>
-                    </TooltipContent>
-                </Tooltip>
-
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <CheckCircle className="h-5 w-5 text-green-500" />
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>আবেদন পত্র অনুমোদন</p>
-                    </TooltipContent>
-                </Tooltip>
-
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <XCircle className="h-5 w-5 text-red-500" />
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>আবেদন পত্র বাতিল</p>
-                    </TooltipContent>
-                </Tooltip>
-
-                 <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <FileText className="h-5 w-5 text-green-500" />
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>আবেদন পত্রের জন্য ফি প্রদান</p>
-                    </TooltipContent>
-                </Tooltip>
-            </div>
-        </TooltipProvider>
-      )
-    },
+    cell: ActionCell
   },
 ]
