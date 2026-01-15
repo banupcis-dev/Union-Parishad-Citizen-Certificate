@@ -142,7 +142,7 @@ export default function Home() {
                   </DropdownMenuContent>
                 </DropdownMenu>
                 <NavLink href="#">নৈতিক শিক্ষা</NavLink>
-                <NavLink href="/citizen-certificate-book">নাগরিক সনদ বই</NavLink>
+                <NavLink href="/dashboard/citizen-applications">নাগরিক সনদের আবেদনসমূহ</NavLink>
                 <NavLink href="#">অভিযোগ</NavLink>
                 <NavLink href="#">মন্তব্য</NavLink>
             </nav>
@@ -175,3 +175,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

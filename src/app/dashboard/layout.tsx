@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { AddressInfo } from "@/lib/types";
 import './dashboard.css';
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files, Minus, ChevronRight, File, Copy, Edit, FileCheck } from "lucide-react";
+import { LogOut, ChevronDown, Settings, FileText, UserPlus, User as UserIcon, Files, Minus, ChevronRight, File, Copy, Edit, FileCheck, Book } from "lucide-react";
 import { BanupcisLogo } from "@/components/banupcis-logo";
 import {
   Collapsible,
@@ -156,6 +156,7 @@ export default function DashboardLayout({
                                 <Link href="#">নাগরিক সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
                                 <Link href="#">নাগরিক সনদের সংশোধনের জন্য আবেদন করুন</Link>
                                 <Link href="/dashboard/citizen-applications">নাগরিক সনদের আবেদনসমূহ</Link>
+                                <Link href="/citizen-certificate-book">নাগরিক সনদের বই</Link>
                                 <Link href="#">পূর্নমুদ্রনের আবেদনসমূহ</Link>
                                 <Link href="#">নাগরিক সনদের সংশোধনের আবেদনসমূহ</Link>
                            </CollapsibleContent>
@@ -405,3 +406,5 @@ export default function DashboardLayout({
     </div>
   );
 }
+
+    
