@@ -12,6 +12,7 @@ import { TriangleAlert, CheckCircle, XCircle, Printer, ArrowLeft, FileText } fro
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
+import PaymentDetailsDialog from "@/components/payment-details-dialog";
 
 export default function CitizenApplicationDetailPage() {
   const params = useParams();
@@ -23,6 +24,7 @@ export default function CitizenApplicationDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isFeePaid, setIsFeePaid] = useState(false);
+  const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
 
   useEffect(() => {
     if (id) {
@@ -113,7 +115,7 @@ export default function CitizenApplicationDetailPage() {
 
     if (application && application.formData) {
       return (
-        <div>
+        <>
             <div className="flex justify-between items-start mb-4">
                 <div>
                     <h1 className="text-2xl font-bold text-primary">আবেদনপত্র বিস্তারিত</h1>
@@ -130,9 +132,18 @@ export default function CitizenApplicationDetailPage() {
                 <Button variant="outline" onClick={handlePrint}>
                     <Printer className="mr-2 h-4 w-4" /> প্রিন্ট করুন
                 </Button>
-                <Button onClick={handleFeePayment} disabled={isFeePaid}>
-                    <FileText className="mr-2 h-4 w-4" /> ফি প্রদান করুন
-                </Button>
+                
+                <PaymentDetailsDialog
+                    applicationData={application}
+                    onFeePaid={handleFeePayment}
+                    isOpen={isPaymentDialogOpen}
+                    setIsOpen={setIsPaymentDialogOpen}
+                >
+                     <Button onClick={() => setIsPaymentDialogOpen(true)} disabled={isFeePaid}>
+                        <FileText className="mr-2 h-4 w-4" /> ফি প্রদান করুন
+                    </Button>
+                </PaymentDetailsDialog>
+
                 <Button onClick={() => handleStatusUpdate("Approved")} disabled={!isFeePaid || application.status === 'Approved'}>
                     <CheckCircle className="mr-2 h-4 w-4" /> অনুমোদন করুন
                 </Button>
@@ -140,7 +151,7 @@ export default function CitizenApplicationDetailPage() {
                     <XCircle className="mr-2 h-4 w-4" /> প্রত্যাখ্যান করুন
                 </Button>
             </div>
-        </div>
+        </>
       );
     }
 
