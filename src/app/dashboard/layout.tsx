@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -152,11 +153,11 @@ export default function DashboardLayout({
                                 </div>
                            </CollapsibleTrigger>
                            <CollapsibleContent className="submenu-content">
+                                <Link href="/dashboard/citizen-applications">নাগরিক সনদের আবেদনসমূহ</Link>
+                                <Link href="/citizen-certificate-book">নাগরিক সনদের বই</Link>
                                 <Link href="/citizen-info">নাগরিক সনদের জন্য আবেদন করুন</Link>
                                 <Link href="#">নাগরিক সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
                                 <Link href="#">নাগরিক সনদের সংশোধনের জন্য আবেদন করুন</Link>
-                                <Link href="/dashboard/citizen-applications">নাগরিক সনদের আবেদনসমূহ</Link>
-                                <Link href="/citizen-certificate-book">নাগরিক সনদের বই</Link>
                                 <Link href="#">পূর্নমুদ্রনের আবেদনসমূহ</Link>
                                 <Link href="#">নাগরিক সনদের সংশোধনের আবেদনসমূহ</Link>
                            </CollapsibleContent>
