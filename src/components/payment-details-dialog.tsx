@@ -23,7 +23,7 @@ import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 interface PaymentDetailsDialogProps {
   applicationData: ApplicationData | null;
   onFeePaid: () => void;
-  children: ReactNode;
+  children?: ReactNode;
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
 }
@@ -56,7 +56,7 @@ export default function PaymentDetailsDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>{children}</DialogTrigger>
+      {children && <DialogTrigger asChild>{children}</DialogTrigger>}
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-center font-headline text-2xl">Payment Details</DialogTitle>

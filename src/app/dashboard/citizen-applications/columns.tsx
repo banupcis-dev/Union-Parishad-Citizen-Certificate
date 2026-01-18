@@ -4,6 +4,7 @@
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown, Eye, Printer, FileText } from "lucide-react"
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -16,6 +17,8 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import PaymentDetailsDialog from "@/components/payment-details-dialog";
+import { useToast } from "@/hooks/use-toast";
 
 
 const getStatusVariant = (status: string) => {
@@ -46,51 +49,66 @@ const getBanglaStatus = (status: string) => {
 
 const ActionCell = ({ row }: { row: any }) => {
     const router = useRouter();
+    const { toast } = useToast();
     const application = row.original;
+    const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
 
     const handlePrintCertificate = () => {
         sessionStorage.setItem('citizenInfoData', JSON.stringify(application.formData));
         router.push('/citizen-info/preview');
     };
 
-    return (
-        <TooltipProvider>
-            <div className="flex items-center justify-center gap-2">
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Link href={`/dashboard/citizen-applications/${application.id}`}>
-                            <Button variant="ghost" className="h-8 w-8 p-0">
-                                <Eye className="h-5 w-5 text-yellow-500" />
-                            </Button>
-                        </Link>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>বিস্তারিত প্রদর্শণ</p>
-                    </TooltipContent>
-                </Tooltip>
-                 <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0" onClick={handlePrintCertificate}>
-                            <Printer className="h-5 w-5 text-blue-500" />
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>সনদপত্র প্রিন্ট করুন</p>
-                    </TooltipContent>
-                </Tooltip>
+    const handleFeePayment = () => {
+        toast({
+            title: "ফি প্রদান সফল হয়েছে",
+        });
+    }
 
-                 <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <FileText className="h-5 w-5 text-green-500" />
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>রশিদ প্রিন্ট করুন</p>
-                    </TooltipContent>
-                </Tooltip>
-            </div>
-        </TooltipProvider>
+    return (
+        <>
+            <TooltipProvider>
+                <div className="flex items-center justify-center gap-2">
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Link href={`/dashboard/citizen-applications/${application.id}`}>
+                                <Button variant="ghost" className="h-8 w-8 p-0">
+                                    <Eye className="h-5 w-5 text-yellow-500" />
+                                </Button>
+                            </Link>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>বিস্তারিত প্রদর্শণ</p>
+                        </TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button variant="ghost" className="h-8 w-8 p-0" onClick={handlePrintCertificate}>
+                                <Printer className="h-5 w-5 text-blue-500" />
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>সনদপত্র প্রিন্ট করুন</p>
+                        </TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                        <TooltipTrigger asChild>
+                            <Button variant="ghost" className="h-8 w-8 p-0" onClick={() => setIsPaymentDialogOpen(true)}>
+                                <FileText className="h-5 w-5 text-green-500" />
+                            </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                            <p>রশিদ প্রিন্ট করুন</p>
+                        </TooltipContent>
+                    </Tooltip>
+                </div>
+            </TooltipProvider>
+            <PaymentDetailsDialog
+                applicationData={application}
+                onFeePaid={handleFeePayment}
+                isOpen={isPaymentDialogOpen}
+                setIsOpen={setIsPaymentDialogOpen}
+            />
+        </>
     )
 }
 
