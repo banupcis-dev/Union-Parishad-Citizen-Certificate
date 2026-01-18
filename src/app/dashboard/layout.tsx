@@ -373,6 +373,7 @@ export default function DashboardLayout({
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
+                        <Link href="/dashboard/transaction-register"><span>লেনদেন রেজিস্টার</span></Link>
                         <Link href="#"><span>দৈনিক প্রতিবেদন</span></Link>
                         <Link href="#"><span>মাসিক প্রতিবেদন</span></Link>
                     </CollapsibleContent>
