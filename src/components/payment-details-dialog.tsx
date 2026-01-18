@@ -65,10 +65,10 @@ export default function PaymentDetailsDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
-            <InfoRow label="Name:" value={formData.name_bn} />
-            <InfoRow label="Date of Birth:" value={new Date(formData.dob).toLocaleDateString('bn-BD')} />
-            <InfoRow label="Father Name:" value={formData.father_name_bn} />
-            <InfoRow label="Mother Name:" value={formData.mother_name_bn} />
+            <InfoRow label="Name:" value={formData?.name_bn} />
+            <InfoRow label="Date of Birth:" value={formData?.dob ? new Date(formData.dob).toLocaleDateString('bn-BD') : 'N/A'} />
+            <InfoRow label="Father Name:" value={formData?.father_name_bn} />
+            <InfoRow label="Mother Name:" value={formData?.mother_name_bn} />
             <Separator />
 
             <div className="flex justify-between items-center py-2">
