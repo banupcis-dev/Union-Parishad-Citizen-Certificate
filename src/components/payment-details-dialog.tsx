@@ -36,6 +36,9 @@ const InfoRow = ({ label, value }: { label: string; value?: string | null }) => 
 );
 
 const ReceiptCopy = ({ title, applicationData, amount }: { title: string; applicationData: ApplicationData; amount: string }) => {
+    if (!applicationData || !applicationData.formData) {
+        return null;
+    }
     const { formData, id } = applicationData;
     return (
         <div className="rounded-lg border border-dashed p-4 space-y-2">
@@ -45,10 +48,10 @@ const ReceiptCopy = ({ title, applicationData, amount }: { title: string; applic
                 <p>তারিখ: {new Date().toLocaleDateString('bn-BD')}</p>
             </div>
             <Separator/>
-            <InfoRow label="নাম:" value={formData?.name_bn} />
-            <InfoRow label="জন্ম নিবন্ধন নম্বর:" value={formData?.nid} />
-            <InfoRow label="পিতার নাম:" value={formData?.father_name_bn} />
-            <InfoRow label="মাতার নাম:" value={formData?.mother_name_bn} />
+            <InfoRow label="নাম:" value={formData.name_bn} />
+            <InfoRow label="জন্ম নিবন্ধন নম্বর:" value={formData.nid} />
+            <InfoRow label="পিতার নাম:" value={formData.father_name_bn} />
+            <InfoRow label="মাতার নাম:" value={formData.mother_name_bn} />
             <Separator/>
             <InfoRow label="জমাকৃত অর্থ:" value={`${amount} টাকা`} />
             <div className="pt-8">
@@ -80,6 +83,7 @@ export default function PaymentDetailsDialog({
   };
   
   if (!applicationData) return null;
+   const { formData, id } = applicationData;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
@@ -102,10 +106,10 @@ export default function PaymentDetailsDialog({
         <div className="grid gap-4 py-4 no-print">
             <Separator />
             <div className="flex justify-between items-center">
-                <Label htmlFor="amount" className="text-lg font-bold text-primary">Amount to be paid:</Label>
+                <Label htmlFor="amount" className="text-lg font-bold text-primary">টাকার পরিমাণ:</Label>
                 <div className="flex items-center gap-2">
                     <Input id="amount" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-24 text-right font-bold text-lg" />
-                    <span className="font-bold text-lg">BDT</span>
+                    <span className="font-bold text-lg">টাকা</span>
                 </div>
             </div>
             <Separator />
@@ -125,7 +129,7 @@ export default function PaymentDetailsDialog({
             <Separator />
             <div className="flex items-center space-x-2 mt-4">
                 <Checkbox id="discount" />
-                <Label htmlFor="discount">Discount given</Label>
+                <Label htmlFor="discount">ডিসকাউন্ট দেওয়া হয়েছে</Label>
             </div>
         </div>
         <DialogFooter className="no-print">
@@ -135,10 +139,11 @@ export default function PaymentDetailsDialog({
             </Button>
           </DialogClose>
           <Button type="button" onClick={handlePaymentAndPrint}>
-            ফি আদায় ও রশিদ প্রিন্ট করুন
+            ফি জমা ও প্রিন্ট করুন
           </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
   );
 }
+
