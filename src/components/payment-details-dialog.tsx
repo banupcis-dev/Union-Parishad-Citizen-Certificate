@@ -28,8 +28,8 @@ interface PaymentDetailsDialogProps {
   setIsOpen: (isOpen: boolean) => void;
 }
 
-const InfoRow = ({ label, value }: { label: string; value?: string }) => (
-    <div className="flex justify-between py-2 text-sm">
+const InfoRow = ({ label, value }: { label: string; value?: string | null }) => (
+    <div className="flex items-center gap-2 text-sm py-1">
         <span className="font-medium text-gray-600">{label}</span>
         <span className="text-gray-800">{value || 'N/A'}</span>
     </div>
@@ -64,14 +64,17 @@ export default function PaymentDetailsDialog({
             আবেদনকারীর তথ্য যাচাই করে ফি আদায় করুন।
           </DialogDescription>
         </DialogHeader>
-        <div className="grid gap-4 py-4">
-            <InfoRow label="Name:" value={formData?.name_bn} />
-            <InfoRow label="Date of Birth:" value={formData?.dob ? new Date(formData.dob).toLocaleDateString('bn-BD') : 'N/A'} />
-            <InfoRow label="Father Name:" value={formData?.father_name_bn} />
-            <InfoRow label="Mother Name:" value={formData?.mother_name_bn} />
-            <Separator />
+        <div className="space-y-1 py-4">
+            <InfoRow label="নাম:" value={formData?.name_bn} />
+            <InfoRow label="জন্ম তারিখ:" value={formData?.dob ? new Date(formData.dob).toLocaleDateString('bn-BD') : 'N/A'} />
+            <InfoRow label="জন্ম নিবন্ধন নম্বর:" value={formData?.nid} />
+            <InfoRow label="পিতার নাম:" value={formData?.father_name_bn} />
+            <InfoRow label="মাতার নাম:" value={formData?.mother_name_bn} />
+        </div>
+        <Separator />
 
-            <div className="flex justify-between items-center py-2">
+        <div className="grid gap-4 py-4">
+            <div className="flex justify-between items-center">
                 <Label htmlFor="amount" className="text-lg font-bold text-primary">Amount to be paid:</Label>
                 <div className="flex items-center gap-2">
                     <Input id="amount" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-24 text-right font-bold text-lg" />
