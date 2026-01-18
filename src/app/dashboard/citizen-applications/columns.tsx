@@ -2,7 +2,7 @@
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
-import { ArrowUpDown, Eye, CheckCircle, XCircle, FileText, Printer } from "lucide-react"
+import { ArrowUpDown, Eye, Printer, FileText } from "lucide-react"
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button"
@@ -66,28 +66,6 @@ const ActionCell = ({ row }: { row: any }) => {
                     </TooltipContent>
                 </Tooltip>
 
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <CheckCircle className="h-5 w-5 text-green-500" />
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>আবেদন পত্র অনুমোদন</p>
-                    </TooltipContent>
-                </Tooltip>
-
-                <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                            <XCircle className="h-5 w-5 text-red-500" />
-                        </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                        <p>আবেদন পত্র বাতিল</p>
-                    </TooltipContent>
-                </Tooltip>
-
                  <Tooltip>
                     <TooltipTrigger asChild>
                         <Button variant="ghost" className="h-8 w-8 p-0">
@@ -95,7 +73,7 @@ const ActionCell = ({ row }: { row: any }) => {
                         </Button>
                     </TooltipTrigger>
                     <TooltipContent>
-                        <p>আবেদন পত্রের জন্য ফি প্রদান</p>
+                        <p>রশিদ প্রিন্ট করুন</p>
                     </TooltipContent>
                 </Tooltip>
             </div>
