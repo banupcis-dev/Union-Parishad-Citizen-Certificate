@@ -29,3 +29,12 @@ export type AddressInfo = {
   upazila: string;
   district: string;
 }
+
+export type TransactionData = {
+  applicationId: string;
+  amount: number;
+  paymentMethod: 'cash' | 'online';
+  discountGiven: boolean;
+  transactionDate: any; // serverTimestamp
+  unionInfo: AddressInfo | null;
+}

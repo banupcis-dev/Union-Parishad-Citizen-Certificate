@@ -7,10 +7,11 @@ import {
   setDoc,
   getDoc,
   updateDoc,
+  addDoc,
   serverTimestamp,
 } from 'firebase/firestore';
 import { firebaseApp } from './config';
-import type { ApplicationData } from '@/lib/types';
+import type { ApplicationData, TransactionData } from '@/lib/types';
 import { errorEmitter } from '@/lib/firebase/error-emitter';
 import { FirestorePermissionError, type SecurityRuleContext } from '@/lib/firebase/errors';
 
@@ -43,23 +44,19 @@ export async function saveApplication(payload: ApplicationPayload) {
 
   const docRef = doc(collection(db, 'applications'), applicationId);
 
-  setDoc(docRef, applicationData).catch(async (serverError) => {
-    const permissionError = new FirestorePermissionError({
+  try {
+    await setDoc(docRef, applicationData);
+    return { id: applicationId };
+  } catch (serverError: any) {
+     const permissionError = new FirestorePermissionError({
       path: docRef.path,
       operation: 'create',
       requestResourceData: applicationData,
     } satisfies SecurityRuleContext);
 
     errorEmitter.emit('permission-error', permissionError);
-    
-    // We are not re-throwing the error here because the listener will handle it.
-    // However, we need to reject the promise so the caller knows it failed.
-    // The caller should handle the UI state (e.g., stop loading spinner) without showing an error toast.
-    return Promise.reject(serverError);
-  });
-
-  // Return the ID immediately for optimistic UI updates
-  return { id: applicationId };
+    throw serverError;
+  }
 }
 
 export async function getApplicationById(
@@ -95,7 +92,9 @@ export async function updateApplicationStatus(
   const docRef = doc(db, 'applications', id);
   const updatePayload = { status: status };
 
-  updateDoc(docRef, updatePayload).catch(async (serverError) => {
+  try {
+    await updateDoc(docRef, updatePayload);
+  } catch(serverError: any) {
     const permissionError = new FirestorePermissionError({
       path: docRef.path,
       operation: 'update',
@@ -103,6 +102,21 @@ export async function updateApplicationStatus(
     } satisfies SecurityRuleContext);
 
     errorEmitter.emit('permission-error', permissionError);
-    return Promise.reject(serverError);
-  });
+    throw serverError;
+  }
+}
+
+export async function saveTransaction(payload: TransactionData) {
+  const transactionCollectionRef = collection(db, 'transactions');
+  try {
+    await addDoc(transactionCollectionRef, payload);
+  } catch (serverError: any) {
+    const permissionError = new FirestorePermissionError({
+      path: transactionCollectionRef.path,
+      operation: 'create',
+      requestResourceData: payload,
+    });
+    errorEmitter.emit('permission-error', permissionError);
+    throw serverError;
+  }
 }

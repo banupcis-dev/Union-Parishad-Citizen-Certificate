@@ -15,10 +15,14 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import type { ApplicationData } from "@/lib/types";
-import { ReactNode, useState } from "react";
+import type { ApplicationData, TransactionData, AddressInfo } from "@/lib/types";
+import { ReactNode, useState, useEffect } from "react";
 import { Input } from "./ui/input";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import { saveTransaction } from "@/lib/firebase/services";
+import { serverTimestamp } from "firebase/firestore";
+import { useToast } from "@/hooks/use-toast";
+
 
 interface PaymentDetailsDialogProps {
   applicationData: ApplicationData | null;
@@ -71,18 +75,56 @@ export default function PaymentDetailsDialog({
   isOpen,
   setIsOpen,
 }: PaymentDetailsDialogProps) {
+  const { toast } = useToast();
   const [amount, setAmount] = useState("25");
   const [paymentMethod, setPaymentMethod] = useState("cash");
+  const [discount, setDiscount] = useState(false);
+  const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
 
-  const handlePaymentAndPrint = () => {
-    onFeePaid();
-    setTimeout(() => {
-        window.print();
-    }, 100);
-    setIsOpen(false);
+  useEffect(() => {
+    const storedUnionInfo = localStorage.getItem('selectedUnion');
+    if (storedUnionInfo) {
+      setUnionInfo(JSON.parse(storedUnionInfo));
+    }
+  }, []);
+
+  const handlePaymentAndPrint = async () => {
+    if (!applicationData) return;
+    
+    const transactionData: TransactionData = {
+      applicationId: applicationData.id,
+      amount: Number(amount),
+      paymentMethod: paymentMethod as 'cash' | 'online',
+      discountGiven: discount,
+      transactionDate: serverTimestamp(),
+      unionInfo: unionInfo
+    };
+
+    try {
+      await saveTransaction(transactionData);
+      onFeePaid();
+      toast({
+          title: "ফি সফলভাবে জমা হয়েছে",
+          description: "লেনদেনটি সফলভাবে ডেটাবেজে সংরক্ষণ করা হয়েছে।",
+      });
+      setTimeout(() => {
+          window.print();
+      }, 100);
+      setIsOpen(false);
+    } catch (error: any) {
+       if (error.name !== 'FirestorePermissionError') {
+        toast({
+          variant: "destructive",
+          title: "একটি সমস্যা হয়েছে",
+          description: "লেনদেনটি সংরক্ষণ করা সম্ভব হয়নি।",
+        });
+      }
+    }
   };
   
-  if (!applicationData) return null;
+  if (!applicationData || !applicationData.formData) {
+    return null;
+  }
    const { formData, id } = applicationData;
 
   return (
@@ -128,7 +170,7 @@ export default function PaymentDetailsDialog({
             </div>
             <Separator />
             <div className="flex items-center space-x-2 mt-4">
-                <Checkbox id="discount" />
+                <Checkbox id="discount" checked={discount} onCheckedChange={(checked) => setDiscount(checked as boolean)} />
                 <Label htmlFor="discount">ডিসকাউন্ট দেওয়া হয়েছে</Label>
             </div>
         </div>
@@ -146,4 +188,3 @@ export default function PaymentDetailsDialog({
     </Dialog>
   );
 }
-

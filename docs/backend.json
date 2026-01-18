@@ -39,6 +39,44 @@
                 "status",
                 "formData"
             ]
+        },
+        "Transaction": {
+            "title": "Transaction",
+            "description": "Represents a fee payment transaction for a certificate application.",
+            "type": "object",
+            "properties": {
+                "applicationId": {
+                    "type": "string",
+                    "description": "The ID of the application this transaction is for."
+                },
+                "amount": {
+                    "type": "number",
+                    "description": "The amount paid."
+                },
+                "paymentMethod": {
+                    "type": "string",
+                    "description": "The method of payment (e.g., cash, online)."
+                },
+                "discountGiven": {
+                    "type": "boolean",
+                    "description": "Whether a discount was applied."
+                },
+                "transactionDate": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The date and time of the transaction."
+                },
+                "unionInfo": {
+                  "type": "object",
+                  "description": "Information about the union where the transaction took place."
+                }
+            },
+            "required": [
+                "applicationId",
+                "amount",
+                "paymentMethod",
+                "transactionDate"
+            ]
         }
     },
     "auth": {
@@ -50,6 +88,12 @@
                 "$ref": "#/entities/Application"
             },
             "description": "Stores all certificate applications."
+        },
+        "/transactions/{transactionId}": {
+            "schema": {
+                "$ref": "#/entities/Transaction"
+            },
+            "description": "Stores all payment transactions for applications."
         }
     }
 }
