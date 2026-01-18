@@ -120,7 +120,7 @@ export default function PaymentDetailsDialog({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       {children && <DialogTrigger asChild>{children}</DialogTrigger>}
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle className="text-center font-headline text-2xl">রশিদ</DialogTitle>
           <DialogDescription className="text-center no-print">
@@ -128,40 +128,42 @@ export default function PaymentDetailsDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <div id="printable-area">
-            <div className="grid grid-cols-1 gap-4 py-4">
-                <ReceiptCopy title="অফিস কপি" applicationData={applicationData} amount={amount} />
-                <ReceiptCopy title="গ্রাহক কপি" applicationData={applicationData} amount={amount} />
+        <div className="max-h-[70vh] overflow-y-auto p-1">
+            <div id="printable-area">
+                <div className="grid grid-cols-2 gap-4 py-4">
+                    <ReceiptCopy title="অফিস কপি" applicationData={applicationData} amount={amount} />
+                    <ReceiptCopy title="গ্রাহক কপি" applicationData={applicationData} amount={amount} />
+                </div>
             </div>
-        </div>
 
-        <div className="grid gap-4 py-4 no-print">
-            <Separator />
-            <div className="flex justify-between items-center">
-                <Label htmlFor="amount" className="text-lg font-bold text-primary">টাকার পরিমাণ:</Label>
-                <div className="flex items-center gap-2">
-                    <Input id="amount" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-24 text-right font-bold text-lg" />
-                    <span className="font-bold text-lg">টাকা</span>
+            <div className="grid gap-4 py-4 no-print">
+                <Separator />
+                <div className="flex justify-between items-center">
+                    <Label htmlFor="amount" className="text-lg font-bold text-primary">টাকার পরিমাণ:</Label>
+                    <div className="flex items-center gap-2">
+                        <Input id="amount" value={amount} onChange={(e) => setAmount(e.target.value)} className="w-24 text-right font-bold text-lg" />
+                        <span className="font-bold text-lg">টাকা</span>
+                    </div>
                 </div>
-            </div>
-            <Separator />
-            <div>
-              <Label className="font-medium">পেমেন্টের মাধ্যম</Label>
-              <RadioGroup defaultValue="cash" className="mt-2" onValueChange={setPaymentMethod}>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="cash" id="cash" />
-                  <Label htmlFor="cash">নগদ</Label>
+                <Separator />
+                <div>
+                  <Label className="font-medium">পেমেন্টের মাধ্যম</Label>
+                  <RadioGroup defaultValue="cash" className="mt-2" onValueChange={setPaymentMethod}>
+                    <div className="flex items-center space-x-2">
+                      <RadioGroupItem value="cash" id="cash" />
+                      <Label htmlFor="cash">নগদ</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <RadioGroupItem value="online" id="online" />
+                      <Label htmlFor="online">অনলাইন</Label>
+                    </div>
+                  </RadioGroup>
                 </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="online" id="online" />
-                  <Label htmlFor="online">অনলাইন</Label>
+                <Separator />
+                <div className="flex items-center space-x-2 mt-4">
+                    <Checkbox id="discount" checked={discount} onCheckedChange={(checked) => setDiscount(checked as boolean)} />
+                    <Label htmlFor="discount">ডিসকাউন্ট দেওয়া হয়েছে</Label>
                 </div>
-              </RadioGroup>
-            </div>
-            <Separator />
-            <div className="flex items-center space-x-2 mt-4">
-                <Checkbox id="discount" checked={discount} onCheckedChange={(checked) => setDiscount(checked as boolean)} />
-                <Label htmlFor="discount">ডিসকাউন্ট দেওয়া হয়েছে</Label>
             </div>
         </div>
         <DialogFooter className="no-print">
