@@ -31,6 +31,19 @@ const getStatusVariant = (status: string) => {
     }
 };
 
+const getBanglaStatus = (status: string) => {
+    switch (status) {
+      case "Approved":
+        return "অনুমোদিত";
+      case "Pending":
+        return "অমীমাংসিত";
+      case "Rejected":
+        return "বাতিল";
+      default:
+        return status;
+    }
+};
+
 const ActionCell = ({ row }: { row: any }) => {
     const router = useRouter();
     const application = row.original;
@@ -149,7 +162,7 @@ export const columns: ColumnDef<ApplicationData>[] = [
     header: "অবস্থা",
     cell: ({ row }) => {
         const status = row.getValue("status") as string;
-        return <Badge variant={getStatusVariant(status)}>{status}</Badge>
+        return <Badge variant={getStatusVariant(status)}>{getBanglaStatus(status)}</Badge>
     },
     filterFn: (row, id, value) => {
       return value.includes(row.getValue(id))

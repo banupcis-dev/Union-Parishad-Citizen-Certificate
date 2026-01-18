@@ -61,6 +61,19 @@ export default function RecentApplications() {
         return "outline";
     }
   };
+  
+  const getBanglaStatus = (status: string) => {
+    switch (status) {
+      case "Approved":
+        return "অনুমোদিত";
+      case "Pending":
+        return "অমীমাংসিত";
+      case "Rejected":
+        return "বাতিল";
+      default:
+        return status;
+    }
+  };
 
   if (loading) {
     return <p>লোড হচ্ছে...</p>;
@@ -86,7 +99,7 @@ export default function RecentApplications() {
               <TableCell>{app.certificate_type}</TableCell>
               <TableCell>{app.submissionDate}</TableCell>
               <TableCell className="text-right">
-                <Badge variant={getStatusVariant(app.status)}>{app.status}</Badge>
+                <Badge variant={getStatusVariant(app.status)}>{getBanglaStatus(app.status)}</Badge>
               </TableCell>
             </TableRow>
           ))}
