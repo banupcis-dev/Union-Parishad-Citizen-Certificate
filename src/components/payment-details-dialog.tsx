@@ -120,7 +120,7 @@ export default function PaymentDetailsDialog({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       {children && <DialogTrigger asChild>{children}</DialogTrigger>}
-      <DialogContent className="sm:max-w-3xl">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-center font-headline text-2xl">রশিদ</DialogTitle>
           <DialogDescription className="text-center no-print">
@@ -129,7 +129,7 @@ export default function PaymentDetailsDialog({
         </DialogHeader>
 
         <div id="printable-area">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+            <div className="grid grid-cols-1 gap-4 py-4">
                 <ReceiptCopy title="অফিস কপি" applicationData={applicationData} amount={amount} />
                 <ReceiptCopy title="গ্রাহক কপি" applicationData={applicationData} amount={amount} />
             </div>
