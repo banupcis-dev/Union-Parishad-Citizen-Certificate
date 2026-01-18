@@ -33,7 +33,7 @@ interface PaymentDetailsDialogProps {
 }
 
 const InfoRow = ({ label, value }: { label: string; value?: string | null }) => (
-    <div className="flex items-center justify-between text-sm py-1">
+    <div className="flex justify-between text-sm py-1">
         <span className="font-medium text-gray-600">{label}</span>
         <span className="text-right text-gray-800">{value || 'N/A'}</span>
     </div>
@@ -88,7 +88,7 @@ export default function PaymentDetailsDialog({
     }
   }, []);
 
-  const handlePaymentAndPrint = async () => {
+  const handlePaymentAndPrint = () => {
     if (!applicationData) return;
     
     const transactionData: TransactionData = {
@@ -100,26 +100,16 @@ export default function PaymentDetailsDialog({
       unionInfo: unionInfo
     };
 
-    try {
-      await saveTransaction(transactionData);
-      onFeePaid();
-      toast({
-          title: "ফি সফলভাবে জমা হয়েছে",
-          description: "লেনদেনটি সফলভাবে ডেটাবেজে সংরক্ষণ করা হয়েছে।",
-      });
-      setTimeout(() => {
-          window.print();
-      }, 100);
-      setIsOpen(false);
-    } catch (error: any) {
-       if (error.name !== 'FirestorePermissionError') {
-        toast({
-          variant: "destructive",
-          title: "একটি সমস্যা হয়েছে",
-          description: "লেনদেনটি সংরক্ষণ করা সম্ভব হয়নি।",
-        });
-      }
-    }
+    saveTransaction(transactionData);
+    onFeePaid();
+    toast({
+        title: "ফি সফলভাবে জমা হয়েছে",
+        description: "লেনদেনটি সফলভাবে ডেটাবেজে সংরক্ষণ করা হয়েছে।",
+    });
+    setTimeout(() => {
+        window.print();
+    }, 100);
+    setIsOpen(false);
   };
   
   if (!applicationData || !applicationData.formData) {

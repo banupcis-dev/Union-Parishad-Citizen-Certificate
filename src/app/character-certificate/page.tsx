@@ -16,12 +16,13 @@ export default function CharacterCertificatePage() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (data: CharacterCertificateFormValues) => {
+  const handleSubmit = (data: CharacterCertificateFormValues) => {
     setIsSubmitting(true);
+    
     try {
       const validatedData = CharacterCertificateSchema.parse(data);
       
-      const savedData = await saveApplication({
+      const savedData = saveApplication({
         formData: validatedData,
         certificate_type: "চারিত্রিক সনদ",
         applicant_name_bn: validatedData.name_bn,
@@ -40,17 +41,14 @@ export default function CharacterCertificatePage() {
       router.push(`/character-certificate/application-preview`); 
 
     } catch (error: any) {
-      console.error("Submission error:", error);
-      // Don't show a toast for permission errors as they are handled globally
-      if (error.name !== 'FirestorePermissionError') {
+        // Zod validation error
+        console.error("Validation error:", error);
         toast({
           variant: "destructive",
-          title: "একটি সমস্যা হয়েছে",
-          description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+          title: "ফরমের তথ্য সঠিক নয়",
+          description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
         });
-      }
-    } finally {
-      setIsSubmitting(false);
+        setIsSubmitting(false);
     }
   };
 
@@ -72,5 +70,3 @@ export default function CharacterCertificatePage() {
     </main>
   );
 }
-
-    

@@ -2,52 +2,37 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { collection, getDocs, query, where, orderBy, Timestamp } from "firebase/firestore";
-import { getFirestore } from "firebase/firestore";
-import { firebaseApp } from "@/lib/firebase/config";
+import { getApprovedApplications } from "@/lib/firebase/services";
 import type { ApplicationData } from "@/lib/types";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const db = getFirestore(firebaseApp);
 const ITEMS_PER_PAGE = 10;
 const TOTAL_PAGES = 200;
-
-async function getApprovedApplications(): Promise<ApplicationData[]> {
-  const q = query(
-    collection(db, "applications"),
-    where("certificate_type", "==", "নাগরিক সনদ"),
-    where("status", "==", "Approved"),
-    orderBy("submissionDate", "desc")
-  );
-  const querySnapshot = await getDocs(q);
-  const apps = querySnapshot.docs.map(doc => {
-    const data = doc.data();
-    return {
-      id: doc.id,
-      ...data,
-      submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
-    } as unknown as ApplicationData;
-  });
-
-  return apps.map(app => ({
-    ...app,
-    submissionDate: new Date(app.submissionDate).toLocaleDateString('bn-BD'),
-  }));
-}
 
 export default function CitizenCertificateBook() {
   const [data, setData] = useState<ApplicationData[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchData() {
       setLoading(true);
-      const applications = await getApprovedApplications();
-      setData(applications);
-      setLoading(false);
+      setError(null);
+      try {
+        const applications = await getApprovedApplications();
+        setData(applications);
+      } catch (err: any) {
+        console.error(err);
+        // Do not show a toast for permission errors as they are handled globally
+        if (err.name !== 'FirestorePermissionError') {
+          setError("তালিকা লোড করা সম্ভব হয়নি।");
+        }
+      } finally {
+        setLoading(false);
+      }
     }
     fetchData();
   }, []);
@@ -67,6 +52,10 @@ export default function CitizenCertificateBook() {
 
   if (loading) {
     return <p>তালিকা লোড হচ্ছে...</p>;
+  }
+
+  if (error) {
+    return <p className="text-destructive">{error}</p>;
   }
 
   return (

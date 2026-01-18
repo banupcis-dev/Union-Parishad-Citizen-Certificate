@@ -2,8 +2,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { collection, getDocs, orderBy, query, limit } from "firebase/firestore";
-import { getFirestore } from "firebase/firestore";
 import {
   Table,
   TableBody,
@@ -13,10 +11,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { firebaseApp } from "@/lib/firebase/config";
+import { getRecentApplications } from "@/lib/firebase/services";
 import type { ApplicationData } from "@/lib/types";
-
-const db = getFirestore(firebaseApp);
 
 export default function RecentApplications() {
   const [applications, setApplications] = useState<ApplicationData[]>([]);
@@ -26,18 +22,7 @@ export default function RecentApplications() {
     const fetchApplications = async () => {
       setLoading(true);
       try {
-        const q = query(collection(db, "applications"), orderBy("submissionDate", "desc"), limit(10));
-        const querySnapshot = await getDocs(q);
-        const apps = querySnapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            id: doc.id,
-            applicant_name_bn: data.applicant_name_bn,
-            certificate_type: data.certificate_type,
-            submissionDate: data.submissionDate?.toDate().toLocaleDateString('bn-BD') || 'N/A',
-            status: data.status,
-          } as ApplicationData;
-        });
+        const apps = await getRecentApplications();
         setApplications(apps);
       } catch (error) {
         console.error("Error fetching applications: ", error);

@@ -9,6 +9,12 @@ import {
   updateDoc,
   addDoc,
   serverTimestamp,
+  getDocs,
+  query,
+  where,
+  orderBy,
+  limit,
+  Timestamp,
 } from 'firebase/firestore';
 import { firebaseApp } from './config';
 import type { ApplicationData, TransactionData } from '@/lib/types';
@@ -23,7 +29,7 @@ interface ApplicationPayload {
   applicant_name_bn: string;
 }
 
-export async function saveApplication(payload: ApplicationPayload) {
+export function saveApplication(payload: ApplicationPayload) {
   const { formData, ...restPayload } = payload;
   const applicationId = Math.floor(100000 + Math.random() * 900000).toString();
   
@@ -44,26 +50,24 @@ export async function saveApplication(payload: ApplicationPayload) {
 
   const docRef = doc(collection(db, 'applications'), applicationId);
 
-  try {
-    await setDoc(docRef, applicationData);
-    return { id: applicationId };
-  } catch (serverError: any) {
-     const permissionError = new FirestorePermissionError({
-      path: docRef.path,
-      operation: 'create',
-      requestResourceData: applicationData,
-    } satisfies SecurityRuleContext);
-
-    errorEmitter.emit('permission-error', permissionError);
-    throw serverError;
-  }
+  setDoc(docRef, applicationData)
+    .catch(async (serverError) => {
+      const permissionError = new FirestorePermissionError({
+        path: docRef.path,
+        operation: 'create',
+        requestResourceData: applicationData,
+      } satisfies SecurityRuleContext);
+      errorEmitter.emit('permission-error', permissionError);
+    });
+  
+  return { id: applicationId };
 }
 
 export async function getApplicationById(
   id: string
 ): Promise<ApplicationData | null> {
+  const docRef = doc(db, 'applications', id);
   try {
-    const docRef = doc(db, 'applications', id);
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
@@ -79,26 +83,10 @@ export async function getApplicationById(
       console.log('No such document!');
       return null;
     }
-  } catch (error) {
-    console.error('Error getting document:', error);
-    throw new Error('Could not fetch application.');
-  }
-}
-
-export async function updateApplicationStatus(
-  id: string,
-  status: 'Approved' | 'Rejected'
-) {
-  const docRef = doc(db, 'applications', id);
-  const updatePayload = { status: status };
-
-  try {
-    await updateDoc(docRef, updatePayload);
-  } catch(serverError: any) {
+  } catch (serverError: any) {
     const permissionError = new FirestorePermissionError({
       path: docRef.path,
-      operation: 'update',
-      requestResourceData: updatePayload,
+      operation: 'get',
     } satisfies SecurityRuleContext);
 
     errorEmitter.emit('permission-error', permissionError);
@@ -106,17 +94,156 @@ export async function updateApplicationStatus(
   }
 }
 
-export async function saveTransaction(payload: TransactionData) {
+export function updateApplicationStatus(
+  id: string,
+  status: 'Approved' | 'Rejected'
+) {
+  const docRef = doc(db, 'applications', id);
+  const updatePayload = { status: status };
+
+  updateDoc(docRef, updatePayload)
+    .catch(async (serverError) => {
+      const permissionError = new FirestorePermissionError({
+        path: docRef.path,
+        operation: 'update',
+        requestResourceData: updatePayload,
+      } satisfies SecurityRuleContext);
+      errorEmitter.emit('permission-error', permissionError);
+    });
+}
+
+export function saveTransaction(payload: TransactionData) {
   const transactionCollectionRef = collection(db, 'transactions');
+  addDoc(transactionCollectionRef, payload)
+    .catch(async (serverError) => {
+      const permissionError = new FirestorePermissionError({
+        path: transactionCollectionRef.path,
+        operation: 'create',
+        requestResourceData: payload,
+      });
+      errorEmitter.emit('permission-error', permissionError);
+    });
+}
+
+// Collection Read Operations
+export async function getApprovedApplications(): Promise<ApplicationData[]> {
+  const collRef = collection(db, "applications");
+  const q = query(
+    collRef,
+    where("certificate_type", "==", "নাগরিক সনদ"),
+    where("status", "==", "Approved"),
+    orderBy("submissionDate", "desc")
+  );
+
   try {
-    await addDoc(transactionCollectionRef, payload);
+    const querySnapshot = await getDocs(q);
+    const apps = querySnapshot.docs.map(doc => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        ...data,
+        submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
+      } as unknown as ApplicationData;
+    });
+
+    return apps.map(app => ({
+      ...app,
+      submissionDate: new Date(app.submissionDate).toLocaleDateString('bn-BD'),
+    }));
   } catch (serverError: any) {
     const permissionError = new FirestorePermissionError({
-      path: transactionCollectionRef.path,
-      operation: 'create',
-      requestResourceData: payload,
+      path: collRef.path,
+      operation: 'list',
     });
     errorEmitter.emit('permission-error', permissionError);
     throw serverError;
   }
+}
+
+export async function getCitizenApplications(): Promise<ApplicationData[]> {
+  const collRef = collection(db, "applications");
+  const q = query(
+    collRef,
+    where("certificate_type", "==", "নাগরিক সনদ")
+  );
+  try {
+    const querySnapshot = await getDocs(q);
+    const apps = querySnapshot.docs.map(doc => {
+      const data = doc.data();
+      return {
+        id: doc.id,
+        ...data,
+        submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
+      } as unknown as ApplicationData;
+    });
+
+    apps.sort((a, b) => new Date(b.submissionDate).getTime() - new Date(a.submissionDate).getTime());
+
+    const formattedApps = apps.map(app => ({
+        ...app,
+        submissionDate: new Date(app.submissionDate).toLocaleDateString('bn-BD'),
+    }));
+
+    return formattedApps;
+  } catch (serverError: any) {
+     const permissionError = new FirestorePermissionError({
+      path: collRef.path,
+      operation: 'list',
+    });
+    errorEmitter.emit('permission-error', permissionError);
+    throw serverError;
+  }
+}
+
+export async function getRecentApplications(): Promise<ApplicationData[]> {
+    const collRef = collection(db, "applications");
+    const q = query(collRef, orderBy("submissionDate", "desc"), limit(10));
+    try {
+        const querySnapshot = await getDocs(q);
+        const apps = querySnapshot.docs.map(doc => {
+          const data = doc.data();
+          return {
+            id: doc.id,
+            applicant_name_bn: data.applicant_name_bn,
+            certificate_type: data.certificate_type,
+            submissionDate: data.submissionDate?.toDate().toLocaleDateString('bn-BD') || 'N/A',
+            status: data.status,
+          } as ApplicationData;
+        });
+        return apps;
+    } catch (serverError: any) {
+        const permissionError = new FirestorePermissionError({
+            path: collRef.path,
+            operation: 'list',
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        throw serverError;
+    }
+}
+
+export async function getTransactions(): Promise<(TransactionData & { id: string })[]> {
+  const collRef = collection(db, "transactions");
+  const q = query(
+    collRef,
+    orderBy("transactionDate", "desc")
+  );
+   try {
+      const querySnapshot = await getDocs(q);
+      const transactions = querySnapshot.docs.map(doc => {
+        const data = doc.data();
+        return {
+          id: doc.id,
+          ...data,
+          transactionDate: data.transactionDate?.toDate() || new Date(),
+        } as unknown as (TransactionData & { id: string });
+      });
+      return transactions;
+   } catch(serverError: any) {
+        const permissionError = new FirestorePermissionError({
+            path: collRef.path,
+            operation: 'list',
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        throw serverError;
+   }
 }

@@ -2,32 +2,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { collection, getDocs, query, orderBy, Timestamp } from "firebase/firestore";
-import { getFirestore } from "firebase/firestore";
-import { firebaseApp } from "@/lib/firebase/config";
+import { getTransactions } from "@/lib/firebase/services";
 import type { TransactionData } from "@/lib/types";
 import { DataTable } from "@/components/data-table";
 import { columns } from "./columns";
-
-const db = getFirestore(firebaseApp);
-
-async function getTransactions(): Promise<(TransactionData & { id: string })[]> {
-  const q = query(
-    collection(db, "transactions"),
-    orderBy("transactionDate", "desc")
-  );
-  const querySnapshot = await getDocs(q);
-  const transactions = querySnapshot.docs.map(doc => {
-    const data = doc.data();
-    return {
-      id: doc.id,
-      ...data,
-      transactionDate: data.transactionDate?.toDate() || new Date(),
-    } as unknown as (TransactionData & { id: string });
-  });
-  
-  return transactions;
-}
 
 export default function TransactionRegisterPage() {
   const [data, setData] = useState<(TransactionData & { id: string })[]>([]);
@@ -35,9 +13,14 @@ export default function TransactionRegisterPage() {
 
   useEffect(() => {
     async function fetchData() {
-      const transactions = await getTransactions();
-      setData(transactions);
-      setLoading(false);
+      try {
+        const transactions = await getTransactions();
+        setData(transactions);
+      } catch(err) {
+        console.error("Failed to fetch transactions", err)
+      } finally {
+        setLoading(false);
+      }
     }
     fetchData();
   }, []);

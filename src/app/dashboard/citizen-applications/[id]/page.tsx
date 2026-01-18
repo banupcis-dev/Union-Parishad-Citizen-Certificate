@@ -30,6 +30,7 @@ export default function CitizenApplicationDetailPage() {
     if (id) {
       const fetchApplication = async () => {
         setLoading(true);
+        setError(null);
         try {
           const appData = await getApplicationById(id);
           if (appData) {
@@ -37,9 +38,11 @@ export default function CitizenApplicationDetailPage() {
           } else {
             setError("আবেদনপত্রটি খুঁজে পাওয়া যায়নি।");
           }
-        } catch (err) {
-          setError("তথ্য আনতে সমস্যা হয়েছে।");
+        } catch (err: any) {
           console.error(err);
+           if (err.name !== 'FirestorePermissionError') {
+             setError("তথ্য আনতে সমস্যা হয়েছে।");
+           }
         } finally {
           setLoading(false);
         }
@@ -48,23 +51,13 @@ export default function CitizenApplicationDetailPage() {
     }
   }, [id]);
 
-  const handleStatusUpdate = async (status: "Approved" | "Rejected") => {
-    try {
-      await updateApplicationStatus(id, status);
-      setApplication(prev => prev ? { ...prev, status: status } : null);
-      toast({
-        title: "অবস্থা হালনাগাদ হয়েছে",
-        description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
-      });
-    } catch (error: any) {
-      if (error.name !== 'FirestorePermissionError') {
-        toast({
-          variant: "destructive",
-          title: "একটি সমস্যা হয়েছে",
-          description: "অবস্থা হালনাগাদ করা সম্ভব হয়নি।",
-        });
-      }
-    }
+  const handleStatusUpdate = (status: "Approved" | "Rejected") => {
+    updateApplicationStatus(id, status);
+    setApplication(prev => prev ? { ...prev, status: status } : null);
+    toast({
+      title: "অবস্থা হালনাগাদ হয়েছে",
+      description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
+    });
   };
 
   const handleFeePayment = () => {
