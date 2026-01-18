@@ -2,26 +2,13 @@
 "use client"
 
 import { ColumnDef } from "@tanstack/react-table"
-import { ArrowUpDown, Eye, Printer, FileText } from "lucide-react"
+import { ArrowUpDown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import Link from "next/link"
 import { Checkbox } from "@/components/ui/checkbox"
-import type { TransactionData } from "@/lib/types"
+import type { EnrichedTransaction } from "./page"
 
-const getPaymentMethodBangla = (method: string) => {
-    switch (method) {
-        case "cash":
-            return "নগদ";
-        case "online":
-            return "অনলাইন";
-        default:
-            return method;
-    }
-};
-
-export const columns: ColumnDef<TransactionData & { id: string }>[] = [
+export const columns: ColumnDef<EnrichedTransaction>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -45,6 +32,11 @@ export const columns: ColumnDef<TransactionData & { id: string }>[] = [
     enableHiding: false,
   },
   {
+    id: "serial_no",
+    header: "ক্রমিক নং",
+    cell: ({ row }) => row.index + 1,
+  },
+  {
     accessorKey: "transactionDate",
     header: ({ column }) => {
       return (
@@ -62,9 +54,17 @@ export const columns: ColumnDef<TransactionData & { id: string }>[] = [
       return <span>{new Date(date).toLocaleDateString('bn-BD')}</span>;
     }
   },
+   {
+    accessorKey: "applicant_name_bn",
+    header: "ফি প্রদানকারীর নাম",
+  },
   {
-    accessorKey: "applicationId",
-    header: "আবেদন আইডি",
+    accessorKey: "father_name_bn",
+    header: "পিতার নাম",
+  },
+  {
+    accessorKey: "mother_name_bn",
+    header: "মাতার নাম",
   },
   {
     accessorKey: "amount",
@@ -74,7 +74,7 @@ export const columns: ColumnDef<TransactionData & { id: string }>[] = [
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          পরিমাণ (টাকা)
+          টাকার পরিমাণ
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       )
@@ -88,25 +88,5 @@ export const columns: ColumnDef<TransactionData & { id: string }>[] = [
 
         return <div className="text-right font-medium">{formatted}</div>
     }
-  },
-   {
-    accessorKey: "paymentMethod",
-    header: "মাধ্যম",
-    cell: ({ row }) => {
-        const method = row.getValue("paymentMethod") as string;
-        return <Badge variant="outline">{getPaymentMethodBangla(method)}</Badge>
-    }
-  },
-  {
-    accessorKey: "discountGiven",
-    header: "ডিসকাউন্ট",
-    cell: ({ row }) => {
-        const discountGiven = row.getValue("discountGiven") as boolean;
-        return discountGiven ? "হ্যাঁ" : "না";
-    }
-  },
-  {
-    accessorKey: "unionInfo.union_bn",
-    header: "ইউনিয়ন",
   },
 ]
