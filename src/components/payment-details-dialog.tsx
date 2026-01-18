@@ -29,11 +29,37 @@ interface PaymentDetailsDialogProps {
 }
 
 const InfoRow = ({ label, value }: { label: string; value?: string | null }) => (
-    <div className="flex items-center gap-2 text-sm py-1">
+    <div className="flex items-center justify-between text-sm py-1">
         <span className="font-medium text-gray-600">{label}</span>
-        <span className="text-gray-800">{value || 'N/A'}</span>
+        <span className="text-right text-gray-800">{value || 'N/A'}</span>
     </div>
 );
+
+const ReceiptCopy = ({ title, applicationData, amount }: { title: string; applicationData: ApplicationData; amount: string }) => {
+    const { formData, id } = applicationData;
+    return (
+        <div className="rounded-lg border border-dashed p-4 space-y-2">
+            <h3 className="mb-2 text-center font-bold text-primary">{title}</h3>
+            <div className="text-xs">
+                <p>আবেদন আইডি: {id}</p>
+                <p>তারিখ: {new Date().toLocaleDateString('bn-BD')}</p>
+            </div>
+            <Separator/>
+            <InfoRow label="নাম:" value={formData?.name_bn} />
+            <InfoRow label="জন্ম নিবন্ধন নম্বর:" value={formData?.nid} />
+            <InfoRow label="পিতার নাম:" value={formData?.father_name_bn} />
+            <InfoRow label="মাতার নাম:" value={formData?.mother_name_bn} />
+            <Separator/>
+            <InfoRow label="জমাকৃত অর্থ:" value={`${amount} টাকা`} />
+            <div className="pt-8">
+              <p className="border-t-2 border-dashed border-primary/50 pt-2 text-center text-xs">
+                    আদায়কারীর স্বাক্ষর
+              </p>
+            </div>
+        </div>
+    );
+};
+
 
 export default function PaymentDetailsDialog({
   applicationData,
@@ -45,35 +71,36 @@ export default function PaymentDetailsDialog({
   const [amount, setAmount] = useState("25");
   const [paymentMethod, setPaymentMethod] = useState("cash");
 
-  if (!applicationData) return null;
-
-  const { formData } = applicationData;
-
-  const handlePayment = () => {
+  const handlePaymentAndPrint = () => {
     onFeePaid();
+    setTimeout(() => {
+        window.print();
+    }, 100);
     setIsOpen(false);
   };
+  
+  if (!applicationData) return null;
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       {children && <DialogTrigger asChild>{children}</DialogTrigger>}
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-3xl">
         <DialogHeader>
-          <DialogTitle className="text-center font-headline text-2xl">Payment Details</DialogTitle>
-          <DialogDescription className="text-center">
-            আবেদনকারীর তথ্য যাচাই করে ফি আদায় করুন।
+          <DialogTitle className="text-center font-headline text-2xl">রশিদ</DialogTitle>
+          <DialogDescription className="text-center no-print">
+            আবেদনকারীর তথ্য যাচাই করে ফি আদায় করুন এবং রশিদ প্রিন্ট করুন।
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-1 py-4">
-            <InfoRow label="নাম:" value={formData?.name_bn} />
-            <InfoRow label="জন্ম তারিখ:" value={formData?.dob ? new Date(formData.dob).toLocaleDateString('bn-BD') : 'N/A'} />
-            <InfoRow label="জন্ম নিবন্ধন নম্বর:" value={formData?.nid} />
-            <InfoRow label="পিতার নাম:" value={formData?.father_name_bn} />
-            <InfoRow label="মাতার নাম:" value={formData?.mother_name_bn} />
-        </div>
-        <Separator />
 
-        <div className="grid gap-4 py-4">
+        <div id="printable-area">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+                <ReceiptCopy title="অফিস কপি" applicationData={applicationData} amount={amount} />
+                <ReceiptCopy title="গ্রাহক কপি" applicationData={applicationData} amount={amount} />
+            </div>
+        </div>
+
+        <div className="grid gap-4 py-4 no-print">
+            <Separator />
             <div className="flex justify-between items-center">
                 <Label htmlFor="amount" className="text-lg font-bold text-primary">Amount to be paid:</Label>
                 <div className="flex items-center gap-2">
@@ -81,9 +108,7 @@ export default function PaymentDetailsDialog({
                     <span className="font-bold text-lg">BDT</span>
                 </div>
             </div>
-
             <Separator />
-            
             <div>
               <Label className="font-medium">পেমেন্টের মাধ্যম</Label>
               <RadioGroup defaultValue="cash" className="mt-2" onValueChange={setPaymentMethod}>
@@ -97,21 +122,19 @@ export default function PaymentDetailsDialog({
                 </div>
               </RadioGroup>
             </div>
-            
             <Separator />
-
             <div className="flex items-center space-x-2 mt-4">
                 <Checkbox id="discount" />
                 <Label htmlFor="discount">Discount given</Label>
             </div>
         </div>
-        <DialogFooter>
+        <DialogFooter className="no-print">
           <DialogClose asChild>
             <Button type="button" variant="secondary">
               বাতিল
             </Button>
           </DialogClose>
-          <Button type="button" onClick={handlePayment}>
+          <Button type="button" onClick={handlePaymentAndPrint}>
             ফি আদায় ও রশিদ প্রিন্ট করুন
           </Button>
         </DialogFooter>
