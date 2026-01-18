@@ -94,22 +94,23 @@ export async function getApplicationById(
   }
 }
 
-export function updateApplicationStatus(
+export async function updateApplicationStatus(
   id: string,
   status: 'Approved' | 'Rejected'
 ) {
   const docRef = doc(db, 'applications', id);
-  const updatePayload = { status: status };
-
-  updateDoc(docRef, updatePayload)
-    .catch(async (serverError) => {
-      const permissionError = new FirestorePermissionError({
-        path: docRef.path,
-        operation: 'update',
-        requestResourceData: updatePayload,
-      } satisfies SecurityRuleContext);
-      errorEmitter.emit('permission-error', permissionError);
-    });
+  const updatePayload = { status };
+  try {
+    await updateDoc(docRef, updatePayload);
+  } catch (serverError: any) {
+    const permissionError = new FirestorePermissionError({
+      path: docRef.path,
+      operation: 'update',
+      requestResourceData: updatePayload,
+    } satisfies SecurityRuleContext);
+    errorEmitter.emit('permission-error', permissionError);
+    throw serverError;
+  }
 }
 
 export function saveTransaction(payload: TransactionData) {

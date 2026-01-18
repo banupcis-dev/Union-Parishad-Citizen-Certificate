@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -51,13 +50,22 @@ export default function CitizenApplicationDetailPage() {
     }
   }, [id]);
 
-  const handleStatusUpdate = (status: "Approved" | "Rejected") => {
-    updateApplicationStatus(id, status);
-    setApplication(prev => prev ? { ...prev, status: status } : null);
-    toast({
-      title: "অবস্থা হালনাগাদ হয়েছে",
-      description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
-    });
+  const handleStatusUpdate = async (status: "Approved" | "Rejected") => {
+    try {
+        await updateApplicationStatus(id, status);
+        setApplication(prev => prev ? { ...prev, status: status } : null);
+        toast({
+        title: "অবস্থা হালনাগাদ হয়েছে",
+        description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
+        });
+    } catch(err) {
+        console.error("Status update failed", err);
+        toast({
+            variant: "destructive",
+            title: "একটি সমস্যা হয়েছে",
+            description: "স্থিতি হালনাগাদ করা সম্ভব হয়নি।",
+        });
+    }
   };
 
   const handleFeePayment = () => {
