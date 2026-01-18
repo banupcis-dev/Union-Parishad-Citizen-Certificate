@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -350,13 +349,14 @@ export default function DashboardLayout({
                     <CollapsibleTrigger className="w-full sidebar-menu-trigger">
                         <div className="sidebar-header">
                             <h2 className="menu-title">
-                                <UserPlus />
-                                <span>রেজিষ্ট্রার</span>
+                                <Book />
+                                <span>রেজিস্টার</span>
                             </h2>
                              {openMenu === 'register' ? <Minus className={`chevron-icon`} /> : <ChevronDown className={`chevron-icon`} /> }
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
+                        <Link href="/dashboard/transaction-register"><span>লেনদেন রেজিস্টার</span></Link>
                         <Link href="#"><span>নতুন নিবন্ধন</span></Link>
                         <Link href="#"><span>নিবন্ধন তালিকা</span></Link>
                     </CollapsibleContent>
@@ -373,7 +373,6 @@ export default function DashboardLayout({
                         </div>
                     </CollapsibleTrigger>
                     <CollapsibleContent className="sidebar-menu">
-                        <Link href="/dashboard/transaction-register"><span>লেনদেন রেজিস্টার</span></Link>
                         <Link href="#"><span>দৈনিক প্রতিবেদন</span></Link>
                         <Link href="#"><span>মাসিক প্রতিবেদন</span></Link>
                     </CollapsibleContent>
