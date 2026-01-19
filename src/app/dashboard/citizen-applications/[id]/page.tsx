@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -76,8 +77,11 @@ export default function CitizenApplicationDetailPage() {
     });
   }
 
-  const handlePrint = () => {
-    window.print();
+  const handlePrintCertificate = () => {
+    if (application?.formData) {
+      sessionStorage.setItem('citizenInfoData', JSON.stringify(application.formData));
+      router.push('/citizen-info/preview');
+    }
   };
 
   const getStatusVariant = (status: string) => {
@@ -130,8 +134,8 @@ export default function CitizenApplicationDetailPage() {
             </div>
 
             <div className="mt-8 flex justify-end gap-4 no-print">
-                <Button variant="outline" onClick={handlePrint}>
-                    <Printer className="mr-2 h-4 w-4" /> প্রিন্ট করুন
+                <Button variant="outline" onClick={handlePrintCertificate}>
+                    <Printer className="mr-2 h-4 w-4" /> সনদপত্র প্রিন্ট করুন
                 </Button>
                 
                 <PaymentDetailsDialog
