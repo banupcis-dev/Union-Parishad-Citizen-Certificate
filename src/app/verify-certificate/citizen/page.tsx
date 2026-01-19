@@ -10,6 +10,10 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Loader2 } from 'lucide-react';
+import { getApplicationById } from '@/lib/firebase/services';
+import type { ApplicationData } from '@/lib/types';
+import Link from 'next/link';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const verificationSchema = z.object({
   certificateNumber: z.string().min(1, 'সনদ নম্বর আবশ্যক'),
@@ -18,9 +22,15 @@ const verificationSchema = z.object({
 
 type VerificationFormValues = z.infer<typeof verificationSchema>;
 
+type VerificationResult = {
+    status: 'success' | 'error';
+    message: string;
+    application?: ApplicationData;
+};
+
 export default function VerifyCitizenCertificatePage() {
   const [isLoading, setIsLoading] = useState(false);
-  const [verificationResult, setVerificationResult] = useState<string | null>(null);
+  const [verificationResult, setVerificationResult] = useState<VerificationResult | null>(null);
 
   const form = useForm<VerificationFormValues>({
     resolver: zodResolver(verificationSchema),
@@ -33,19 +43,60 @@ export default function VerifyCitizenCertificatePage() {
   const onSubmit = async (data: VerificationFormValues) => {
     setIsLoading(true);
     setVerificationResult(null);
-    console.log('Verifying certificate:', data);
 
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+        const inputDob = new Date(data.dob);
+        const inputYear = inputDob.getFullYear();
+        
+        if (data.certificateNumber.length < 18) {
+             setVerificationResult({status: 'error', message: 'ব্যর্থ! সনদ নম্বরটি সঠিক নয়।'});
+             setIsLoading(false);
+             return;
+        }
 
-    // Placeholder logic
-    if (data.certificateNumber === '12345' && data.dob === '2000-01-01') {
-      setVerificationResult('সফল! সনদটি বৈধ।');
-    } else {
-      setVerificationResult('ব্যর্থ! প্রদত্ত তথ্যের সাথে সনদ মেলেনি।');
+        const certYear = parseInt(data.certificateNumber.substring(0, 4), 10);
+
+        if (inputYear !== certYear) {
+            setVerificationResult({status: 'error', message: 'ব্যর্থ! জন্ম সাল এবং সনদ নম্বরের বছর মিলছে না।'});
+            setIsLoading(false);
+            return;
+        }
+
+        const fixedPart = "41954502";
+        const expectedStart = `${inputYear}${fixedPart}`;
+
+        if (!data.certificateNumber.startsWith(expectedStart)) {
+             setVerificationResult({status: 'error', message: 'ব্যর্থ! সনদের নম্বর ফরম্যাট সঠিক নয়।'});
+             setIsLoading(false);
+             return;
+        }
+
+        const applicationId = data.certificateNumber.substring(expectedStart.length);
+
+        if (!applicationId) {
+             setVerificationResult({status: 'error', message: 'ব্যর্থ! সনদ নম্বর থেকে আবেদন আইডি পাওয়া যায়নি।'});
+             setIsLoading(false);
+             return;
+        }
+
+        const application = await getApplicationById(applicationId);
+
+        if (application && application.formData && application.formData.dob === data.dob) {
+            setVerificationResult({
+                status: 'success', 
+                message: `সফল! সনদটি বৈধ।`,
+                application: application
+            });
+        } else {
+            setVerificationResult({status: 'error', message: 'ব্যর্থ! প্রদত্ত তথ্যের সাথে সনদ মেলেনি।'});
+        }
+
+    } catch (error) {
+        console.error("Verification error:", error);
+        setVerificationResult({status: 'error', message: 'ব্যর্থ! যাচাই করার সময় একটি সমস্যা হয়েছে।'});
+    } finally {
+        setIsLoading(false);
     }
-
-    setIsLoading(false);
   };
 
   return (
@@ -104,9 +155,25 @@ export default function VerifyCitizenCertificatePage() {
           </CardContent>
           {verificationResult && (
             <CardFooter>
-              <div className={`w-full text-center p-4 rounded-md ${verificationResult.startsWith('সফল') ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
-                {verificationResult}
-              </div>
+              {verificationResult.status === 'success' && verificationResult.application ? (
+                <Alert variant="default" className="bg-green-100 border-green-200">
+                    <AlertTitle className="text-green-800 font-bold">{verificationResult.message}</AlertTitle>
+                    <AlertDescription className="text-green-700">
+                        <p><strong>আবেদনকারী:</strong> {verificationResult.application.formData.name_bn}</p>
+                        <p><strong>পিতার নাম:</strong> {verificationResult.application.formData.father_name_bn}</p>
+                        <p><strong>গ্রাম:</strong> {verificationResult.application.formData.permanent_address.village}</p>
+                         <p>
+                          <Link href={`/dashboard/citizen-applications/${verificationResult.application.id}`} className="text-blue-600 hover:underline mt-2 inline-block">
+                            বিস্তারিত দেখুন
+                          </Link>
+                        </p>
+                    </AlertDescription>
+                </Alert>
+              ) : (
+                <Alert variant="destructive">
+                  <AlertTitle>{verificationResult.message}</AlertTitle>
+                </Alert>
+              )}
             </CardFooter>
           )}
         </Card>

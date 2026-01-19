@@ -38,8 +38,9 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
   const { union: unionBn, upazila: upazilaBn, district: districtBn } = getBanglaNames(data.permanent_address);
   
   const birthYear = new Date(data.dob).getFullYear();
-  const serial = data.application_id ? data.application_id.slice(-5) : '00001';
-  const certificateNumber = `${birthYear}41954502${serial}`;
+  const serial = data.application_id;
+  const certificateNumber = serial ? `${birthYear}41954502${serial}` : 'প্রযোজ্য নয়';
+
 
   return (
     <div className={`border-container border-style-${data.border_style || '10'}`}>
@@ -103,3 +104,4 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
     </div>
   );
 }
+
