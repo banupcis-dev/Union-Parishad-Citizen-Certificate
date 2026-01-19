@@ -84,6 +84,9 @@ export default function Home() {
                     <DropdownMenuItem asChild><Link href="/same-name-certificate">একই নামের প্রত্যয়ন পত্র</Link></DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+                <Link href="http://www.banupcis.gov.bd" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
+                    সনদ যাচাই করুন
+                </Link>
                 <DropdownMenu>
                   <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary transition-colors focus:outline-none">
                     সরকারী অফিসসমূহ
@@ -144,9 +147,6 @@ export default function Home() {
                 <NavLink href="#">নৈতিক শিক্ষা</NavLink>
                 <NavLink href="#">অভিযোগ</NavLink>
                 <NavLink href="#">মন্তব্য</NavLink>
-                <Link href="http://www.banupcis.gov.bd" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
-                    সনদ যাচাই করুন
-                </Link>
             </nav>
              <div className="md:hidden">
                 <Button variant="ghost" size="icon">
