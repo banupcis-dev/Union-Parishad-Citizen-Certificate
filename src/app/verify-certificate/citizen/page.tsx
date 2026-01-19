@@ -47,11 +47,11 @@ export default function VerifyCitizenCertificatePage() {
     try {
         const inputDob = new Date(data.dob);
         const inputYear = inputDob.getFullYear();
-        
-        if (data.certificateNumber.length < 18) {
-             setVerificationResult({status: 'error', message: 'ব্যর্থ! সিসিএন নম্বরটি সঠিক নয়।'});
-             setIsLoading(false);
-             return;
+
+        if (isNaN(inputYear)) {
+            setVerificationResult({status: 'error', message: 'অনুগ্রহ করে সঠিক জন্ম তারিখ দিন।'});
+            setIsLoading(false);
+            return;
         }
 
         const certYear = parseInt(data.certificateNumber.substring(0, 4), 10);
@@ -81,14 +81,20 @@ export default function VerifyCitizenCertificatePage() {
 
         const application = await getApplicationById(applicationId);
 
-        if (application && application.formData && application.formData.dob === data.dob) {
+        if (!application || !application.formData) {
+            setVerificationResult({status: 'error', message: 'ব্যর্থ! আবেদনপত্রটি খুঁজে পাওয়া যায়নি।'});
+            setIsLoading(false);
+            return;
+        }
+
+        if (application.formData.dob === data.dob) {
             setVerificationResult({
                 status: 'success', 
                 message: `সফল! সনদটি বৈধ।`,
                 application: application
             });
         } else {
-            setVerificationResult({status: 'error', message: 'ব্যর্থ! প্রদত্ত তথ্যের সাথে সনদ মেলেনি।'});
+            setVerificationResult({status: 'error', message: 'ব্যর্থ! প্রদত্ত জন্ম তারিখ সনদের সাথে মেলেনি।'});
         }
 
     } catch (error) {
