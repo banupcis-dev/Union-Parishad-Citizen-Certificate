@@ -20,7 +20,7 @@ export default function PreviewPage() {
   useEffect(() => {
     try {
       const dataString = sessionStorage.getItem("citizenInfoData");
-      if (!dataString) {
+      if (!dataString || dataString === 'undefined') {
         throw new Error("আবেদনপত্র পাওয়া যায়নি। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
       }
       const parsedData = JSON.parse(dataString);
