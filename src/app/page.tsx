@@ -85,7 +85,7 @@ export default function Home() {
                   </DropdownMenuContent>
                 </DropdownMenu>
                 <Link href="http://www.banupcis.gov.bd" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-gray-600 hover:text-primary transition-colors">
-                    সনদ যাচাই করুন
+                    সনদ যাচাই
                 </Link>
                 <DropdownMenu>
                   <DropdownMenuTrigger className="flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-primary transition-colors focus:outline-none">
@@ -165,7 +165,7 @@ export default function Home() {
                 <ImportantLink href="https://mopa.gov.bd">জনপ্রশাসন মন্ত্রণালয়</ImportantLink>
                 <ImportantLink href="https://lgd.gov.bd">স্থানীয় সরকার বিভাগ</ImportantLink>
                 <ImportantLink href="http://www.ecs.gov.bd">বাংলাদেশ নির্বাচন কমিশন</ImportantLink>
-                 <ImportantLink href="http://www.banupcis.gov.bd">সনদ যাচাই করুন</ImportantLink>
+                 <ImportantLink href="http://www.banupcis.gov.bd">সনদ যাচাই</ImportantLink>
             </div>
         </section>
 
