@@ -157,11 +157,12 @@ export default function Home() {
       <main className="container mx-auto px-4 py-8">
         <section className="bg-white p-6 rounded-lg shadow">
             <h2 className="text-lg font-semibold text-primary border-b pb-2 mb-4">গুরুত্বপূর্ণ লিংক</h2>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
                 <ImportantLink href="https://bangladesh.gov.bd">বাংলাদেশ জাতীয় তথ্য বাতায়ন</ImportantLink>
                 <ImportantLink href="https://mopa.gov.bd">জনপ্রশাসন মন্ত্রণালয়</ImportantLink>
                 <ImportantLink href="https://lgd.gov.bd">স্থানীয় সরকার বিভাগ</ImportantLink>
                 <ImportantLink href="http://www.ecs.gov.bd">বাংলাদেশ নির্বাচন কমিশন</ImportantLink>
+                 <ImportantLink href="http://www.banupcis.gov.bd">সনদ যাচাই করুন</ImportantLink>
             </div>
         </section>
 
