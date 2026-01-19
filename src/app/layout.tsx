@@ -21,8 +21,10 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Alegreya&family=Belleza&display=swap" rel="stylesheet" />
       </head>
       <body>
-        {process.env.NODE_ENV === 'development' && <FirebaseErrorListener />}
-        <Toaster />
+        <div className="no-print">
+          {process.env.NODE_ENV === 'development' && <FirebaseErrorListener />}
+          <Toaster />
+        </div>
         {children}
       </body>
     </html>

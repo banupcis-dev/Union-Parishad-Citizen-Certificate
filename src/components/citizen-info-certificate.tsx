@@ -40,7 +40,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
   const certificateNumber = `${issueYear}4195450200001`;
 
   return (
-    <div id="printable-area" className={`border-container border-style-${data.border_style || '10'}`}>
+    <div className={`border-container border-style-${data.border_style || '10'}`}>
       <div className={`border-style-${data.border_style || '10'}-inner h-full w-full`}>
         <div className="relative z-10 p-6">
           <header className="mb-8 text-center">
@@ -93,9 +93,8 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
             </div>
           </main>
 
-          <footer className="mt-12 text-center text-xs text-muted-foreground">
+          <footer className="mt-12 text-center text-xs text-muted-foreground print-hidden">
             <p>সনদটি অনলাইনে যাচাই করতে ভিজিট করুন: [আপনার ইউনিয়ন পরিষদের ওয়েবসাইট]</p>
-            <p>This certificate is digitally signed and does not require a physical signature.</p>
           </footer>
         </div>
       </div>
