@@ -16,7 +16,7 @@ import Link from 'next/link';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const verificationSchema = z.object({
-  certificateNumber: z.string().min(1, 'সনদ নম্বর আবশ্যক'),
+  certificateNumber: z.string().min(1, 'সিসিএন আবশ্যক'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
 });
 
@@ -49,7 +49,7 @@ export default function VerifyCitizenCertificatePage() {
         const inputYear = inputDob.getFullYear();
         
         if (data.certificateNumber.length < 18) {
-             setVerificationResult({status: 'error', message: 'ব্যর্থ! সনদ নম্বরটি সঠিক নয়।'});
+             setVerificationResult({status: 'error', message: 'ব্যর্থ! সিসিএন নম্বরটি সঠিক নয়।'});
              setIsLoading(false);
              return;
         }
@@ -57,7 +57,7 @@ export default function VerifyCitizenCertificatePage() {
         const certYear = parseInt(data.certificateNumber.substring(0, 4), 10);
 
         if (inputYear !== certYear) {
-            setVerificationResult({status: 'error', message: 'ব্যর্থ! জন্ম সাল এবং সনদ নম্বরের বছর মিলছে না।'});
+            setVerificationResult({status: 'error', message: 'ব্যর্থ! জন্ম সাল এবং সিসিএন নম্বরের বছর মিলছে না।'});
             setIsLoading(false);
             return;
         }
@@ -66,7 +66,7 @@ export default function VerifyCitizenCertificatePage() {
         const expectedStart = `${inputYear}${fixedPart}`;
 
         if (!data.certificateNumber.startsWith(expectedStart)) {
-             setVerificationResult({status: 'error', message: 'ব্যর্থ! সনদের নম্বর ফরম্যাট সঠিক নয়।'});
+             setVerificationResult({status: 'error', message: 'ব্যর্থ! সিসিএন নম্বর ফরম্যাট সঠিক নয়।'});
              setIsLoading(false);
              return;
         }
@@ -74,7 +74,7 @@ export default function VerifyCitizenCertificatePage() {
         const applicationId = data.certificateNumber.substring(expectedStart.length);
 
         if (!applicationId) {
-             setVerificationResult({status: 'error', message: 'ব্যর্থ! সনদ নম্বর থেকে আবেদন আইডি পাওয়া যায়নি।'});
+             setVerificationResult({status: 'error', message: 'ব্যর্থ! সিসিএন নম্বর থেকে আবেদন আইডি পাওয়া যায়নি।'});
              setIsLoading(false);
              return;
         }
@@ -119,9 +119,9 @@ export default function VerifyCitizenCertificatePage() {
                   name="certificateNumber"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>সনদ নম্বর</FormLabel>
+                      <FormLabel>সিসিএন</FormLabel>
                       <FormControl>
-                        <Input placeholder="সনদের সম্পূর্ণ নম্বরটি লিখুন" {...field} />
+                        <Input placeholder="সিসিএন এর সম্পূর্ণ নম্বরটি লিখুন" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

@@ -65,7 +65,7 @@ export default function CitizenCertificateBook() {
           <TableHeader>
             <TableRow>
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">নিবন্ধনের তারিখ</TableHead>
-              <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">সনদ নম্বর</TableHead>
+              <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">সিসিএন</TableHead>
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">নাগরিকের নাম</TableHead>
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">পিতার নাম</TableHead>
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">মাতার নাম</TableHead>
@@ -81,7 +81,7 @@ export default function CitizenCertificateBook() {
             {currentData.map((app, index) => (
               <TableRow key={app.id}>
                 <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.submissionDate}</TableCell>
-                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.id}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{`${new Date(app.formData.dob).getFullYear()}41954502${app.id}`}</TableCell>
                 <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.formData.name_bn}</TableCell>
                 <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.formData.father_name_bn}</TableCell>
                 <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.formData.mother_name_bn}</TableCell>
