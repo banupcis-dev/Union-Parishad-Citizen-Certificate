@@ -4,7 +4,7 @@
 import type { z } from 'zod';
 import Image from 'next/image';
 import { AnnualIncomeCertificateSchema, type AddressSchema as AddressSchemaType } from '@/lib/schema';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { BanupcisLogo } from '@/components/banupcis-logo';
 import { divisions } from '@/lib/address-data';
 
 type ApplicationData = z.infer<typeof AnnualIncomeCertificateSchema>;
@@ -82,12 +82,7 @@ export default function AnnualIncomeCertificateApplicationPreview({ data }: Prev
     <div className="bg-white p-8 font-sans">
       <header className="mb-8 text-center">
         <div className="flex items-center justify-center gap-4">
-          <Image
-              src={PlaceHolderImages.find(p => p.id === 'govt-logo')?.imageUrl as string}
-              alt="Government Logo"
-              width={60}
-              height={60}
-            />
+          <BanupcisLogo className="h-16 w-16" />
           <div className='flex flex-col items-center'>
             <h1 className="font-headline text-2xl font-bold text-primary">
               {unionBn} ইউনিয়ন পরিষদ

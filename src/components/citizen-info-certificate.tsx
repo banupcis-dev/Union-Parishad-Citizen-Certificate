@@ -1,10 +1,9 @@
-
 'use client';
 
 import type { z } from 'zod';
 import Image from 'next/image';
 import { CitizenInfoSchema } from '@/lib/schema';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { BanupcisLogo } from '@/components/banupcis-logo';
 import { divisions } from '@/lib/address-data';
 
 type CitizenInfo = z.infer<typeof CitizenInfoSchema>;
@@ -46,12 +45,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
         <div className="relative z-10 p-6">
           <header className="mb-8 text-center">
             <div className="flex items-center justify-center gap-4">
-              <Image
-                  src={PlaceHolderImages.find(p => p.id === 'govt-logo')?.imageUrl as string}
-                  alt="Government Logo"
-                  width={80}
-                  height={80}
-                />
+              <BanupcisLogo className="h-20 w-20" />
               <div className='flex flex-col items-center'>
                 <p className="text-xl font-bold">গণপ্রজাতন্ত্রী বাংলাদেশ স্থানীয় সরকার</p>
                 <h1 className="font-headline text-3xl font-bold text-primary mt-2">
