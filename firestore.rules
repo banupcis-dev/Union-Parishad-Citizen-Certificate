@@ -2,15 +2,8 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /applications/{applicationId} {
-      allow read, list, create, update: if true;
-      allow delete: if false;
-    }
-    match /transactions/{transactionId} {
-      allow read, write: if true;
-    }
     match /{document=**} {
-      allow read, write: if false;
+      allow read, write: if true;
     }
   }
 }
