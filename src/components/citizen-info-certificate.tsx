@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { z } from 'zod';
@@ -94,7 +95,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
           </main>
 
           <footer className="mt-12 text-center text-xs text-muted-foreground print-hidden">
-            <p>সনদটি অনলাইনে যাচাই করতে ভিজিট করুন: [আপনার ইউনিয়ন পরিষদের ওয়েবসাইট]</p>
+            <p>সনদটি অনলাইনে যাচাই করতে ভিজিট করুন: www.banupcis.gov.bd</p>
           </footer>
         </div>
       </div>
