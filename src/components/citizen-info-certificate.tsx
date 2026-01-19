@@ -37,8 +37,9 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
   
   const { union: unionBn, upazila: upazilaBn, district: districtBn } = getBanglaNames(data.permanent_address);
   
-  const issueYear = new Date().getFullYear();
-  const certificateNumber = `${issueYear}4195450200001`;
+  const birthYear = new Date(data.dob).getFullYear();
+  const serial = data.application_id ? data.application_id.slice(-5) : '00001';
+  const certificateNumber = `${birthYear}41954502${serial}`;
 
   return (
     <div className={`border-container border-style-${data.border_style || '10'}`}>
