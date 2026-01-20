@@ -6,6 +6,9 @@ import { getCitizenApplications } from "@/lib/firebase/services";
 import type { ApplicationData } from "@/lib/types";
 import { DataTable } from "@/components/data-table";
 import { columns } from "./columns";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Book } from "lucide-react";
 
 export default function CitizenApplicationsPage() {
   const [data, setData] = useState<ApplicationData[]>([]);
@@ -31,9 +34,17 @@ export default function CitizenApplicationsPage() {
 
   return (
     <div className="mx-auto max-w-7xl">
-        <h1 className="font-headline text-3xl font-bold text-primary mb-8">
-            নাগরিক সনদের আবেদনসমূহ
-        </h1>
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="font-headline text-3xl font-bold text-primary">
+              নাগরিক সনদের আবেদনসমূহ
+          </h1>
+          <Button asChild>
+            <Link href="/citizen-certificate-book">
+              <Book className="mr-2 h-4 w-4" />
+              নাগরিক সনদের বই দেখুন
+            </Link>
+          </Button>
+        </div>
         <DataTable columns={columns} data={data} />
       </div>
   );
