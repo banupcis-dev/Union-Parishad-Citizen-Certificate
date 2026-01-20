@@ -32,7 +32,6 @@ import {
 import { Separator } from "./ui/separator";
 import { AddressInfo } from "@/lib/types";
 
-
 type FormValues = z.infer<typeof TradeLicenseSchema>;
 
 interface TradeLicenseFormProps {
@@ -43,7 +42,6 @@ interface TradeLicenseFormProps {
 const SectionTitle = ({ title }: { title: string }) => (
   <h2 className="font-headline text-xl font-semibold text-primary">{title}</h2>
 );
-
 
 const AddressFields = ({
   form,
@@ -60,10 +58,10 @@ const AddressFields = ({
   const selectedUnion = form.watch(`${fieldName}.union`);
   const selectedWard = form.watch(`${fieldName}.ward`);
 
-  const districts = divisions.find(d => d.name_en === selectedDivision)?.districts || [];
-  const upazilas = districts.find(d => d.name_en === selectedDistrict)?.upazilas || [];
-  const unions = upazilas.find(u => u.name_en === selectedUpazila)?.unions || [];
-  
+  const districts = divisions.find((d) => d.name_en === selectedDivision)?.districts || [];
+  const upazilas = districts.find((d) => d.name_en === selectedDistrict)?.upazilas || [];
+  const unions = upazilas.find((u) => u.name_en === selectedUpazila)?.unions || [];
+
   useEffect(() => {
     if (fieldName === 'current_address' && onAddressChange) {
       const divisionData = divisions.find(d => d.name_en === selectedDivision);
@@ -109,267 +107,302 @@ const AddressFields = ({
 
 
   return (
-  <>
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-       <FormField
-        control={form.control}
-        name={`${fieldName}.country`}
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>দেশ / Country</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger><SelectValue placeholder="দেশ নির্বাচন করুন" /></SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    <SelectItem value="Bangladesh">বাংলাদেশ / Bangladesh</SelectItem>
-                    <SelectItem value="India">ভারত / India</SelectItem>
-                    <SelectItem value="Pakistan">পাকিস্তান / Pakistan</SelectItem>
-                    <SelectItem value="Nepal">নেপাল / Nepal</SelectItem>
-                    <SelectItem value="Bhutan">ভূটান / Bhutan</SelectItem>
-                </SelectContent>
-            </Select>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-      <FormField
-        control={form.control}
-        name={`${fieldName}.division`}
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>বিভাগ / Division</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                    <SelectTrigger><SelectValue placeholder="বিভাগ নির্বাচন করুন" /></SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                    {divisions.map(division => (
-                      <SelectItem key={division.name_en} value={division.name_en}>{division.name_bn} / {division.name_en}</SelectItem>
-                    ))}
-                </SelectContent>
-            </Select>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
-    </div>
-
-    {selectedDivision && (
+    <>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <FormField
           control={form.control}
-          name={`${fieldName}.district`}
+          name={`${fieldName}.country`}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>জেলা / District</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDivision}>
-                  <FormControl>
-                      <SelectTrigger><SelectValue placeholder="জেলা নির্বাচন করুন" /></SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                      {districts.map(district => (
-                        <SelectItem key={district.name_en} value={district.name_en}>{district.name_bn} / {district.name_en}</SelectItem>
-                      ))}
-                  </SelectContent>
+              <FormLabel>দেশ / Country</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="দেশ নির্বাচন করুন" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="Bangladesh">বাংলাদেশ / Bangladesh</SelectItem>
+                  <SelectItem value="India">ভারত / India</SelectItem>
+                  <SelectItem value="Pakistan">পাকিস্তান / Pakistan</SelectItem>
+                  <SelectItem value="Nepal">নেপাল / Nepal</SelectItem>
+                  <SelectItem value="Bhutan">ভূটান / Bhutan</SelectItem>
+                </SelectContent>
               </Select>
               <FormMessage />
             </FormItem>
           )}
         />
-        {selectedDistrict && (
-          <FormField
-            control={form.control}
-            name={`${fieldName}.upazila`}
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>উপজেলা / Upazila</FormLabel>
-                <Select onValueChange={field.onChange} value={field.value} disabled={!selectedDistrict}>
-                    <FormControl>
-                        <SelectTrigger><SelectValue placeholder="উপজেলা নির্বাচন করুন" /></SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                        {upazilas.map(upazila => (
-                          <SelectItem key={upazila.name_en} value={upazila.name_en}>{upazila.name_bn} / {upazila.name_en}</SelectItem>
-                        ))}
-                    </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
-      </div>
-    )}
-
-    {selectedUpazila && (
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <FormField
           control={form.control}
-          name={`${fieldName}.union`}
+          name={`${fieldName}.division`}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>ইউনিয়ন / Union</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value} disabled={!selectedUpazila}>
-                  <FormControl>
-                      <SelectTrigger><SelectValue placeholder="ইউনিয়ন নির্বাচন করুন" /></SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                      {unions.map(union => (
-                        <SelectItem key={union.name_en} value={union.name_en}>{union.name_bn} / {union.name_en}</SelectItem>
-                      ))}
-                  </SelectContent>
+              <FormLabel>বিভাগ / Division</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="বিভাগ নির্বাচন করুন" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {divisions.map((division) => (
+                    <SelectItem key={division.name_en} value={division.name_en}>
+                      {division.name_bn} / {division.name_en}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
               </Select>
               <FormMessage />
             </FormItem>
           )}
         />
-        {selectedUnion && (
-          <FormField
-            control={form.control}
-            name={`${fieldName}.ward`}
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>ওয়ার্ড নম্বর / Ward No.</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                        <SelectTrigger><SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" /></SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                        {[...Array(9)].map((_, i) => {
-                          const wardNumber = (i + 1).toString().padStart(2, '0');
-                          return (
-                            <SelectItem key={wardNumber} value={wardNumber}>{wardNumber}</SelectItem>
-                          );
-                        })}
-                    </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
       </div>
-    )}
-    
-    {selectedWard && (
-      <>
+
+      {selectedDivision && (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <FormField
-          control={form.control}
-          name={`${fieldName}.post_office`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>পোষ্ট অফিস (বাংলায়)</FormLabel>
-              <FormControl>
-                <Input placeholder="পোষ্ট অফিসের নাম" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+            control={form.control}
+            name={`${fieldName}.district`}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>জেলা / District</FormLabel>
+                <Select
+                  onValueChange={field.onChange}
+                  value={field.value}
+                  disabled={!selectedDivision}
+                >
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="জেলা নির্বাচন করুন" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {districts.map((district) => (
+                      <SelectItem key={district.name_en} value={district.name_en}>
+                        {district.name_bn} / {district.name_en}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          {selectedDistrict && (
+            <FormField
+              control={form.control}
+              name={`${fieldName}.upazila`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>উপজেলা / Upazila</FormLabel>
+                  <Select
+                    onValueChange={field.onChange}
+                    value={field.value}
+                    disabled={!selectedDistrict}
+                  >
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="উপজেলা নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {upazilas.map((upazila) => (
+                        <SelectItem key={upazila.name_en} value={upazila.name_en}>
+                          {upazila.name_bn} / {upazila.name_en}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           )}
-        />
+        </div>
+      )}
+
+      {selectedUpazila && (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <FormField
-          control={form.control}
-          name={`${fieldName}.post_office_en`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Post Office (in English)</FormLabel>
-              <FormControl>
-                <Input placeholder="Post office name" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+            control={form.control}
+            name={`${fieldName}.union`}
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>ইউনিয়ন / Union</FormLabel>
+                <Select
+                  onValueChange={field.onChange}
+                  value={field.value}
+                  disabled={!selectedUpazila}
+                >
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="ইউনিয়ন নির্বাচন করুন" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {unions.map((union) => (
+                      <SelectItem key={union.name_en} value={union.name_en}>
+                        {union.name_bn} / {union.name_en}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          {selectedUnion && (
+            <FormField
+              control={form.control}
+              name={`${fieldName}.ward`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>ওয়ার্ড নম্বর / Ward No.</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="ওয়ার্ড নির্বাচন করুন" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {[...Array(9)].map((_, i) => {
+                        const wardNumber = (i + 1).toString().padStart(2, "0");
+                        return (
+                          <SelectItem key={wardNumber} value={wardNumber}>
+                            {wardNumber}
+                          </SelectItem>
+                        );
+                      })}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           )}
-        />
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <FormField
-          control={form.control}
-          name={`${fieldName}.village`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>গ্রাম (বাংলায়)</FormLabel>
-              <FormControl>
-                <Input placeholder="গ্রামের নাম" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name={`${fieldName}.village_en`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Village (in English)</FormLabel>
-              <FormControl>
-                <Input placeholder="Village name" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <FormField
-          control={form.control}
-          name={`${fieldName}.house_name`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>বাড়ীর নাম (বাংলায়)</FormLabel>
-              <FormControl>
-                <Input placeholder="বাড়ীর নাম" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name={`${fieldName}.house_name_en`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>House Name (in English)</FormLabel>
-              <FormControl>
-                <Input placeholder="House name" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-      </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <FormField
-          control={form.control}
-          name={`${fieldName}.holding_no`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>হোল্ডিং নম্বর (বাংলায়)</FormLabel>
-              <FormControl>
-                <Input placeholder="হোল্ডিং নম্বর" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name={`${fieldName}.holding_no_en`}
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Holding No. (in English)</FormLabel>
-              <FormControl>
-                <Input placeholder="Holding no." {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-      </div>
+        </div>
+      )}
+      
+      {selectedWard && (
+        <>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name={`${fieldName}.post_office`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>পোষ্ট অফিস (বাংলায়)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="পোষ্ট অফিসের নাম" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name={`${fieldName}.post_office_en`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Post Office (in English)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Post office name" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name={`${fieldName}.village`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>গ্রাম (বাংলায়)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="গ্রামের নাম" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name={`${fieldName}.village_en`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Village (in English)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Village name" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name={`${fieldName}.house_name`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>বাড়ীর নাম (বাংলায়)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="বাড়ীর নাম" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name={`${fieldName}.house_name_en`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>House Name (in English)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="House name" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <FormField
+              control={form.control}
+              name={`${fieldName}.holding_no`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>হোল্ডিং নম্বর (বাংলায়)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="হোল্ডিং নম্বর" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name={`${fieldName}.holding_no_en`}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Holding No. (in English)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Holding no." {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+        </>
+      )}
     </>
-    )}
-  </>
-)};
+  );
+};
 
 
 export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLicenseFormProps) {
@@ -578,3 +611,4 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
   );
 }
 
+    
