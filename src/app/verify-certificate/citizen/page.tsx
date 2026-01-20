@@ -45,12 +45,6 @@ export default function VerifyCitizenCertificatePage() {
     setVerificationResult(null);
 
     try {
-        if (data.certificateNumber.length !== 17) {
-             setVerificationResult({status: 'error', message: 'ব্যর্থ! সিসিএন নম্বরটি ১৭ ডিজিটের হতে হবে।' });
-             setIsLoading(false);
-             return;
-        }
-
         const inputDob = new Date(data.dob);
         const inputYear = inputDob.getFullYear();
 
