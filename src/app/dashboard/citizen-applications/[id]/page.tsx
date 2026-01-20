@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 import PaymentDetailsDialog from "@/components/payment-details-dialog";
+import { errorEmitter } from "@/lib/firebase/error-emitter";
 
 export default function CitizenApplicationDetailPage() {
   const params = useParams();
@@ -55,6 +56,7 @@ export default function CitizenApplicationDetailPage() {
     try {
         await updateApplicationStatus(id, status);
         setApplication(prev => prev ? { ...prev, status: status } : null);
+        errorEmitter.emit('application-updated', undefined);
         toast({
         title: "অবস্থা হালনাগাদ হয়েছে",
         description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
@@ -79,7 +81,11 @@ export default function CitizenApplicationDetailPage() {
 
   const handlePrintCertificate = () => {
     if (application?.formData) {
-      sessionStorage.setItem('citizenInfoData', JSON.stringify(application.formData));
+      const dataToStore = {
+        ...application.formData,
+        application_id: application.id,
+      };
+      sessionStorage.setItem('citizenInfoData', JSON.stringify(dataToStore));
       router.push('/citizen-info/preview');
     }
   };

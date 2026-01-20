@@ -30,6 +30,7 @@ import { FirestorePermissionError } from './errors';
 
 type AppEvents = {
   'permission-error': FirestorePermissionError;
+  'application-updated': void;
 };
 
 export const errorEmitter = new EventEmitter<AppEvents>();

@@ -9,6 +9,7 @@ import { columns } from "./columns";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Book } from "lucide-react";
+import { errorEmitter } from "@/lib/firebase/error-emitter";
 
 export default function CitizenApplicationsPage() {
   const [data, setData] = useState<ApplicationData[]>([]);
@@ -16,6 +17,7 @@ export default function CitizenApplicationsPage() {
 
   useEffect(() => {
     async function fetchData() {
+      setLoading(true);
       try {
         const applications = await getCitizenApplications();
         setData(applications);
@@ -25,7 +27,15 @@ export default function CitizenApplicationsPage() {
         setLoading(false);
       }
     }
+
     fetchData();
+
+    const handleUpdate = () => fetchData();
+    errorEmitter.on('application-updated', handleUpdate);
+
+    return () => {
+      errorEmitter.off('application-updated', handleUpdate);
+    };
   }, []);
 
   if (loading) {

@@ -13,6 +13,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { getRecentApplications } from "@/lib/firebase/services";
 import type { ApplicationData } from "@/lib/types";
+import { errorEmitter } from "@/lib/firebase/error-emitter";
 
 export default function RecentApplications() {
   const [applications, setApplications] = useState<ApplicationData[]>([]);
@@ -32,6 +33,14 @@ export default function RecentApplications() {
     };
 
     fetchApplications();
+
+    const handleUpdate = () => fetchApplications();
+    errorEmitter.on('application-updated', handleUpdate);
+
+    return () => {
+      errorEmitter.off('application-updated', handleUpdate);
+    };
+
   }, []);
 
   const getStatusVariant = (status: string) => {
