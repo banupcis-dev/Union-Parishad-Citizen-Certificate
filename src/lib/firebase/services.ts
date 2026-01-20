@@ -16,6 +16,7 @@ import {
   orderBy,
   limit,
   Timestamp,
+  runTransaction,
 } from 'firebase/firestore';
 import { firebaseApp } from './config';
 import type { ApplicationData, TransactionData } from '@/lib/types';
@@ -23,6 +24,7 @@ import { errorEmitter } from '@/lib/firebase/error-emitter';
 import { FirestorePermissionError, type SecurityRuleContext } from '@/lib/firebase/errors';
 
 const db = getFirestore(firebaseApp);
+const CCN_COUNTER_ID = "ccn_application_counter";
 
 interface ApplicationPayload {
   formData: any;
@@ -30,37 +32,56 @@ interface ApplicationPayload {
   applicant_name_bn: string;
 }
 
-export function saveApplication(payload: ApplicationPayload) {
-  const { formData, ...restPayload } = payload;
-  const applicationId = Math.floor(10000 + Math.random() * 90000).toString();
+export async function saveApplication(payload: ApplicationPayload): Promise<{ id: string }> {
+  const counterRef = doc(db, "counters", CCN_COUNTER_ID);
   
-  const cleanedData: { [key: string]: any } = {};
-  for (const key in formData) {
-    if (formData[key] !== undefined) {
-      cleanedData[key] = formData[key];
-    }
-  }
+  try {
+    const newApplicationId = await runTransaction(db, async (transaction) => {
+      const counterDoc = await transaction.get(counterRef);
+      
+      let nextId = 100001;
+      if (counterDoc.exists()) {
+        nextId = counterDoc.data().value + 1;
+      }
 
-  const applicationData = {
-    ...restPayload,
-    formData: cleanedData,
-    status: 'Pending',
-    submissionDate: serverTimestamp(),
-  };
+      const newAppIdString = String(nextId);
+      const newAppRef = doc(collection(db, "applications"), newAppIdString);
+      
+      const { formData, ...restPayload } = payload;
+      const cleanedData: { [key: string]: any } = {};
+      for (const key in formData) {
+        if (formData[key] !== undefined) {
+          cleanedData[key] = formData[key];
+        }
+      }
 
-  const docRef = doc(collection(db, 'applications'), applicationId);
-
-  setDoc(docRef, applicationData)
-    .catch(async (serverError) => {
-      const permissionError = new FirestorePermissionError({
-        path: docRef.path,
-        operation: 'create',
-        requestResourceData: applicationData,
-      } satisfies SecurityRuleContext);
-      errorEmitter.emit('permission-error', permissionError);
+      const applicationData = {
+        ...restPayload,
+        formData: cleanedData,
+        status: 'Pending' as const,
+        submissionDate: serverTimestamp(),
+      };
+      
+      transaction.set(newAppRef, applicationData);
+      transaction.set(counterRef, { value: nextId });
+      
+      return newAppIdString;
     });
-  
-  return { id: applicationId };
+
+    return { id: newApplicationId };
+
+  } catch (serverError: any) {
+    console.error("Application submission transaction failed: ", serverError);
+    
+    const permissionError = new FirestorePermissionError({
+      path: 'applications',
+      operation: 'create',
+      requestResourceData: payload,
+    });
+    errorEmitter.emit('permission-error', permissionError);
+    
+    throw serverError;
+  }
 }
 
 export async function getApplicationById(

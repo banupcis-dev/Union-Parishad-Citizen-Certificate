@@ -16,7 +16,7 @@ import Link from 'next/link';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const verificationSchema = z.object({
-  certificateNumber: z.string().min(1, 'সিসিএন আবশ্যক'),
+  certificateNumber: z.string().length(17, 'সিসিএন অবশ্যই ১৭ সংখ্যার হতে হবে'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
 });
 
@@ -62,7 +62,7 @@ export default function VerifyCitizenCertificatePage() {
             return;
         }
 
-        const fixedPart = "41954502";
+        const fixedPart = "4195450";
         const expectedStart = `${inputYear}${fixedPart}`;
 
         if (!data.certificateNumber.startsWith(expectedStart)) {

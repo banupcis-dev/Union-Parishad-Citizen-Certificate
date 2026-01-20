@@ -4,7 +4,7 @@
 import ApplicationForm from "@/components/application-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import type { z } from "zod";
+import { z } from "zod";
 import { CitizenInfoSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -19,13 +19,13 @@ export default function CitizenInfoPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [unionInfo, setUnionInfo] = useState<AddressInfo | null>(null);
 
-  const handleSubmit = (data: ApplicationFormValues) => {
+  const handleSubmit = async (data: ApplicationFormValues) => {
     setIsSubmitting(true);
     
     try {
       const validatedData = CitizenInfoSchema.parse(data);
 
-      const savedData = saveApplication({
+      const savedData = await saveApplication({
         formData: validatedData,
         certificate_type: "নাগরিক সনদ",
         applicant_name_bn: validatedData.name_bn,
@@ -48,13 +48,21 @@ export default function CitizenInfoPage() {
       router.push(`/citizen-info/application-preview`);
 
     } catch (error: any) {
-        // Zod validation error
-        console.error("Validation error:", error);
-        toast({
-          variant: "destructive",
-          title: "ফরমের তথ্য সঠিক নয়",
-          description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
-        });
+        console.error("Submission error:", error);
+        if (error instanceof z.ZodError) {
+            toast({
+                variant: "destructive",
+                title: "ফরমের তথ্য সঠিক নয়",
+                description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
+            });
+        } else {
+             toast({
+                variant: "destructive",
+                title: "একটি সমস্যা হয়েছে",
+                description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+            });
+        }
+    } finally {
         setIsSubmitting(false);
     }
   };

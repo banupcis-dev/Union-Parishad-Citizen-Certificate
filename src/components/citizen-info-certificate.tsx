@@ -20,7 +20,7 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
   const district = division.districts.find(d => d.name_en === address.district);
   if (!district) return { union: address.union, upazila: address.upazila, district: address.district };
 
-  const upazila = district.upazilas.find(u => u.name_en === address.upazila);
+  const upazila = district.upazilas.find(u => u.name_en === selectedUpazila);
   if (!upazila) return { union: address.union, upazila: address.upazila, district: district.name_bn };
   
   const union = upazila.unions.find(u => u.name_en === address.union);
@@ -39,7 +39,7 @@ export default function CitizenInfoCertificate({ data }: CertificateProps) {
   
   const birthYear = new Date(data.dob).getFullYear();
   const serial = data.application_id;
-  const certificateNumber = serial ? `${birthYear}41954502${serial}` : 'প্রযোজ্য নয়';
+  const certificateNumber = serial ? `${birthYear}4195450${serial}` : 'প্রযোজ্য নয়';
 
 
   return (
