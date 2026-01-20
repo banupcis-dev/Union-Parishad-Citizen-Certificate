@@ -20,7 +20,7 @@ const getBanglaNames = (address: { division: string; district: string; upazila: 
   const district = division.districts.find(d => d.name_en === address.district);
   if (!district) return { union: address.union, upazila: address.upazila, district: address.district };
 
-  const upazila = district.upazilas.find(u => u.name_en === selectedUpazila);
+  const upazila = district.upazilas.find(u => u.name_en === address.upazila);
   if (!upazila) return { union: address.union, upazila: address.upazila, district: district.name_bn };
   
   const union = upazila.unions.find(u => u.name_en === address.union);
