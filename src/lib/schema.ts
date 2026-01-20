@@ -477,11 +477,34 @@ export const FamilyCertificateSchema = z.object({
   }),
 });
 
-export const TradeLicenseSchema = CharacterCertificateSchema.extend({
-    business_name: z.string().min(1, "ব্যবসার নাম আবশ্যক"),
-    business_type: z.string().min(1, "ব্যবসার ধরণ আবশ্যক"),
-    capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক"),
+export const TradeLicenseSchema = z.object({
+  application_id: z.string().optional(),
+  date: z.string().optional(),
+  business_name: z.string().min(1, "ব্যবসার নাম আবশ্যক"),
+  business_name_en: z.string().min(1, "Business name is required").regex(/^[a-zA-Z0-9\s.,'-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
+  business_type: z.string().min(1, "ব্যবসার ধরণ আবশ্যক"),
+  business_type_en: z.string().min(1, "Business type is required").regex(/^[a-zA-Z0-9\s.,'-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর, সংখ্যা এবং চিহ্ন অনুমোদিত'),
+  capital_amount: z.string().min(1, "মূলধনের পরিমাণ আবশ্যক").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  current_address: AddressSchema,
+  photo: z.string().min(1, 'প্রোপ্রাইটরের ছবি আবশ্যক'),
+  name_bn: z.string().min(1, "প্রোপ্রাইটরের নাম (বাংলায়) আবশ্যক"),
+  name_en: z.string().min(1, "Proprietor's Name (in English) is required").regex(/^[a-zA-Z\s.-]+$/, 'শুধুমাত্র ইংরেজি অক্ষর অনুমোদিত'),
+  nid: z.string().length(17, "জন্ম নিবন্ধন নম্বর অবশ্যই ১৭ ডিজিটের হতে হবে").regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
+  gender: z.string().min(1, 'লিঙ্গ নির্বাচন করুন'),
+  applicant_phone: z.string().min(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').max(11, 'মোবাইল নম্বর অবশ্যই ১১ সংখ্যার হতে হবে').regex(/^\d+$/, 'শুধুমাত্র সংখ্যা অনুমোদিত'),
+  father_name_bn: z.string().min(1, "পিতার নাম (বাংলায়) আবশ্যক"),
+  father_name_en: z.string().min(1, "Father's Name (in English) is required"),
+  mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
+  mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
+  is_permanent_same_as_current: z.boolean().default(false),
+  permanent_address: AddressSchema,
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
+  }),
+  signature: z.string().min(1, "আবেদনকারীর স্বাক্ষর আবশ্যক"),
 });
+
 
 export const ApplicationSchema = CitizenInfoSchema.extend({});
 
