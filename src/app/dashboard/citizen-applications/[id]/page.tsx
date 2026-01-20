@@ -56,7 +56,7 @@ export default function CitizenApplicationDetailPage() {
     try {
         await updateApplicationStatus(id, status);
         setApplication(prev => prev ? { ...prev, status: status } : null);
-        errorEmitter.emit('application-updated', undefined);
+        errorEmitter.emit('application-updated');
         toast({
         title: "অবস্থা হালনাগাদ হয়েছে",
         description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
@@ -81,11 +81,7 @@ export default function CitizenApplicationDetailPage() {
 
   const handlePrintCertificate = () => {
     if (application?.formData) {
-      const dataToStore = {
-        ...application.formData,
-        application_id: application.id,
-      };
-      sessionStorage.setItem('citizenInfoData', JSON.stringify(dataToStore));
+      sessionStorage.setItem('citizenInfoData', JSON.stringify(application.formData));
       router.push('/citizen-info/preview');
     }
   };

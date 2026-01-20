@@ -46,7 +46,6 @@ export function saveApplication(payload: ApplicationPayload) {
     formData: cleanedData,
     status: 'Pending',
     submissionDate: serverTimestamp(),
-    id: applicationId,
   };
 
   const docRef = doc(collection(db, 'applications'), applicationId);
@@ -73,10 +72,14 @@ export async function getApplicationById(
 
     if (docSnap.exists()) {
       const data = docSnap.data();
+      const formDataWithId = {
+        ...data.formData,
+        application_id: docSnap.id,
+      };
       return {
         id: docSnap.id,
         ...data,
-        formData: data.formData,
+        formData: formDataWithId,
         submissionDate:
           data.submissionDate?.toDate().toLocaleDateString('bn-BD') || 'N/A',
       } as ApplicationData;
@@ -141,9 +144,14 @@ export async function getApprovedApplications(): Promise<ApplicationData[]> {
     const querySnapshot = await getDocs(q);
     const apps = querySnapshot.docs.map(doc => {
       const data = doc.data();
+      const formDataWithId = {
+        ...data.formData,
+        application_id: doc.id,
+      };
       return {
         id: doc.id,
         ...data,
+        formData: formDataWithId,
         submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
       } as unknown as ApplicationData;
     });
@@ -172,9 +180,14 @@ export async function getCitizenApplications(): Promise<ApplicationData[]> {
     const querySnapshot = await getDocs(q);
     const apps = querySnapshot.docs.map(doc => {
       const data = doc.data();
+      const formDataWithId = {
+        ...data.formData,
+        application_id: doc.id,
+      };
       return {
         id: doc.id,
         ...data,
+        formData: formDataWithId,
         submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
       } as unknown as ApplicationData;
     });
