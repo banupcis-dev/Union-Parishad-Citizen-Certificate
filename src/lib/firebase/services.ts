@@ -39,7 +39,7 @@ export async function saveApplication(payload: ApplicationPayload): Promise<{ id
     const newApplicationId = await runTransaction(db, async (transaction) => {
       const counterDoc = await transaction.get(counterRef);
       
-      let nextId = 100001;
+      let nextId = 200001;
       if (counterDoc.exists()) {
         nextId = counterDoc.data().value + 1;
       }
@@ -127,6 +127,7 @@ export async function updateApplicationStatus(
   const updatePayload = { status };
   try {
     await updateDoc(docRef, updatePayload);
+    errorEmitter.emit('application-updated');
   } catch (serverError: any) {
     const permissionError = new FirestorePermissionError({
       path: docRef.path,
