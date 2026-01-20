@@ -103,6 +103,19 @@ export default function CitizenApplicationDetailPage() {
     }
   };
 
+  const getBanglaStatus = (status: string) => {
+    switch (status) {
+      case "Approved":
+        return "অনুমোদিত";
+      case "Pending":
+        return "অমীমাংসিত";
+      case "Rejected":
+        return "বাতিল";
+      default:
+        return status;
+    }
+  };
+
 
   const renderContent = () => {
     if (loading) {
@@ -132,7 +145,7 @@ export default function CitizenApplicationDetailPage() {
                     <h1 className="text-2xl font-bold text-primary">আবেদনপত্র বিস্তারিত</h1>
                     <p className="text-sm text-muted-foreground">আবেদন আইডি: {application.id}</p>
                 </div>
-                <Badge variant={getStatusVariant(application.status)}>{application.status}</Badge>
+                <Badge variant={getStatusVariant(application.status)}>{getBanglaStatus(application.status)}</Badge>
             </div>
             
             <div className="rounded-xl border bg-card p-4 shadow-sm print-card" id="printable-area">
