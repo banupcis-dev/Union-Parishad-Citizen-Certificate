@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -31,7 +32,7 @@ interface ApplicationPayload {
 
 export function saveApplication(payload: ApplicationPayload) {
   const { formData, ...restPayload } = payload;
-  const applicationId = Math.floor(100000 + Math.random() * 900000).toString();
+  const applicationId = Math.floor(10000 + Math.random() * 90000).toString();
   
   const cleanedData: { [key: string]: any } = {};
   for (const key in formData) {
