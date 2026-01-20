@@ -21,11 +21,12 @@ export default function PreviewPage() {
     try {
       const dataString = sessionStorage.getItem("citizenInfoData");
       if (!dataString || dataString === 'undefined') {
-        throw new Error("আবেদনপত্র পাওয়া যায়নি। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
+        setError("আবেদনপত্র পাওয়া যায়নি। অনুগ্রহ করে ফরমটি আবার পূরণ করুন।");
+      } else {
+        const parsedData = JSON.parse(dataString);
+        const validatedData = CitizenInfoSchema.parse(parsedData);
+        setData(validatedData);
       }
-      const parsedData = JSON.parse(dataString);
-      const validatedData = CitizenInfoSchema.parse(parsedData);
-      setData(validatedData);
     } catch (e: any) {
       console.error("Error parsing data from sessionStorage:", e);
       if (e instanceof z.ZodError) {
