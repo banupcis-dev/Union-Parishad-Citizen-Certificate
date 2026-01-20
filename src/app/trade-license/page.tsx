@@ -4,10 +4,11 @@
 import TradeLicenseForm from "@/components/trade-license-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import type { z } from "zod";
+import { z } from "zod";
 import { TradeLicenseSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
 import { AddressInfo } from "@/lib/types";
+import { saveApplication } from "@/lib/firebase/services";
 
 type TradeLicenseFormValues = z.infer<typeof TradeLicenseSchema>;
 
@@ -20,42 +21,45 @@ export default function TradeLicensePage() {
   const handleSubmit = async (data: TradeLicenseFormValues) => {
     setIsSubmitting(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const validatedData = TradeLicenseSchema.parse(data);
+
+      const savedData = await saveApplication({
+        formData: validatedData,
+        certificate_type: "ট্রেড লাইসেন্স",
+        applicant_name_bn: validatedData.name_bn,
+      });
       
-      const unionPrefix = unionInfo?.union_bn?.substring(0, 2) || 'TL';
-      const randomNumber = Math.floor(100000 + Math.random() * 900000).toString();
-      const application_id = `${unionPrefix}${randomNumber}`;
+      const id = savedData.id;
+      const dataWithId = { ...validatedData, application_id: id };
 
-      const dataWithId = { ...data, application_id };
-
-      console.log("Form Data:", dataWithId);
-
-      // Save data to sessionStorage
       sessionStorage.setItem('tradeLicenseData', JSON.stringify(dataWithId));
 
-      // Save union info to localStorage for dashboard
       if (unionInfo) {
         localStorage.setItem('selectedUnion', JSON.stringify(unionInfo));
       }
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: `আপনার আবেদন আইডি: ${application_id}। ৭ কর্মদিবসের মধ্যে ইউনিয়ন পরিষদে যোগাযোগ করুন।`,
+        description: `আপনার আবেদন আইডি: ${id}। ৭ কর্মদিবসের মধ্যে ইউনিয়ন পরিষদে যোগাযোগ করুন।`,
       });
 
-      // Redirect to a preview page if it exists, e.g., /trade-license/preview
-      // For now, redirecting to home as an example.
-      // router.push(`/trade-license/preview`);
-      router.push(`/`); 
+      router.push(`/trade-license/application-preview`);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Submission error:", error);
-      toast({
-        variant: "destructive",
-        title: "একটি সমস্যা হয়েছে",
-        description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-      });
+      if (error instanceof z.ZodError) {
+        toast({
+          variant: "destructive",
+          title: "ফরমের তথ্য সঠিক নয়",
+          description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "একটি সমস্যা হয়েছে",
+          description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+        });
+      }
     } finally {
       setIsSubmitting(false);
     }
