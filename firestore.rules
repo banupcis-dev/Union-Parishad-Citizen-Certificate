@@ -6,7 +6,7 @@ service cloud.firestore {
       allow read, write: if true;
     }
     match /transactions/{transactionId} {
-      allow read, write: if true;
+      allow create, read, update, delete: if true;
     }
   }
 }
