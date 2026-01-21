@@ -3,7 +3,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // This rule allows anyone to read and write to any document.
-    // This is for development purposes only.
+    // This is for development purposes and should be secured before production.
     match /{document=**} {
       allow read, write: if true;
     }
