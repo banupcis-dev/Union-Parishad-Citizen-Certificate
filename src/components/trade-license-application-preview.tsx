@@ -40,15 +40,7 @@ const InfoRow = ({ label, value }: { label: string; value?: string | null }) => 
     </div>
 );
 
-const AddressDetails = ({ title, address, isSameAs, addressType = 'permanent' }: { title: string; address: z.infer<typeof AddressSchemaType>; isSameAs?: boolean | string, addressType?: 'business' | 'permanent' }) => {
-  if (isSameAs) {
-    return (
-      <div className="mt-6">
-        <h3 className="text-lg font-semibold text-primary mb-2 border-b-2 border-primary/20 pb-1">{title}</h3>
-        <p className="italic text-gray-600 text-sm">{typeof isSameAs === 'boolean' ? 'পূর্ববর্তী ঠিকানার অনুরুপ' : isSameAs}</p>
-      </div>
-    );
-  }
+const AddressDetails = ({ title, address, addressType = 'permanent' }: { title: string; address: z.infer<typeof AddressSchemaType>; addressType?: 'business' | 'permanent' }) => {
 
   const { union, upazila, district, division } = getBanglaNames(address);
   
@@ -151,7 +143,7 @@ export default function TradeLicenseApplicationPreview({ data }: PreviewProps) {
         
          <div className="mt-6">
              <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">স্থায়ী ঠিকানা</h2>
-             <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} isSameAs={data.is_permanent_same_as_current} />
+             <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} />
         </div>
 
         <div className="mt-12 space-y-2">

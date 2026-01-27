@@ -497,7 +497,6 @@ export const TradeLicenseSchema = z.object({
   father_name_en: z.string().min(1, "Father's Name (in English) is required"),
   mother_name_bn: z.string().min(1, "মাতার নাম (বাংলায়) আবশ্যক"),
   mother_name_en: z.string().min(1, "Mother's Name (in English) is required"),
-  is_permanent_same_as_current: z.boolean().default(false),
   permanent_address: AddressSchema,
   declaration: z.literal(true, {
     errorMap: () => ({ message: "আপনাকে অবশ্যই প্রত্যয়নে সম্মতি দিতে হবে।" }),
