@@ -46,11 +46,51 @@ const AddressFields = ({
   form,
   fieldName,
   onAddressChange,
+  labels,
 }: {
   form: any;
   fieldName: "permanent_address" | "current_address";
   onAddressChange?: (address: AddressInfo | null) => void;
+  labels?: {
+    post_office: string;
+    post_office_en: string;
+    post_office_placeholder: string;
+    post_office_en_placeholder: string;
+    village: string;
+    village_en: string;
+    village_placeholder: string;
+    village_en_placeholder: string;
+    house_name: string;
+    house_name_en: string;
+    house_name_placeholder: string;
+    house_name_en_placeholder: string;
+    holding_no: string;
+    holding_no_en: string;
+    holding_no_placeholder: string;
+    holding_no_en_placeholder: string;
+  };
 }) => {
+  const defaultLabels = {
+    post_office: "পোষ্ট অফিস (বাংলায়)",
+    post_office_en: "Post Office (in English)",
+    post_office_placeholder: "পোষ্ট অফিসের নাম",
+    post_office_en_placeholder: "Post office name",
+    village: "গ্রাম (বাংলায়)",
+    village_en: "Village (in English)",
+    village_placeholder: "গ্রামের নাম",
+    village_en_placeholder: "Village name",
+    house_name: "বাড়ীর নাম (বাংলায়)",
+    house_name_en: "House Name (in English)",
+    house_name_placeholder: "বাড়ীর নাম",
+    house_name_en_placeholder: "House name",
+    holding_no: "হোল্ডিং নম্বর (বাংলায়)",
+    holding_no_en: "Holding No. (in English)",
+    holding_no_placeholder: "হোল্ডিং নম্বর",
+    holding_no_en_placeholder: "Holding no.",
+  };
+
+  const L = { ...defaultLabels, ...labels };
+
   const selectedDivision = form.watch(`${fieldName}.division`);
   const selectedDistrict = form.watch(`${fieldName}.district`);
   const selectedUpazila = form.watch(`${fieldName}.upazila`);
@@ -291,9 +331,9 @@ const AddressFields = ({
               name={`${fieldName}.post_office`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>পোষ্ট অফিস (বাংলায়)</FormLabel>
+                  <FormLabel>{L.post_office}</FormLabel>
                   <FormControl>
-                    <Input placeholder="পোষ্ট অফিসের নাম" {...field} />
+                    <Input placeholder={L.post_office_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -304,9 +344,9 @@ const AddressFields = ({
               name={`${fieldName}.post_office_en`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Post Office (in English)</FormLabel>
+                  <FormLabel>{L.post_office_en}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Post office name" {...field} />
+                    <Input placeholder={L.post_office_en_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -319,9 +359,9 @@ const AddressFields = ({
               name={`${fieldName}.village`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>গ্রাম (বাংলায়)</FormLabel>
+                  <FormLabel>{L.village}</FormLabel>
                   <FormControl>
-                    <Input placeholder="গ্রামের নাম" {...field} />
+                    <Input placeholder={L.village_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -332,9 +372,9 @@ const AddressFields = ({
               name={`${fieldName}.village_en`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Village (in English)</FormLabel>
+                  <FormLabel>{L.village_en}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Village name" {...field} />
+                    <Input placeholder={L.village_en_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -347,9 +387,9 @@ const AddressFields = ({
               name={`${fieldName}.house_name`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>বাড়ীর নাম (বাংলায়)</FormLabel>
+                  <FormLabel>{L.house_name}</FormLabel>
                   <FormControl>
-                    <Input placeholder="বাড়ীর নাম" {...field} />
+                    <Input placeholder={L.house_name_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -360,9 +400,9 @@ const AddressFields = ({
               name={`${fieldName}.house_name_en`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>House Name (in English)</FormLabel>
+                  <FormLabel>{L.house_name_en}</FormLabel>
                   <FormControl>
-                    <Input placeholder="House name" {...field} />
+                    <Input placeholder={L.house_name_en_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -375,9 +415,9 @@ const AddressFields = ({
               name={`${fieldName}.holding_no`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>হোল্ডিং নম্বর (বাংলায়)</FormLabel>
+                  <FormLabel>{L.holding_no}</FormLabel>
                   <FormControl>
-                    <Input placeholder="হোল্ডিং নম্বর" {...field} />
+                    <Input placeholder={L.holding_no_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -388,9 +428,9 @@ const AddressFields = ({
               name={`${fieldName}.holding_no_en`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Holding No. (in English)</FormLabel>
+                  <FormLabel>{L.holding_no_en}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Holding no." {...field} />
+                    <Input placeholder={L.holding_no_en_placeholder} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -414,9 +454,7 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
     defaultValues: {
       date: new Date().toISOString().split("T")[0],
       business_name: "",
-      business_name_en: "",
       business_type: "",
-      business_type_en: "",
       capital_amount: "",
       current_address: { country: "Bangladesh", division: "", district: "", upazila: "", union: "", ward: "", post_office: "", post_office_en: "", village: "", village_en: "", house_name: "", house_name_en: "", holding_no: "", holding_no_en: "" },
       photo: "",
@@ -466,11 +504,30 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
       reader.readAsDataURL(file);
     }
   };
+  
+  const businessAddressLabels = {
+    post_office: 'বাজারের নাম (বাংলায়)',
+    post_office_en: 'Bazar Name (in English)',
+    post_office_placeholder: 'বাজারের নাম',
+    post_office_en_placeholder: 'Bazar name',
+    village: 'মার্কেটের নাম (বাংলায়)',
+    village_en: 'Market Name (in English)',
+    village_placeholder: 'মার্কেটের নাম',
+    village_en_placeholder: 'Market name',
+    house_name: 'দোকানের নাম (বাংলায়)',
+    house_name_en: 'Shop Name (in English)',
+    house_name_placeholder: 'দোকানের নাম',
+    house_name_en_placeholder: 'Shop name',
+    holding_no: 'দোকান নম্বর (বাংলায়)',
+    holding_no_en: 'Shop No. (in English)',
+    holding_no_placeholder: 'দোকান নম্বর',
+    holding_no_en_placeholder: 'Shop no.',
+};
+
 
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
-        
         <div className="space-y-4 rounded-lg border p-6">
           <SectionTitle title="প্রোপ্রাইটরের পরিচিতি" />
           <FormField
@@ -532,20 +589,14 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
 
         <div className="space-y-4 rounded-lg border p-6">
             <SectionTitle title="ব্যবসার তথ্য" />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormField control={form.control} name="business_name" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার ব্যবসার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                <FormField control={form.control} name="business_name_en" render={({ field }) => ( <FormItem><FormLabel>Business Name (in English)</FormLabel><FormControl><Input placeholder="Enter your business name" {...field} /></FormControl><FormMessage /></FormItem> )} />
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormField control={form.control} name="business_type" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার ধরণ (বাংলায়)</FormLabel><FormControl><Input placeholder="যেমন: মুদি দোকান, ফার্মেসি" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                <FormField control={form.control} name="business_type_en" render={({ field }) => ( <FormItem><FormLabel>Business Type (in English)</FormLabel><FormControl><Input placeholder="e.g. Grocery, Pharmacy" {...field} /></FormControl><FormMessage /></FormItem> )} />
-            </div>
+            <FormField control={form.control} name="business_name" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার ব্যবসার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem> )} />
+            <FormField control={form.control} name="business_type" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার ধরণ (বাংলায়)</FormLabel><FormControl><Input placeholder="যেমন: মুদি দোকান, ফার্মেসি" {...field} /></FormControl><FormMessage /></FormItem> )} />
             <FormField control={form.control} name="capital_amount" render={({ field }) => ( <FormItem><FormLabel>মূলধনের পরিমাণ (টাকায়)</FormLabel><FormControl><Input type="number" placeholder="যেমন: ১০০০০০" {...field} /></FormControl><FormMessage /></FormItem> )} />
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">
           <SectionTitle title="ব্যবসায়িক ঠিকানা" />
-          <AddressFields form={form} fieldName="current_address" onAddressChange={onAddressChange} />
+          <AddressFields form={form} fieldName="current_address" onAddressChange={onAddressChange} labels={businessAddressLabels} />
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">

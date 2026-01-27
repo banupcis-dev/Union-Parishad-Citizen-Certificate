@@ -40,7 +40,7 @@ const InfoRow = ({ label, value }: { label: string; value?: string | null }) => 
     </div>
 );
 
-const AddressDetails = ({ title, address, isSameAs }: { title: string; address: z.infer<typeof AddressSchemaType>; isSameAs?: boolean | string }) => {
+const AddressDetails = ({ title, address, isSameAs, addressType = 'permanent' }: { title: string; address: z.infer<typeof AddressSchemaType>; isSameAs?: boolean | string, addressType?: 'business' | 'permanent' }) => {
   if (isSameAs) {
     return (
       <div className="mt-6">
@@ -51,6 +51,20 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address: 
   }
 
   const { union, upazila, district, division } = getBanglaNames(address);
+  
+  const getLabel = (type: 'post_office' | 'village' | 'house_name' | 'holding_no') => {
+    if (addressType === 'business') {
+        if (type === 'post_office') return 'বাজারের নাম / Bazar Name';
+        if (type === 'village') return 'মার্কেটের নাম / Market Name';
+        if (type === 'house_name') return 'দোকানের নাম / Shop Name';
+        if (type === 'holding_no') return 'দোকান নম্বর / Shop No.';
+    }
+    if (type === 'post_office') return 'পোষ্ট অফিস / Post Office';
+    if (type === 'village') return 'গ্রাম / Village';
+    if (type === 'house_name') return 'বাড়ীর নাম / House Name';
+    if (type === 'holding_no') return 'হোল্ডিং নং / Holding No.';
+    return '';
+  };
   
   return (
     <div className="mt-6">
@@ -63,10 +77,10 @@ const AddressDetails = ({ title, address, isSameAs }: { title: string; address: 
           <InfoRow label="দেশ / Country" value={`বাংলাদেশ / Bangladesh`} />
           <InfoRow label="বিভাগ / Division" value={`${division} / ${address.division}`} />
           <InfoRow label="ওয়ার্ড নং / Ward No." value={address.ward} />
-          <InfoRow label="পোষ্ট অফিস / Post Office" value={`${address.post_office} / ${address.post_office_en}`} />
-          <InfoRow label="গ্রাম / Village" value={`${address.village} / ${address.village_en}`} />
-          <InfoRow label="বাড়ীর নাম / House Name" value={`${address.house_name} / ${address.house_name_en}`} />
-          <InfoRow label="হোল্ডিং নং / Holding No." value={`${address.holding_no} / ${address.holding_no_en}`} />
+          <InfoRow label={getLabel('post_office')} value={`${address.post_office} / ${address.post_office_en}`} />
+          <InfoRow label={getLabel('village')} value={`${address.village} / ${address.village_en}`} />
+          <InfoRow label={getLabel('house_name')} value={`${address.house_name} / ${address.house_name_en}`} />
+          <InfoRow label={getLabel('holding_no')} value={`${address.holding_no} / ${address.holding_no_en}`} />
         </div>
       </div>
     </div>
@@ -106,7 +120,7 @@ export default function TradeLicenseApplicationPreview({ data }: PreviewProps) {
             <InfoRow label="ব্যবসার নাম" value={data.business_name} />
             <InfoRow label="ব্যবসার ধরণ" value={data.business_type} />
             <InfoRow label="মূলধনের পরিমাণ" value={`${data.capital_amount} টাকা`} />
-             <AddressDetails title="ব্যবসায়িক ঠিকানা" address={data.current_address} />
+             <AddressDetails title="ব্যবসায়িক ঠিকানা" address={data.current_address} addressType="business" />
         </div>
 
         <div className="grid grid-cols-12 gap-8 mt-6">
@@ -117,9 +131,6 @@ export default function TradeLicenseApplicationPreview({ data }: PreviewProps) {
                 <InfoRow label="জন্ম তারিখ" value={new Date(data.dob).toLocaleDateString('bn-BD')} />
                 <InfoRow label="জন্ম নিবন্ধন নম্বর" value={data.nid} />
                  <InfoRow label="লিঙ্গ" value={data.gender} />
-                <InfoRow label="বাসিন্দা" value={data.resident_type} />
-                <InfoRow label="পেশা" value={data.profession} />
-                <InfoRow label="শিক্ষাগত যোগ্যতা" value={data.education} />
             </div>
             <div className="col-span-3 flex justify-center items-start">
                  <Image
@@ -140,8 +151,7 @@ export default function TradeLicenseApplicationPreview({ data }: PreviewProps) {
         
          <div className="mt-6">
              <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">স্থায়ী ঠিকানা</h2>
-             <AddressDetails title="জন্মস্থান" address={data.birth_address} />
-             <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} isSameAs={data.is_permanent_same_as_birth} />
+             <AddressDetails title="স্থায়ী ঠিকানা" address={data.permanent_address} isSameAs={data.is_permanent_same_as_current} />
         </div>
 
         <div className="mt-12 space-y-2">
