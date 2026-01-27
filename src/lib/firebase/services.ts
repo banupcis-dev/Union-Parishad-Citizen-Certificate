@@ -71,8 +71,6 @@ export async function saveApplication(payload: ApplicationPayload): Promise<{ id
     return { id: newApplicationId };
 
   } catch (serverError: any) {
-    console.error("Application submission transaction failed: ", serverError);
-    
     const permissionError = new FirestorePermissionError({
       path: 'applications',
       operation: 'create',
@@ -139,17 +137,19 @@ export async function updateApplicationStatus(
   }
 }
 
-export function saveTransaction(payload: TransactionData) {
+export async function saveTransaction(payload: TransactionData) {
   const transactionCollectionRef = collection(db, 'transactions');
-  addDoc(transactionCollectionRef, payload)
-    .catch(async (serverError) => {
+  try {
+    await addDoc(transactionCollectionRef, payload)
+  } catch (serverError) {
       const permissionError = new FirestorePermissionError({
         path: transactionCollectionRef.path,
         operation: 'create',
         requestResourceData: payload,
       });
       errorEmitter.emit('permission-error', permissionError);
-    });
+      throw serverError;
+  }
 }
 
 // Collection Read Operations

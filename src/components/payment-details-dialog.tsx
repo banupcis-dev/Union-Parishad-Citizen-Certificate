@@ -88,7 +88,7 @@ export default function PaymentDetailsDialog({
     }
   }, []);
 
-  const handlePaymentAndPrint = () => {
+  const handlePaymentAndPrint = async () => {
     if (!applicationData) return;
     
     const transactionData: TransactionData = {
@@ -100,16 +100,24 @@ export default function PaymentDetailsDialog({
       unionInfo: unionInfo
     };
 
-    saveTransaction(transactionData);
-    onFeePaid();
-    toast({
-        title: "ফি সফলভাবে জমা হয়েছে",
-        description: "লেনদেনটি সফলভাবে ডেটাবেজে সংরক্ষণ করা হয়েছে।",
-    });
-    setTimeout(() => {
-        window.print();
-    }, 100);
-    setIsOpen(false);
+    try {
+        await saveTransaction(transactionData);
+        onFeePaid();
+        toast({
+            title: "ফি সফলভাবে জমা হয়েছে",
+            description: "লেনদেনটি সফলভাবে ডেটাবেজে সংরক্ষণ করা হয়েছে।",
+        });
+        setTimeout(() => {
+            window.print();
+        }, 100);
+        setIsOpen(false);
+    } catch (error) {
+        toast({
+            variant: "destructive",
+            title: "ফি প্রদান ব্যর্থ হয়েছে",
+            description: "লেনদেনটি সংরক্ষণ করা সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+        });
+    }
   };
   
   if (!applicationData || !applicationData.formData) {
