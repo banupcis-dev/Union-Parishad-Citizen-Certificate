@@ -117,8 +117,8 @@ export default function TradeLicenseApplicationPreview({ data }: PreviewProps) {
         
         <div className="space-y-2">
             <h2 className="text-xl font-bold text-primary border-b-2 border-primary/30 pb-2 mb-4">ব্যবসার তথ্য</h2>
-            <InfoRow label="ব্যবসার নাম" value={data.business_name} />
-            <InfoRow label="ব্যবসার ধরণ" value={data.business_type} />
+            <InfoRow label="ব্যবসার নাম" value={`${data.business_name} / ${data.business_name_en}`} />
+            <InfoRow label="ব্যবসার ধরণ" value={`${data.business_type} / ${data.business_type_en}`} />
             <InfoRow label="মূলধনের পরিমাণ" value={`${data.capital_amount} টাকা`} />
              <AddressDetails title="ব্যবসায়িক ঠিকানা" address={data.current_address} addressType="business" />
         </div>
