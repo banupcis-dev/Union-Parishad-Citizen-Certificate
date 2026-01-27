@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useForm, type FieldError } from "react-hook-form";
@@ -473,22 +472,6 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-8">
         
         <div className="space-y-4 rounded-lg border p-6">
-            <SectionTitle title="ব্যবসার তথ্য" />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormField control={form.control} name="business_name" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার ব্যবসার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                <FormField control={form.control} name="business_name_en" render={({ field }) => ( <FormItem><FormLabel>Business Name (in English)</FormLabel><FormControl><Input placeholder="Enter your business name" {...field} /></FormControl><FormMessage /></FormItem> )} />
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <FormField control={form.control} name="business_type" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার ধরণ (বাংলায়)</FormLabel><FormControl><Input placeholder="যেমন: মুদি দোকান, ফার্মেসি" {...field} /></FormControl><FormMessage /></FormItem> )} />
-                <FormField control={form.control} name="business_type_en" render={({ field }) => ( <FormItem><FormLabel>Business Type (in English)</FormLabel><FormControl><Input placeholder="e.g. Grocery, Pharmacy" {...field} /></FormControl><FormMessage /></FormItem> )} />
-            </div>
-            <FormField control={form.control} name="capital_amount" render={({ field }) => ( <FormItem><FormLabel>মূলধনের পরিমাণ (টাকায়)</FormLabel><FormControl><Input type="number" placeholder="যেমন: ১০০০০০" {...field} /></FormControl><FormMessage /></FormItem> )} />
-             <Separator className="my-4" />
-            <h3 className="font-headline text-lg font-medium text-primary">ব্যবসায়িক ঠিকানা</h3>
-            <AddressFields form={form} fieldName="current_address" onAddressChange={onAddressChange} />
-        </div>
-
-        <div className="space-y-4 rounded-lg border p-6">
           <SectionTitle title="প্রোপ্রাইটরের পরিচিতি" />
           <FormField
               control={form.control}
@@ -545,6 +528,24 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
               <FormField control={form.control} name="mother_name_bn" render={({ field }) => (<FormItem><FormLabel>মাতার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার মাতার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem>)} />
               <FormField control={form.control} name="mother_name_en" render={({ field }) => (<FormItem><FormLabel>Mother's Name (in English)</FormLabel><FormControl><Input placeholder="Mother's full name" {...field} /></FormControl><FormMessage /></FormItem>)} />
           </div>
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+            <SectionTitle title="ব্যবসার তথ্য" />
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <FormField control={form.control} name="business_name" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার নাম (বাংলায়)</FormLabel><FormControl><Input placeholder="আপনার ব্যবসার নাম লিখুন" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                <FormField control={form.control} name="business_name_en" render={({ field }) => ( <FormItem><FormLabel>Business Name (in English)</FormLabel><FormControl><Input placeholder="Enter your business name" {...field} /></FormControl><FormMessage /></FormItem> )} />
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <FormField control={form.control} name="business_type" render={({ field }) => ( <FormItem><FormLabel>ব্যবসার ধরণ (বাংলায়)</FormLabel><FormControl><Input placeholder="যেমন: মুদি দোকান, ফার্মেসি" {...field} /></FormControl><FormMessage /></FormItem> )} />
+                <FormField control={form.control} name="business_type_en" render={({ field }) => ( <FormItem><FormLabel>Business Type (in English)</FormLabel><FormControl><Input placeholder="e.g. Grocery, Pharmacy" {...field} /></FormControl><FormMessage /></FormItem> )} />
+            </div>
+            <FormField control={form.control} name="capital_amount" render={({ field }) => ( <FormItem><FormLabel>মূলধনের পরিমাণ (টাকায়)</FormLabel><FormControl><Input type="number" placeholder="যেমন: ১০০০০০" {...field} /></FormControl><FormMessage /></FormItem> )} />
+        </div>
+
+        <div className="space-y-4 rounded-lg border p-6">
+          <SectionTitle title="ব্যবসায়িক ঠিকানা" />
+          <AddressFields form={form} fieldName="current_address" onAddressChange={onAddressChange} />
         </div>
 
         <div className="space-y-4 rounded-lg border p-6">
@@ -610,5 +611,3 @@ export default function TradeLicenseForm({ onSubmit, onAddressChange }: TradeLic
     </Form>
   );
 }
-
-    
