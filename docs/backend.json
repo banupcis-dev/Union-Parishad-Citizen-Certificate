@@ -77,20 +77,6 @@
                 "paymentMethod",
                 "transactionDate"
             ]
-        },
-        "Counter": {
-            "title": "Counter",
-            "description": "Stores a single numeric value for incrementing.",
-            "type": "object",
-            "properties": {
-                "value": {
-                    "type": "number",
-                    "description": "The current value of the counter."
-                }
-            },
-            "required": [
-                "value"
-            ]
         }
     },
     "auth": {
@@ -108,12 +94,6 @@
                 "$ref": "#/entities/Transaction"
             },
             "description": "Stores all payment transactions for applications."
-        },
-        "/counters/{counterId}": {
-            "schema": {
-                "$ref": "#/entities/Counter"
-            },
-            "description": "Stores various counters for the application, e.g., for CCN generation."
         }
     }
 }

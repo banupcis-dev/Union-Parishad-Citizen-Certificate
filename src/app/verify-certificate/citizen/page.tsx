@@ -16,7 +16,7 @@ import Link from 'next/link';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 const verificationSchema = z.object({
-  certificateNumber: z.string().length(17, 'সিসিএন অবশ্যই ১৭ সংখ্যার হতে হবে'),
+  certificateNumber: z.string().min(10, 'সিসিএন নম্বরটি সঠিক নয়'),
   dob: z.string().min(1, 'জন্ম তারিখ আবশ্যক'),
 });
 
