@@ -1,11 +1,25 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow read and write access to all documents
-    // for debugging purposes. This is insecure for production.
-    match /{document=**} {
-      allow read, write: if true;
+
+    // applications collection
+    match /applications/{applicationId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+    // counters collection (write needed for counter update)
+    match /counters/{counterId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // transactions collection
+    match /transactions/{transactionId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
     }
   }
 }
