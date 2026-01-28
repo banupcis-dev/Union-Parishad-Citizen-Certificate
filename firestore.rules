@@ -2,20 +2,19 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow all users to read and write to the applications collection for now.
-    // This should be secured later.
+
     match /applications/{applicationId} {
-      allow read, write: if true;
+      allow read, create, update: if true;
+      allow delete: if false;
     }
 
-    // Allow all users to read and write to the transactions collection for now.
     match /transactions/{transactionId} {
-      allow read, write: if true;
+      allow create: if true;
+      allow read, update, delete: if false;
     }
     
-    // Allow all users to read and write to the counters collection.
     match /counters/{counterId} {
-        allow read, write: if true;
+      allow read, write: if true;
     }
   }
 }
