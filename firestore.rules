@@ -2,12 +2,20 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // applications collection
     match /applications/{applicationId} {
       allow read: if true;
       allow create: if true;
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
     }
 
+    // counters collection (VERY IMPORTANT)
+    match /counters/{counterId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // transactions collection
     match /transactions/{transactionId} {
       allow read: if true;
       allow create: if true;
