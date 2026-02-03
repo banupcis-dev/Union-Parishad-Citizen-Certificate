@@ -265,3 +265,19 @@ export async function getTransactions(): Promise<(TransactionData & { id: string
         throw serverError;
    }
 }
+
+export async function isFeePaidForApplication(applicationId: string): Promise<boolean> {
+  const collRef = collection(db, "transactions");
+  const q = query(collRef, where("applicationId", "==", applicationId), limit(1));
+  try {
+    const querySnapshot = await getDocs(q);
+    return !querySnapshot.empty;
+  } catch (serverError: any) {
+    const permissionError = new FirestorePermissionError({
+      path: collRef.path,
+      operation: 'list',
+    });
+    errorEmitter.emit('permission-error', permissionError);
+    throw serverError;
+  }
+}

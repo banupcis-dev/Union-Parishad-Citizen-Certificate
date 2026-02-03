@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { getApplicationById, updateApplicationStatus } from "@/lib/firebase/services";
+import { getApplicationById, updateApplicationStatus, isFeePaidForApplication } from "@/lib/firebase/services";
 import type { ApplicationData } from "@/lib/types";
 import CitizenInfoApplicationPreview from "@/components/citizen-info-application-preview";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -36,6 +36,8 @@ export default function CitizenApplicationDetailPage() {
           const appData = await getApplicationById(id);
           if (appData) {
             setApplication(appData);
+            const feePaid = await isFeePaidForApplication(id);
+            setIsFeePaid(feePaid);
           } else {
             setError("আবেদনপত্রটি খুঁজে পাওয়া যায়নি।");
           }
@@ -48,15 +50,21 @@ export default function CitizenApplicationDetailPage() {
           setLoading(false);
         }
       };
+      
       fetchApplication();
+
+      const handleUpdate = () => fetchApplication();
+      errorEmitter.on('application-updated', handleUpdate);
+
+      return () => {
+        errorEmitter.off('application-updated', handleUpdate);
+      };
     }
   }, [id]);
 
   const handleStatusUpdate = async (status: "Approved" | "Rejected") => {
     try {
         await updateApplicationStatus(id, status);
-        setApplication(prev => prev ? { ...prev, status: status } : null);
-        errorEmitter.emit('application-updated');
         toast({
         title: "অবস্থা হালনাগাদ হয়েছে",
         description: `আবেদনপত্রটি সফলভাবে ${status === 'Approved' ? 'অনুমোদিত' : 'প্রত্যাখ্যাত'} হয়েছে।`,
