@@ -9,14 +9,15 @@ service cloud.firestore {
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
     }
 
-    // transactions collection
-    match /transactions/{transactionId} {
-      allow read, create: if true;
+    // counters collection (VERY IMPORTANT)
+    match /counters/{counterId} {
+      allow read: if true;
+      allow write: if true;
     }
 
-    // Allow all other collections for development
-    match /{document=**} {
-      allow read, write: if true;
+    // transactions collection
+    match /transactions/{transactionId} {
+      allow list, read, create: if true;
     }
   }
 }
