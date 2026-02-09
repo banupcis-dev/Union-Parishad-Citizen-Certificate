@@ -236,7 +236,7 @@ export default function DashboardLayout({
                                 <Link href="/heir-certificate">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
                                 <Link href="#">ওয়ারিশ সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
                                 <Link href="#">ওয়ারিশ সনদের সংশোধনের জন্য আবেদন করুন</Link>
-                                <Link href="#">ওয়ারিশ সনদের আবেদনসমূহ</Link>
+                                <Link href="/dashboard/heir-applications">ওয়ারিশ সনদের আবেদনসমূহ</Link>
                                 <Link href="#">ওয়ারিশ সনদ পূর্নমুদ্রনের আবেদনসমূহ</Link>
                                 <Link href="#">ওয়ারিশ সনদের সংশোধনের আবেদনসমূহ</Link>
                            </CollapsibleContent>

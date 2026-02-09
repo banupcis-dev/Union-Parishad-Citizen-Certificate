@@ -1,0 +1,52 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { getHeirApplications } from "@/lib/firebase/services";
+import type { ApplicationData } from "@/lib/types";
+import { DataTable } from "@/components/data-table";
+import { columns } from "./columns";
+import { errorEmitter } from "@/lib/firebase/error-emitter";
+
+export default function HeirApplicationsPage() {
+  const [data, setData] = useState<ApplicationData[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchData() {
+      setLoading(true);
+      try {
+        const applications = await getHeirApplications();
+        setData(applications);
+      } catch(err) {
+        console.error("Failed to fetch heir applications", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
+
+    const handleUpdate = () => fetchData();
+    errorEmitter.on('application-updated', handleUpdate);
+
+    return () => {
+      errorEmitter.off('application-updated', handleUpdate);
+    };
+  }, []);
+
+  if (loading) {
+    return <p>আবেদনপত্র লোড হচ্ছে...</p>;
+  }
+
+  return (
+    <div className="mx-auto max-w-7xl">
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="font-headline text-3xl font-bold text-primary">
+              ওয়ারিশ সনদের আবেদনসমূহ
+          </h1>
+        </div>
+        <DataTable columns={columns} data={data} />
+      </div>
+  );
+}

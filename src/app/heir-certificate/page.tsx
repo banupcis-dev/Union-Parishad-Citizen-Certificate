@@ -4,10 +4,11 @@
 import HeirCertificateForm from "@/components/heir-certificate-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import type { z } from "zod";
+import { z } from "zod";
 import { HeirCertificateSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
 import { AddressInfo } from "@/lib/types";
+import { saveApplication } from "@/lib/firebase/services";
 
 type ApplicationFormValues = z.infer<typeof HeirCertificateSchema>;
 
@@ -20,38 +21,45 @@ export default function HeirCertificatePage() {
   const handleSubmit = async (data: ApplicationFormValues) => {
     setIsSubmitting(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const validatedData = HeirCertificateSchema.parse(data);
       
-      const randomNumber = Math.floor(100000 + Math.random() * 900000).toString();
-      const application_id = randomNumber;
+      const savedData = await saveApplication({
+        formData: validatedData,
+        certificate_type: "ওয়ারিশ সনদ",
+        applicant_name_bn: validatedData.applicant_name_bn,
+      });
 
-      const dataWithId = { ...data, application_id };
+      const id = savedData.id;
+      const dataWithId = { ...validatedData, application_id: id };
 
-      console.log("Form Data:", dataWithId);
-
-      // Save data to sessionStorage for preview
       sessionStorage.setItem('heirCertificateData', JSON.stringify(dataWithId));
 
-      // Save union info to localStorage for dashboard
       if (unionInfo) {
         localStorage.setItem('selectedUnion', JSON.stringify(unionInfo));
       }
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: `আপনার আবেদন আইডি: ${application_id}`,
+        description: `আপনার আবেদন আইডি: ${id}`,
       });
 
       router.push(`/heir-certificate/application-preview`);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Submission error:", error);
-      toast({
-        variant: "destructive",
-        title: "একটি সমস্যা হয়েছে",
-        description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-      });
+      if (error instanceof z.ZodError) {
+        toast({
+          variant: "destructive",
+          title: "ফরমের তথ্য সঠিক নয়",
+          description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "একটি সমস্যা হয়েছে",
+          description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+        });
+      }
     } finally {
       setIsSubmitting(false);
     }

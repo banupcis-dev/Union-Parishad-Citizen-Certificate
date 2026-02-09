@@ -213,6 +213,47 @@ export async function getCitizenApplications(): Promise<ApplicationData[]> {
   }
 }
 
+export async function getHeirApplications(): Promise<ApplicationData[]> {
+  const collRef = collection(db, "applications");
+  const q = query(
+    collRef,
+    where("certificate_type", "==", "ওয়ারিশ সনদ")
+  );
+  try {
+    const querySnapshot = await getDocs(q);
+    const apps = querySnapshot.docs.map(doc => {
+      const data = doc.data();
+      const formDataWithId = {
+        ...data.formData,
+        application_id: doc.id,
+      };
+      return {
+        id: doc.id,
+        ...data,
+        formData: formDataWithId,
+        submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
+      } as unknown as ApplicationData;
+    });
+
+    apps.sort((a, b) => new Date(b.submissionDate).getTime() - new Date(a.submissionDate).getTime());
+
+    const formattedApps = apps.map(app => ({
+        ...app,
+        submissionDate: new Date(app.submissionDate).toLocaleDateString('bn-BD'),
+    }));
+
+    return formattedApps;
+  } catch (serverError: any) {
+     const permissionError = new FirestorePermissionError({
+      path: collRef.path,
+      operation: 'list',
+    });
+    errorEmitter.emit('permission-error', permissionError);
+    throw serverError;
+  }
+}
+
+
 export async function getRecentApplications(): Promise<ApplicationData[]> {
     const collRef = collection(db, "applications");
     const q = query(collRef, orderBy("submissionDate", "desc"), limit(10));
@@ -226,6 +267,7 @@ export async function getRecentApplications(): Promise<ApplicationData[]> {
             certificate_type: data.certificate_type,
             submissionDate: data.submissionDate?.toDate().toLocaleDateString('bn-BD') || 'N/A',
             status: data.status,
+            formData: data.formData,
           } as ApplicationData;
         });
         return apps;
