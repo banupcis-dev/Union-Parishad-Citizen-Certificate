@@ -14,8 +14,13 @@ import { Badge } from "@/components/ui/badge";
 import { getRecentApplications } from "@/lib/firebase/services";
 import type { ApplicationData } from "@/lib/types";
 import { errorEmitter } from "@/lib/firebase/error-emitter";
+import { Skeleton } from "./ui/skeleton";
 
-export default function RecentApplications() {
+interface RecentApplicationsProps {
+    certificateType?: string;
+}
+
+export default function RecentApplications({ certificateType }: RecentApplicationsProps) {
   const [applications, setApplications] = useState<ApplicationData[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -23,7 +28,7 @@ export default function RecentApplications() {
     const fetchApplications = async () => {
       setLoading(true);
       try {
-        const apps = await getRecentApplications();
+        const apps = await getRecentApplications(certificateType);
         setApplications(apps);
       } catch (error) {
         console.error("Error fetching applications: ", error);
@@ -41,7 +46,7 @@ export default function RecentApplications() {
       errorEmitter.off('application-updated', handleUpdate);
     };
 
-  }, []);
+  }, [certificateType]);
 
   const getStatusVariant = (status: string) => {
     switch (status) {
@@ -70,7 +75,18 @@ export default function RecentApplications() {
   };
 
   if (loading) {
-    return <p>লোড হচ্ছে...</p>;
+    return (
+        <div className="w-full space-y-2">
+            {[...Array(5)].map((_, i) => (
+                <div key={i} className="flex items-center justify-between p-2 space-x-4">
+                    <Skeleton className="h-5 w-1/4" />
+                    <Skeleton className="h-5 w-1/4" />
+                    <Skeleton className="h-5 w-1/4" />
+                    <Skeleton className="h-5 w-1/4" />
+                </div>
+            ))}
+        </div>
+    );
   }
 
   return (
@@ -78,7 +94,6 @@ export default function RecentApplications() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>আবেদন আইডি</TableHead>
             <TableHead>আবেদনকারীর নাম</TableHead>
             <TableHead>সনদের ধরন</TableHead>
             <TableHead>জমাদানের তারিখ</TableHead>
@@ -88,8 +103,7 @@ export default function RecentApplications() {
         <TableBody>
           {applications.map((app) => (
             <TableRow key={app.id}>
-              <TableCell className="font-medium">{app.id.substring(0, 8)}...</TableCell>
-              <TableCell>{app.applicant_name_bn}</TableCell>
+              <TableCell className="font-medium">{app.applicant_name_bn}</TableCell>
               <TableCell>{app.certificate_type}</TableCell>
               <TableCell>{app.submissionDate}</TableCell>
               <TableCell className="text-right">

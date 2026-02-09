@@ -17,7 +17,7 @@ import {
   Timestamp,
 } from 'firebase/firestore';
 import { firebaseApp } from './config';
-import type { ApplicationData, TransactionData } from '@/lib/types';
+import type { ApplicationData, Status, TransactionData } from '@/lib/types';
 import { errorEmitter } from '@/lib/firebase/error-emitter';
 import { FirestorePermissionError, type SecurityRuleContext } from '@/lib/firebase/errors';
 
@@ -131,6 +131,80 @@ export async function saveTransaction(payload: TransactionData) {
       errorEmitter.emit('permission-error', permissionError);
       throw serverError;
   }
+}
+
+export async function getApplicationStats(certificateType?: string) {
+    const collRef = collection(db, "applications");
+    
+    let q = query(collRef);
+    if (certificateType) {
+        q = query(collRef, where("certificate_type", "==", certificateType));
+    }
+
+    try {
+        const querySnapshot = await getDocs(q);
+        const applications = querySnapshot.docs.map(doc => doc.data() as { status: Status });
+
+        const total = applications.length;
+        const approved = applications.filter(app => app.status === 'Approved').length;
+        const pending = applications.filter(app => app.status === 'Pending').length;
+        const rejected = applications.filter(app => app.status === 'Rejected').length;
+
+        return { total, approved, pending, rejected };
+    } catch (serverError: any) {
+        const permissionError = new FirestorePermissionError({
+            path: collRef.path,
+            operation: 'list',
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        throw serverError;
+    }
+}
+
+export async function getMonthlyApplicationCounts(certificateType?: string) {
+    const collRef = collection(db, "applications");
+    let q = query(collRef);
+    if (certificateType) {
+        q = query(collRef, where("certificate_type", "==", certificateType));
+    }
+    
+    const monthNames = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+    const monthlyCounts: { [key: string]: number } = {};
+    
+    const today = new Date();
+    for (let i = 5; i >= 0; i--) {
+        const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+        const monthName = monthNames[d.getMonth()];
+        monthlyCounts[monthName] = 0;
+    }
+    
+    try {
+        const querySnapshot = await getDocs(q);
+        querySnapshot.forEach(doc => {
+            const data = doc.data();
+            if (data.submissionDate && data.submissionDate.toDate) {
+                const submissionDate = data.submissionDate.toDate();
+                const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 5, 1);
+                sixMonthsAgo.setHours(0, 0, 0, 0);
+
+                if (submissionDate >= sixMonthsAgo) {
+                    const monthName = monthNames[submissionDate.getMonth()];
+                    if (monthlyCounts.hasOwnProperty(monthName)) {
+                        monthlyCounts[monthName]++;
+                    }
+                }
+            }
+        });
+
+        return Object.entries(monthlyCounts).map(([name, total]) => ({ name, total }));
+    } catch (serverError: any) {
+        const permissionError = new FirestorePermissionError({
+            path: collRef.path,
+            operation: 'list',
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        throw serverError;
+    }
 }
 
 // Collection Read Operations
@@ -253,10 +327,15 @@ export async function getHeirApplications(): Promise<ApplicationData[]> {
   }
 }
 
-
-export async function getRecentApplications(): Promise<ApplicationData[]> {
+export async function getRecentApplications(certificateType?: string): Promise<ApplicationData[]> {
     const collRef = collection(db, "applications");
-    const q = query(collRef, orderBy("submissionDate", "desc"), limit(10));
+    let q;
+    if (certificateType) {
+        q = query(collRef, where("certificate_type", "==", certificateType), orderBy("submissionDate", "desc"), limit(10));
+    } else {
+        q = query(collRef, orderBy("submissionDate", "desc"), limit(10));
+    }
+    
     try {
         const querySnapshot = await getDocs(q);
         const apps = querySnapshot.docs.map(doc => {

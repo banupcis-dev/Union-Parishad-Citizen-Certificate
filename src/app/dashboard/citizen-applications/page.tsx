@@ -10,6 +10,11 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Book } from "lucide-react";
 import { errorEmitter } from "@/lib/firebase/error-emitter";
+import DashboardStats from "@/components/dashboard-stats";
+import ApplicationChart from "@/components/application-chart";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
+const CERTIFICATE_TYPE = "নাগরিক সনদ";
 
 export default function CitizenApplicationsPage() {
   const [data, setData] = useState<ApplicationData[]>([]);
@@ -38,15 +43,11 @@ export default function CitizenApplicationsPage() {
     };
   }, []);
 
-  if (loading) {
-    return <p>আবেদনপত্র লোড হচ্ছে...</p>;
-  }
-
   return (
-    <div className="mx-auto max-w-7xl">
-        <div className="flex items-center justify-between mb-8">
+    <div className="mx-auto max-w-7xl space-y-8">
+        <div className="flex items-center justify-between">
           <h1 className="font-headline text-3xl font-bold text-primary">
-              নাগরিক সনদের আবেদনসমূহ
+              নাগরিক সনদ ড্যাশবোর্ড
           </h1>
           <Button asChild>
             <Link href="/citizen-certificate-book">
@@ -55,7 +56,32 @@ export default function CitizenApplicationsPage() {
             </Link>
           </Button>
         </div>
-        <DataTable columns={columns} data={data} />
+        
+        <div className="cards">
+            <DashboardStats certificateType={CERTIFICATE_TYPE} />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+             <Card className="lg:col-span-2">
+                <CardHeader>
+                    <CardTitle>আবেদনপত্রের তালিকা</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {loading ? <p>আবেদনপত্র লোড হচ্ছে...</p> : <DataTable columns={columns} data={data} />}
+                </CardContent>
+            </Card>
+             <Card>
+                <CardHeader>
+                    <CardTitle>মাসিক আবেদনের হার</CardTitle>
+                    <CardDescription>
+                    গত ৬ মাসের আবেদনপত্রের পরিসংখ্যান।
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <ApplicationChart certificateType={CERTIFICATE_TYPE} />
+                </CardContent>
+            </Card>
+        </div>
       </div>
   );
 }
