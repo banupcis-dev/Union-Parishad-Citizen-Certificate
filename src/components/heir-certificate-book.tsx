@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -10,6 +9,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Skeleton } from "./ui/skeleton";
 import type { z } from "zod";
 import { HeirCertificateSchema } from "@/lib/schema";
+import { errorEmitter } from "@/lib/firebase/error-emitter";
 
 
 const ITEMS_PER_PAGE = 10;
@@ -38,6 +38,13 @@ export default function HeirCertificateBook() {
       }
     }
     fetchData();
+
+    const handleUpdate = () => fetchData();
+    errorEmitter.on('application-updated', handleUpdate);
+
+    return () => {
+      errorEmitter.off('application-updated', handleUpdate);
+    };
   }, []);
 
   const flattenedData = data.flatMap(app => {

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,6 +6,7 @@ import type { ApplicationData } from "@/lib/types";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { errorEmitter } from "@/lib/firebase/error-emitter";
 
 const ITEMS_PER_PAGE = 10;
 const TOTAL_PAGES = 200;
@@ -35,6 +35,13 @@ export default function CitizenCertificateBook() {
       }
     }
     fetchData();
+
+    const handleUpdate = () => fetchData();
+    errorEmitter.on('application-updated', handleUpdate);
+
+    return () => {
+      errorEmitter.off('application-updated', handleUpdate);
+    };
   }, []);
 
   const totalItems = data.length;
