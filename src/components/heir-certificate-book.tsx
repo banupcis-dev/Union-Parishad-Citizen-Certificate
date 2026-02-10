@@ -3,11 +3,14 @@
 
 import { useEffect, useState } from "react";
 import { getApprovedHeirApplications } from "@/lib/firebase/services";
-import type { ApplicationData } from "@/lib/types";
+import type { ApplicationData, Heir } from "@/lib/types";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Skeleton } from "./ui/skeleton";
+import type { z } from "zod";
+import { HeirCertificateSchema } from "@/lib/schema";
+
 
 const ITEMS_PER_PAGE = 10;
 const TOTAL_PAGES = 200;
@@ -37,12 +40,27 @@ export default function HeirCertificateBook() {
     fetchData();
   }, []);
 
-  const totalItems = data.length;
+  const flattenedData = data.flatMap(app => {
+    const formData = app.formData as z.infer<typeof HeirCertificateSchema>;
+    if (!formData || !Array.isArray(formData.heirs)) {
+        return [];
+    }
+    return formData.heirs.map((heir: Heir) => ({
+      appId: app.id,
+      submissionDate: app.submissionDate,
+      deceasedName: formData.deceased_name_bn,
+      deceasedFather: formData.deceased_father_name_bn,
+      deceasedVillage: formData.deceased_permanent_address.village,
+      heir: heir
+    }));
+  });
+
+  const totalItems = flattenedData.length;
   const totalPages = Math.min(TOTAL_PAGES, Math.ceil(totalItems / ITEMS_PER_PAGE));
   
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
-  const currentData = data.slice(startIndex, endIndex);
+  const currentData = flattenedData.slice(startIndex, endIndex);
 
   const handlePageChange = (page: number) => {
     if (page >= 1 && page <= totalPages) {
@@ -57,13 +75,13 @@ export default function HeirCertificateBook() {
                 <Table className="min-w-full divide-y divide-gray-200">
                     <TableHeader>
                         <TableRow>
-                            {[...Array(6)].map((_, i) => <TableHead key={i}><Skeleton className="h-5 w-full" /></TableHead>)}
+                            {[...Array(11)].map((_, i) => <TableHead key={i}><Skeleton className="h-5 w-full" /></TableHead>)}
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {[...Array(ITEMS_PER_PAGE)].map((_, i) => (
                             <TableRow key={`skl-${i}`}>
-                                {[...Array(6)].map((_, j) => <TableCell key={j}><Skeleton className="h-5 w-full" /></TableCell>)}
+                                {[...Array(11)].map((_, j) => <TableCell key={j}><Skeleton className="h-5 w-full" /></TableCell>)}
                             </TableRow>
                         ))}
                     </TableBody>
@@ -95,22 +113,37 @@ export default function HeirCertificateBook() {
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">মৃত ব্যক্তির নাম</TableHead>
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">পিতার নাম</TableHead>
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">গ্রাম</TableHead>
+              <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">ওয়ারিশের ক্রমিক নং</TableHead>
+              <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">ওয়ারিশের নাম</TableHead>
+              <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">সম্পর্ক</TableHead>
+              <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">জন্ম তারিখ</TableHead>
+              <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">বর্তমান অবস্থা</TableHead>
               <TableHead className="px-2 py-3 text-left text-xs font-medium uppercase tracking-wider">মন্তব্য</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody className="divide-y divide-gray-200 bg-white">
-            {currentData.map((app) => (
-              <TableRow key={app.id}>
-                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.submissionDate}</TableCell>
-                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.id}</TableCell>
-                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.formData.deceased_name_bn}</TableCell>
-                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.formData.deceased_father_name_bn}</TableCell>
-                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{app.formData.deceased_permanent_address.village}</TableCell>
-                <TableCell className="px-2 py-4 whitespace-nowrap text-sm"></TableCell>
+            {currentData.map((item) => (
+              <TableRow key={`${item.appId}-${item.heir.serial_no}`}>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.submissionDate}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.appId}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.deceasedName}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.deceasedFather}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.deceasedVillage}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.heir.serial_no}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.heir.name}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.heir.relation}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{new Date(item.heir.dob).toLocaleDateString('bn-BD')}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.heir.status}</TableCell>
+                <TableCell className="px-2 py-4 whitespace-nowrap text-sm">{item.heir.comment || ''}</TableCell>
               </TableRow>
             ))}
              {Array.from({ length: Math.max(0, ITEMS_PER_PAGE - currentData.length) }).map((_, index) => (
                 <TableRow key={`placeholder-${index}`} className="h-[65px]">
+                    <TableCell className="px-2 py-4">&nbsp;</TableCell>
+                    <TableCell className="px-2 py-4">&nbsp;</TableCell>
+                    <TableCell className="px-2 py-4">&nbsp;</TableCell>
+                    <TableCell className="px-2 py-4">&nbsp;</TableCell>
+                    <TableCell className="px-2 py-4">&nbsp;</TableCell>
                     <TableCell className="px-2 py-4">&nbsp;</TableCell>
                     <TableCell className="px-2 py-4">&nbsp;</TableCell>
                     <TableCell className="px-2 py-4">&nbsp;</TableCell>
