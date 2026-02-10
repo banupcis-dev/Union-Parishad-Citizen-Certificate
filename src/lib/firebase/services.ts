@@ -247,6 +247,45 @@ export async function getApprovedApplications(): Promise<ApplicationData[]> {
   }
 }
 
+export async function getApprovedHeirApplications(): Promise<ApplicationData[]> {
+  const collRef = collection(db, "applications");
+  const q = query(
+    collRef,
+    where("certificate_type", "==", "ওয়ারিশ সনদ"),
+    where("status", "==", "Approved"),
+    orderBy("submissionDate", "desc")
+  );
+
+  try {
+    const querySnapshot = await getDocs(q);
+    const apps = querySnapshot.docs.map(doc => {
+      const data = doc.data();
+      const formDataWithId = {
+        ...data.formData,
+        application_id: doc.id,
+      };
+      return {
+        id: doc.id,
+        ...data,
+        formData: formDataWithId,
+        submissionDate: (data.submissionDate as Timestamp)?.toDate() || new Date(),
+      } as unknown as ApplicationData;
+    });
+
+    return apps.map(app => ({
+      ...app,
+      submissionDate: new Date(app.submissionDate).toLocaleDateString('bn-BD'),
+    }));
+  } catch (serverError: any) {
+    const permissionError = new FirestorePermissionError({
+      path: collRef.path,
+      operation: 'list',
+    });
+    errorEmitter.emit('permission-error', permissionError);
+    throw serverError;
+  }
+}
+
 export async function getCitizenApplications(): Promise<ApplicationData[]> {
   const collRef = collection(db, "applications");
   const q = query(

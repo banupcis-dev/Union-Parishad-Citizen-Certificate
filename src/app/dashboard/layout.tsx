@@ -233,6 +233,7 @@ export default function DashboardLayout({
                                 </div>
                            </CollapsibleTrigger>
                            <CollapsibleContent className="submenu-content">
+                                <Link href="/heir-certificate-book">ওয়ারিশ সনদের বই</Link>
                                 <Link href="/heir-certificate">ওয়ারিশ সনদের জন্য আবেদন করুন</Link>
                                 <Link href="#">ওয়ারিশ সনদের পূর্নমূদ্রনের জন্য আবেদন করুন</Link>
                                 <Link href="#">ওয়ারিশ সনদের সংশোধনের জন্য আবেদন করুন</Link>

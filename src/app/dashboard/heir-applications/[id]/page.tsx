@@ -89,7 +89,11 @@ export default function HeirApplicationDetailPage() {
 
   const handlePrintCertificate = () => {
     if (application?.formData) {
-      sessionStorage.setItem('heirCertificateData', JSON.stringify(application.formData));
+       const dataToStore = {
+        ...application.formData,
+        application_id: application.id,
+      };
+      sessionStorage.setItem('heirCertificateData', JSON.stringify(dataToStore));
       router.push('/heir-certificate/preview');
     }
   };
