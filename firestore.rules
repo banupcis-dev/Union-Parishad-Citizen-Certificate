@@ -1,7 +1,21 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
+    // Explicitly allow read (get, list) and write (create, update, delete) 
+    // operations on the 'applications' collection for development purposes.
+    match /applications/{applicationId} {
+      allow read, write: if true;
+    }
+
+    // Explicitly allow read and write on the 'transactions' collection.
+    match /transactions/{transactionId} {
+      allow read, write: if true;
+    }
+
+    // Explicitly allow read and write on any other collections.
+    // This is a fallback for development.
+    match /{path=**}/documents/{documentId} {
       allow read, write: if true;
     }
   }
