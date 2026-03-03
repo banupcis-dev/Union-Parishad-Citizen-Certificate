@@ -7,7 +7,7 @@ service cloud.firestore {
     // It allows any client to read and write to the entire database,
     // bypassing all other rules. This is necessary to resolve
     // persistent "Insufficient permissions" errors.
-    // We can write more secure rules once this is confirmed to work.
+    // Forcing a redeployment of rules to fix persistent permission issues.
     match /{document=**} {
       allow read, write: if true;
     }
