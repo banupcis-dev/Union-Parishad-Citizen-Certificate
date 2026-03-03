@@ -54,11 +54,7 @@ export default function TradeLicensePage() {
           description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
         });
       } else {
-        toast({
-          variant: "destructive",
-          title: "একটি সমস্যা হয়েছে",
-          description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-        });
+        throw error;
       }
     } finally {
       setIsSubmitting(false);

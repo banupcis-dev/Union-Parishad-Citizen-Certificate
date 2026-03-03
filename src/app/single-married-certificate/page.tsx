@@ -4,9 +4,10 @@
 import SingleMarriedCertificateForm from "@/components/single-married-certificate-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import type { z } from "zod";
+import { z } from "zod";
 import { SingleMarriedCertificateSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
+import { saveApplication } from "@/lib/firebase/services";
 
 type FormValues = z.infer<typeof SingleMarriedCertificateSchema>;
 
@@ -18,28 +19,37 @@ export default function SingleMarriedCertificatePage() {
   const handleSubmit = async (data: FormValues) => {
     setIsSubmitting(true);
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      console.log("Form Data:", data);
+      const validatedData = SingleMarriedCertificateSchema.parse(data);
 
-      // Save data to sessionStorage
-      sessionStorage.setItem('singleMarriedCertificateData', JSON.stringify(data));
+      const savedData = await saveApplication({
+        formData: validatedData,
+        certificate_type: "একমাত্র বিবাহিত সনদ",
+        applicant_name_bn: validatedData.name_bn,
+      });
+      
+      const id = savedData.id;
+      const dataWithId = { ...validatedData, application_id: id };
+
+      sessionStorage.setItem('singleMarriedCertificateData', JSON.stringify(dataWithId));
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: "আপনাকে আবেদনপত্রের প্রিভিউ পেজে নিয়ে যাওয়া হচ্ছে...",
+        description: `আপনার আবেদন আইডি: ${id}`,
       });
 
       router.push(`/single-married-certificate/application-preview`);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Submission error:", error);
-      toast({
-        variant: "destructive",
-        title: "একটি সমস্যা হয়েছে",
-        description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-      });
+      if (error instanceof z.ZodError) {
+        toast({
+          variant: "destructive",
+          title: "ফরমের তথ্য সঠিক নয়",
+          description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
+        });
+      } else {
+        throw error;
+      }
     } finally {
       setIsSubmitting(false);
     }

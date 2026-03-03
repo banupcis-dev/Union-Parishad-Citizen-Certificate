@@ -4,9 +4,10 @@
 import MarriedCertificateForm from "@/components/married-certificate-form";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import type { z } from "zod";
+import { z } from "zod";
 import { MarriedCertificateSchema } from "@/lib/schema";
 import { useRouter } from "next/navigation";
+import { saveApplication } from "@/lib/firebase/services";
 
 type ApplicationFormValues = z.infer<typeof MarriedCertificateSchema>;
 
@@ -18,31 +19,37 @@ export default function MarriedCertificatePage() {
   const handleSubmit = async (data: ApplicationFormValues) => {
     setIsSubmitting(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      const randomNumber = Math.floor(100000 + Math.random() * 900000).toString();
-      const application_id = randomNumber;
+      const validatedData = MarriedCertificateSchema.parse(data);
 
-      const dataWithId = { ...data, application_id };
+      const savedData = await saveApplication({
+        formData: validatedData,
+        certificate_type: "বিবাহিত সনদ",
+        applicant_name_bn: validatedData.name_bn,
+      });
 
-      console.log("Form Data:", dataWithId);
+      const id = savedData.id;
+      const dataWithId = { ...validatedData, application_id: id };
 
       sessionStorage.setItem('marriedCertificateData', JSON.stringify(dataWithId));
 
       toast({
         title: "ফরম সফলভাবে জমা হয়েছে",
-        description: `আপনার আবেদন আইডি: ${application_id}`,
+        description: `আপনার আবেদন আইডি: ${id}`,
       });
 
       router.push(`/married-certificate/application-preview`);
 
-    } catch (error) {
+    } catch (error: any) {
       console.error("Submission error:", error);
-      toast({
-        variant: "destructive",
-        title: "একটি সমস্যা হয়েছে",
-        description: "ফরম জমা দেওয়া সম্ভব হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
-      });
+      if (error instanceof z.ZodError) {
+        toast({
+          variant: "destructive",
+          title: "ফরমের তথ্য সঠিক নয়",
+          description: "অনুগ্রহ করে সকল প্রয়োজনীয় তথ্য সঠিকভাবে পূরণ করুন।",
+        });
+      } else {
+        throw error;
+      }
     } finally {
       setIsSubmitting(false);
     }
