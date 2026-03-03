@@ -7,7 +7,7 @@ service cloud.firestore {
     // It allows all read and write operations to the entire database.
     // This is insecure and MUST be replaced with proper security rules
     // before deploying to a production environment.
-    // Forcing a redeployment to fix persistent permission issues.
+    // Forcing a new deployment to resolve persistent permission issues.
     match /{document=**} {
       allow read, write: if true;
     }
