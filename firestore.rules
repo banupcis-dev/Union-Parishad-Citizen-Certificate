@@ -3,11 +3,11 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // This is an insecure rule for development and debugging ONLY.
-    // It allows any client to read and write to the entire database,
-    // bypassing all other rules. This is necessary to resolve
-    // persistent "Insufficient permissions" errors.
-    // Forcing a redeployment of rules to fix persistent permission issues.
+    // This rule is intentionally left wide open for debugging purposes.
+    // It allows all read and write operations to the entire database.
+    // This is insecure and MUST be replaced with proper security rules
+    // before deploying to a production environment.
+    // Forcing a redeployment to fix persistent permission issues.
     match /{document=**} {
       allow read, write: if true;
     }
