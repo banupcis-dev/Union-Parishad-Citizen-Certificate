@@ -2,11 +2,10 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // This rule is intentionally left wide open for debugging purposes.
-    // It allows all read and write operations to the entire database.
-    // This is insecure and MUST be replaced with proper security rules
-    // before deploying to a production environment.
-    // Forcing a redeployment to fix persistent permission issues.
+    // This rule allows all authenticated and unauthenticated users to read and write to the entire database.
+    // This is highly insecure and should only be used for initial development and debugging.
+    // It is critical to replace this with secure rules before production.
+    // This is a final attempt to resolve the persistent permission errors.
     match /{document=**} {
       allow read, write: if true;
     }
