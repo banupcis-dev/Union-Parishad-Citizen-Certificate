@@ -2,15 +2,10 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // WARNING: DEVELOPMENT-ONLY RULES
-    // These rules are intentionally open to allow for rapid development and testing
-    // as the application currently does not have a user authentication system.
-    // `request.auth` is always null for unauthenticated users.
-    //
-    // DO NOT USE IN PRODUCTION.
-    //
-    // Once user authentication is implemented, these rules MUST be replaced with
-    // a more secure ruleset that validates `request.auth.uid` and user roles.
+    // DEVELOPMENT-ONLY-RULE: THIS IS A FULLY OPEN RULESET.
+    // This allows any client to read and write to the entire database without authentication.
+    // This is INTENTIONALLY INSECURE and is for development & debugging purposes only.
+    // A more restrictive ruleset must be implemented before going to production.
     match /{document=**} {
       allow read, write: if true;
     }
