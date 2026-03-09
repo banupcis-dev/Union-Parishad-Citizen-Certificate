@@ -2,9 +2,15 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // This rule allows all access to all documents for all users.
-    // This is for development purposes only and is not secure for production.
-    // This change is intended to be the final fix for the persistent permission errors.
+    // WARNING: DEVELOPMENT-ONLY RULES
+    // These rules are intentionally open to allow for rapid development and testing
+    // as the application currently does not have a user authentication system.
+    // `request.auth` is always null for unauthenticated users.
+    //
+    // DO NOT USE IN PRODUCTION.
+    //
+    // Once user authentication is implemented, these rules MUST be replaced with
+    // a more secure ruleset that validates `request.auth.uid` and user roles.
     match /{document=**} {
       allow read, write: if true;
     }
